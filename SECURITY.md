@@ -28,6 +28,10 @@ A passing test suite or PR audit does not establish kernel soundness.
 
 Workflows must use least-privilege permissions, avoid exposing secrets to untrusted pull-request code, pin third-party Actions to full commit SHAs, and avoid executing pull-request code in privileged event contexts.
 
+## 5. AI usage 
+
+AI is allowed to use but require mentioning which AI agents are used and for what purpose. 
+
 ## 5. Current status
 
 This policy establishes project requirements; it does not claim that a kernel, Python frontend, native bridge, release pipeline, or security audit currently exists.
