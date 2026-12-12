@@ -1,0 +1,64 @@
+name: Research question
+description: Ask a focused mathematical, theoretical, or literature question about PyProof.
+title: "[Research]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        State a precise question and separate known facts from hypotheses. Link primary sources where possible.
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: What question should be investigated?
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Related research phase
+      options:
+        - Phase 00 - Requirements and prior art
+        - Phase 01 - Syntax and judgments
+        - Phase 02 - Dependent type foundation
+        - Phase 03 - STT integration
+        - Phase 04 - Dynamic type theory
+        - Phase 05 - Computation, state, and effects
+        - Phase 06 - Conversion and normalization
+        - Phase 07 - Metatheory and soundness
+        - Phase 08 - Python semantic correspondence
+        - Phase 09 - Program verification logic
+        - Phase 10 - Kernel specification
+        - Phase 11 - Rust implementation
+        - Phase 12 - USDT use and mathematical library
+        - Phase 13 - Python library
+        - Unclear / cross-cutting
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and definitions
+      description: Include the definitions, notation, and assumptions needed to interpret the question.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Relevant sources or prior work
+      description: Provide paper titles, DOI/arXiv identifiers, standards, or authoritative documentation links.
+    validations:
+      required: false
+  - type: textarea
+    id: expected_evidence
+    attributes:
+      label: What would count as an answer?
+      description: For example, a formal derivation, counterexample, literature comparison, or experiment.
+    validations:
+      required: false
+  - type: input
+    id: traceability
+    attributes:
+      label: Related requirement, decision, or proof IDs
+    validations:
+      required: false

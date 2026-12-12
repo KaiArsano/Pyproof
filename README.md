@@ -12,6 +12,15 @@ USDT is intended to integrate simple type theory (STT), dependent type theory (D
 
 No mathematical soundness, Python-semantic coverage, or implementation-correctness claim is made by this repository bootstrap.
 
+## Start here
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Support and project questions](SUPPORT.md)
+- [Security policy](SECURITY.md)
+- [Governance](GOVERNANCE.md)
+- [Agent instructions](AGENTS.md) and [agent registry](agents/README.md)
+- [Changelog](CHANGELOG.md)
+
 ## Specification framework
 
 Project documentation follows the Software Development Specification Framework (SDSF) maintained in [uzairjaved-prog/Spec](https://github.com/uzairjaved-prog/Spec), tailored for PyProof:
@@ -35,6 +44,10 @@ Project documentation follows the Software Development Specification Framework (
 ## Current scope
 
 The initial work establishes the specification, research governance, traceability, and safe contribution workflow. Rust kernel and Python package source directories will be introduced when their interfaces and boundaries are sufficiently justified by the mathematical and software specifications.
+
+## License
+
+Unless a file or third-party component states otherwise, PyProof materials in this repository are made available under the [Apache License, Version 2.0](LICENSE). The license does not grant general permission to use project names or trademarks; see the license terms.
 
 ## Repository status
 

@@ -1,0 +1,69 @@
+name: Python semantics coverage gap
+description: Report a Python language or runtime behaviour not yet represented or classified.
+title: "[Python semantics]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Identify the Python version and authoritative language reference. Do not assume a behaviour is supported merely because a translation type-checks.
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version and implementation
+      placeholder: e.g. CPython 3.x.y
+    validations:
+      required: true
+  - type: input
+    id: construct
+    attributes:
+      label: Language construct or runtime behaviour
+      placeholder: e.g. descriptor lookup, mutation, async generator
+    validations:
+      required: true
+  - type: textarea
+    id: semantic_description
+    attributes:
+      label: Behaviour to model
+      description: Describe the relevant Python semantics precisely.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal Python example
+      render: python
+      description: Provide a minimal example and its observed result.
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: Authoritative references
+      description: Link the Python language reference, data model, PEP, or implementation documentation.
+    validations:
+      required: true
+  - type: dropdown
+    id: coverage
+    attributes:
+      label: Current coverage classification
+      options:
+        - Exact semantics
+        - Sound abstraction
+        - Explicit contract boundary
+        - Unmodelled
+        - Unknown / not yet classified
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on USDT or verification
+      description: Explain which typing, state, effect, or correspondence rules may be affected.
+    validations:
+      required: false
+  - type: input
+    id: traceability
+    attributes:
+      label: Related PYSEM, requirement, or phase IDs
+    validations:
+      required: false

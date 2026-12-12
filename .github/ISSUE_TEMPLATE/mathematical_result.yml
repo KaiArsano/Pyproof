@@ -1,0 +1,76 @@
+name: Mathematical result or conjecture
+description: Propose a definition, lemma, theorem, conjecture, or counterexample.
+title: "[Math]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Important:** do not label a result as proved unless a complete derivation is supplied and checked by the project's designated process. A proof sketch, script, or passing test is not by itself a proof.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Result type
+      options:
+        - Definition
+        - Lemma
+        - Theorem
+        - Conjecture
+        - Counterexample
+        - Open problem
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Formal statement
+      description: Give the exact statement, notation, and scope.
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions and axioms
+      description: List every hypothesis, axiom, universe constraint, termination assumption, or external contract.
+    validations:
+      required: true
+  - type: textarea
+    id: derivation
+    attributes:
+      label: Proof or reasoning
+      description: Include a complete derivation if available. Otherwise explicitly mark it as a sketch or conjectural argument.
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related results
+      description: Include prerequisite definitions, lemmas, proof-register IDs, and prior work.
+    validations:
+      required: false
+  - type: dropdown
+    id: verification_status
+    attributes:
+      label: Current verification status
+      options:
+        - Proposal only
+        - Conjecture
+        - Proof sketch
+        - Complete derivation not yet checked
+        - Checked by project tool (identify it below)
+        - Independently audited (link report)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification evidence and limitations
+      description: Identify tools, exact versions, commands, results, and what remains unchecked.
+    validations:
+      required: false
+  - type: input
+    id: traceability
+    attributes:
+      label: Related USDT, requirement, or proof-register IDs
+    validations:
+      required: false

@@ -1,7 +1,7 @@
 # Security Policy
 
 **Document ID:** SEC-PYP-001  
-**Version:** 0.1.0  
+**Version:** 0.1.1  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** PyProof repository, research artifacts, future USDT kernel and Python integration  
@@ -28,10 +28,12 @@ A passing test suite or PR audit does not establish kernel soundness.
 
 Workflows must use least-privilege permissions, avoid exposing secrets to untrusted pull-request code, pin third-party Actions to full commit SHAs, and avoid executing pull-request code in privileged event contexts.
 
-## 5. AI usage 
+## 5. AI-assisted development
 
-AI is allowed to use but require mentioning which AI agents are used and for what purpose. 
+AI tools and agent profiles may assist research, documentation, implementation, and review preparation. When AI materially contributes to a submitted artifact, the pull request must disclose the tool or agent role and the work it performed.
 
-## 5. Current status
+AI-generated output must be checked by the responsible contributor. AI assistance does not constitute independent review, mathematical proof, security assurance, or source verification. Do not provide secrets, credentials, private user data, or non-public vulnerability details to an AI service unless it is explicitly authorized to receive them.
 
-This policy establishes project requirements; it does not claim that a kernel, Python frontend, native bridge, release pipeline, or security audit currently exists.
+## 6. Current status
+
+This policy establishes project requirements; it does not claim that a kernel, Python frontend, native bridge, release pipeline, or independent security audit currently exists.
