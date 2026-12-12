@@ -1,0 +1,48 @@
+name: Feature or specification proposal
+description: Propose a capability, requirement, or improvement with a clear rationale.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What unmet need does this proposal address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the desired behaviour or research outcome, not just an implementation preference.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - USDT mathematical foundation
+        - Dynamic typing
+        - Python semantics
+        - Program verification
+        - Kernel architecture
+        - Mathematical library
+        - Python integration
+        - Documentation or repository tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale and alternatives
+      description: Explain benefits, trade-offs, and alternatives considered.
+    validations:
+      required: true
+  - type: textarea
+    id: traceability
+    attributes:
+      label: Related requirements, phases, or decisions
+      description: Add known IDs or links. Write "unknown" when none are known.
+    validations:
+      required: false
