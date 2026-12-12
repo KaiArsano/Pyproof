@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and project guidance
+    url: https://github.com/uzairjaved-prog/Pyproof/blob/main/SUPPORT.md
+    about: Read where to ask questions and how to report issues.
+  - name: Contribution guidelines
+    url: https://github.com/uzairjaved-prog/Pyproof/blob/main/CONTRIBUTING.md
+    about: Read the contribution workflow and evidence requirements.
+  - name: Security policy
+    url: https://github.com/uzairjaved-prog/Pyproof/blob/main/SECURITY.md
+    about: Do not publish sensitive vulnerability details in public issues.
