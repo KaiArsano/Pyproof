@@ -32,25 +32,25 @@ PyProof intends to develop its own mathematical foundation, proof kernel, and li
 
 ## 3. Governing research sequence
 
-The work follows four major stages.
+The authoritative order is research requirements and scope, formal calculus, metatheory, semantic correspondence and program logic, kernel specification and implementation, then library and Python-facing integration. Architecture may be explored early, but module boundaries and implementation contracts remain provisional until the mathematical and trust boundaries are established.
 
-### Stage I — Formal mathematics
+### Stage I — Requirements and formal mathematics
 
-Specify the unified calculus, computational semantics, dynamic type system, conversion, metatheory, Python correspondence, and program logic.
+Phase 00 fixes the research constraints, Python reference target, prior-art scope, open questions, and risks. Phases 01–07 specify and establish the unified calculus, its operational and conversion semantics, and its mandatory metatheory.
 
-### Stage II — Mathematical verification through implementation
+### Stage II — Python semantic correspondence and program logic
 
-Implement the specified rules in Rust and verify that the implementation conforms to the formal specification. Tests support this work but do not replace the mathematical proofs or implementation correspondence.
+Phases 08–09 define the supported Python semantics, the relation between that semantics and USDT, and the soundness obligations for generated verification conditions. The Python model is not inferred from syntax translation alone.
 
-### Stage III — Use and develop USDT
+### Stage III — Kernel specification and implementation
 
-Use the validated calculus and kernel to construct mathematical examples, prove foundational theorems, exercise dynamic/static/dependent interactions, and develop the foundational library.
+Phases 10–11 specify and implement the Rust proof checker. The implementation assurance target is recorded separately from abstract-calculus soundness. The proposed initial target is a small, explicitly trusted Rust component supported by independent conformance testing and source audit; see the [Verification Protocol](../research/verification-protocol.md) and ADR-PYP-001.
 
-### Stage IV — Python integration and PyProof library
+### Stage IV — Use USDT and integrate Python
 
-Build the Python semantic frontend, verification-condition generation, contracts, runtime integration, proof reporting, Python-facing mathematical libraries, and distribution.
+Phases 12–13 build the checked mathematical library and the Python-facing verification ecosystem on the validated calculus, declared implementation trust base, and proved semantic correspondence.
 
-Python requirements must influence Stage I even though the Python implementation belongs to Stage IV.
+Python requirements constrain Stage I even though the Python frontend and package belong to Stage IV. The stage sequence is authoritative; parallel experiments may proceed only with provisional status and may not be used as accepted foundations.
 
 ## 4. Research rules
 
@@ -65,28 +65,34 @@ Python requirements must influence Stage I even though the Python implementation
 
 ## 5. Phase 00 — Requirements, prior art, and mathematical research framing
 
-**Purpose:** Establish the requirements and research landscape that constrain the calculus.
+**Purpose:** Establish the requirements and research landscape that constrain the calculus before any foundational rule is treated as approved.
 
 ### Must establish
 
-- Exact intended meaning and scope of STT, DTT, and dynamic typing.
-- Python behaviours that must be expressible and the initial semantic coverage target.
-- Requirements for one calculus, one typing framework, one conversion relation, and one kernel.
-- Prior work on gradual/dependent typing, higher-order logic with dependent types, dynamic semantics, object calculi, effects, and Python formalization.
-- Known theoretical trade-offs, including decidability, normalization, extensionality, classical principles, and runtime divergence.
-- A glossary, requirement catalogue, open-question register, risk register, and literature review method.
+- Exact intended meaning and scope of STT, DTT, and first-class dynamic typing.
+- A clear distinction between dynamic typing and gradual typing. Dynamic typing is mandatory; gradual typing is not presumed mandatory until an explicit research decision is recorded.
+- A trade-off analysis for the interaction among dependent products/universes, normalization, decidability, and any proposed gradual guarantees. The analysis must identify which property is required, restricted, optional, or left open; incompatible properties must not all be promised without a theorem.
+- Initial Python semantic target: Python Language Reference 3.15 and CPython 3.15.3 as the reference implementation snapshot, subject to approval at the Phase 00 gate. See [Python documentation by version](https://www.python.org/doc/versions/) and [Python 3.15.3 release](https://www.python.org/downloads/release/python-3153/). Record the build configuration and patch-update policy.
+- Initial Python subset for the first feasibility slice: plain function definitions; local bindings; integer literals; exact built-in integer type guards; integer addition; conditional branches; returns; and an explicitly modeled exception outcome.
+- An explicit initial coverage matrix. Mutation, aliasing, descriptors, reflective/metaprogramming behavior, custom operator dispatch, native extensions, generators, asynchronous execution, OS-thread interleavings, and free-threaded execution must each be marked supported, contracted, or unmodeled. They are not silently included by naming Python 3.15 as the target.
+- A prior-art review covering gradual/dependent type theory, higher-order logic with dependent types, dynamic semantics, object calculi, effects, Python formal semantics, and Python verifiers such as Nagini, ESBMC-Python, and VeriPy. Use the [Prior-Art Scope](../research/prior-art.md) as the initial index.
+- Research deliverables for the exact STT source fragment, proposition/Boolean distinction, quantifiers, equality, extensionality, classical principles, universe hierarchy, cumulativity, and impredicativity. Final embeddings must wait for these choices.
+- The disposable end-to-end feasibility pilot in [Initial Milestones](milestones.md). It is experimental and must not become product kernel code by default.
+- A [Glossary](../research/glossary.md), [Open-Question Register](../research/open-questions.md), [Risk Register](../research/risk-register.md), [Prior-Art Scope](../research/prior-art.md), requirements-to-evidence map, and literature review method.
 
 ### Must not
 
 - Claim novelty before prior-art analysis.
 - Choose calculus rules solely for implementation convenience.
 - Equate dynamic typing with a single Any or top type.
+- Treat gradual guarantees as mandatory or proved before the graduality decision is recorded.
 - Present unresolved design proposals as approved mathematical rules.
-- Begin the trusted Rust kernel before the core rules are specified.
+- Claim full Python or CPython coverage from the initial subset.
+- Begin the trusted Rust kernel before the core rules and TCB specification are sufficiently stable.
 
 ### Outputs
 
-USDT requirements, terminology, prior-art review, open questions, assumptions, risks, and phase decision.
+USDT requirements, the Python semantic target and coverage matrix, terminology, prior-art review, open questions, assumptions, risks, pilot report, and Phase 00 decision.
 
 ## 6. Phase 01 — Unified syntax and judgments
 
@@ -169,22 +175,20 @@ STT fragment specification, embedding, preservation results, logical assumption 
 
 ## 9. Phase 04 — Native dynamic type theory
 
-**Purpose:** Make dynamic typing expressible and usable inside USDT.
+**Purpose:** Make dynamic typing expressible and usable inside USDT without prematurely proving claims that depend on mutable-state semantics.
 
 ### Must establish
 
 - Dynamic values and their relationship to underlying types.
 - Runtime type descriptors and identity.
 - Dynamic type construction and inspection.
-- Dynamic compatibility and consistency relations.
+- Dynamic compatibility and consistency relations, with their exact meaning distinguished from gradual typing.
 - Runtime checking, casts, and refinement evidence.
 - Interaction between dynamic values and dependent types, including indexed data and partially known indices.
 - Interaction between dynamic values and simple higher-order functions.
-- Type precision, gradual information, and sound movement between less precise and more precise information.
 - Failure semantics for invalid casts, refinements, and dynamic operations.
-- The relationship between variable bindings, object identity, object type, and mutable object state.
-
-A tagged dependent package such as a dependent sum may be studied as one possible representation of a dynamic value, but it is not by itself a complete dynamic theory or a pre-approved design.
+- Provisional rules for state-independent values and immutable refinement evidence.
+- A precise research decision on whether gradual typing is mandatory, optional, or an extension. Until that decision is approved, gradual guarantees are conditional research obligations, not base-calculus requirements.
 
 ### Must not
 
@@ -192,22 +196,24 @@ A tagged dependent package such as a dependent sum may be studied as one possibl
 - Infer proofs from observations alone.
 - Silently refine a type without valid runtime evidence.
 - Conflate rebinding a variable with changing the type of an existing object.
+- Claim mutation-safe refinement before the Phase 05 heap, aliasing, and state-transition model is established.
 - Assume that gradual guarantees from prior work automatically hold for the proposed calculus.
 
 ### Outputs
 
-Dynamic syntax, typing and operational rules, precision/consistency relations, failure rules, and dynamic safety obligations.
+Dynamic syntax, provisional typing and operational rules, evidence rules, precision/consistency design alternatives, failure rules, and theorem statements split between state-independent Phase 04 results and state-sensitive Phase 05/07 obligations.
 
 ## 10. Phase 05 — Computation, state, object identity, and effects
 
-**Purpose:** Establish computation semantics capable of representing realistic programming behaviour.
+**Purpose:** Establish computation semantics capable of representing realistic programming behaviour and discharge obligations that cannot be validly proved using a state-free model.
 
 ### Must establish
 
 - Evaluation strategy and operational semantics.
 - State and heap model.
-- Locations, references, object identity, and aliasing.
-- Mutation and state transition rules.
+- Locations, references, object identity, aliasing, and object lifetime assumptions.
+- Mutation and state-transition rules.
+- The validity or invalidation of runtime refinement evidence across mutation and aliasing.
 - Exception and abnormal-result semantics.
 - Effects needed for I/O, external calls, and dynamic operations.
 - Rules for iteration, suspension, generators, and asynchronous computation where included in the target semantics.
@@ -220,10 +226,11 @@ Dynamic syntax, typing and operational rules, precision/consistency relations, f
 - Assume runtime execution terminates.
 - Execute arbitrary runtime effects as part of definitional equality.
 - Treat an external side effect as verified solely by its interface signature.
+- Accept Phase 04 state-dependent dynamic-safety claims until the relevant state and aliasing obligations have been proved.
 
 ### Outputs
 
-Operational semantics, state/effect model, evaluation outcomes, and associated safety obligations.
+Operational semantics, state/effect model, evaluation outcomes, state-aware refinement theorem statements, and the evidence needed for Phase 07 proofs.
 
 ## 11. Phase 06 — Conversion, normalization, and type-checking theory
 
@@ -256,57 +263,53 @@ Conversion specification, algorithmic checking specification, normalization resu
 
 ## 12. Phase 07 — Unified metatheory and logical soundness
 
-**Purpose:** Prove the mandatory correctness properties of the entire calculus.
+**Purpose:** Prove the mandatory correctness properties of the integrated calculus, with each theorem separately identifiable and traceable.
 
 ### Must establish
 
-As required by the chosen formal system:
+As required by the selected formal system, with theorem IDs and proof artifacts in the [Proof Register](../research/proof-register.md):
 
-- Context and formation validity.
-- Weakening and substitution.
-- Canonical forms.
+- Context formation and well-formedness.
+- Weakening and substitution as separately identifiable results.
+- Formation validity and canonical forms.
 - Subject reduction and type preservation.
-- Progress with explicit treatment of exceptions, dynamic failures, and divergence.
-- Confluence or the required alternative conversion correctness property.
+- Progress: a well-typed closed term is a value, an explicitly permitted exceptional/dynamic-failure outcome, or can take a step. Divergence is an infinite execution sequence, not a terminal case in the progress theorem.
+- Confluence or the precisely stated alternative conversion-correctness property.
 - Termination/normalization for the relevant type-level fragment.
-- Consistency of the selected logical foundation.
-- Soundness of STT embedding.
+- Universe formation, cumulativity/admissibility, and universe consistency under the exact selected hierarchy.
+- Logical consistency of the selected logical foundation, stated separately from universe consistency.
+- Soundness of the selected STT embedding.
 - Soundness of dynamic refinement and compatibility rules.
+- State-aware validity of refinement evidence across transitions and aliases.
 - Admissibility of inductive definitions and eliminators.
-- Soundness of classical extensions under their stated assumptions.
+- Soundness of classical extensions under their explicitly recorded assumptions.
+- Any conditional gradual results only if the corresponding gradual design is adopted.
 
 ### Must not
 
 - Use tests as substitutes for mathematical proofs.
 - Assume type preservation alone proves consistency.
 - Hide axioms or trusted oracles.
+- Treat a universe admissibility result as a proof of logical consistency.
 - Claim the Rust implementation is verified merely because the abstract calculus is sound.
 
 ### Outputs
 
-USDT metatheory, complete theorem dependency record, assumptions/axiom register, and independent mathematical review.
+USDT metatheory, theorem-by-theorem dependency map, proof artifacts checked under the [Verification Protocol](../research/verification-protocol.md), assumption/axiom register, and independent mathematical review.
 
 ## 13. Phase 08 — Python semantic correspondence
 
-**Purpose:** Specify and justify the relationship between Python execution and its USDT model.
+**Purpose:** Specify and justify the relationship between Python execution and its USDT model for a declared, versioned subset.
 
 ### Must establish
 
-For each claimed supported behaviour:
-
-- Source syntax and evaluation rules.
-- Name binding and object identity.
-- Runtime types and type inspection.
-- Attributes, descriptors, and dynamic lookup.
-- Class construction, inheritance, and method resolution.
-- Operator overloading and dispatch.
-- Mutable state and aliasing.
-- Exceptions and control flow.
-- Iterators, generators, and asynchronous computation as included.
-- Reflection and metaprogramming as included.
-- Native and third-party extension boundaries.
-- Source-to-USDT translation.
-- A simulation, correspondence, or refinement theorem sufficient for the claims made.
+- Initial semantic baseline from Phase 00: Python Language Reference 3.15 and CPython 3.15.3 reference snapshot, with the exact build/configuration and update policy recorded.
+- A coverage catalogue distinguishing language-defined behaviour, CPython-specific behaviour, platform/build behaviour, and native-extension contracts.
+- For every claimed supported behaviour: source syntax and evaluation rules; name binding and identity; runtime types; attributes/descriptors and dynamic lookup; classes, inheritance, and method resolution; operator dispatch; state and aliasing; exceptions and control flow; generators and async computation where included; reflection; native/third-party boundaries.
+- Explicit classification of concurrency, thread scheduling, GIL-enabled shared state, and free-threaded execution. The initial slice excludes concurrent interleavings and free-threaded execution; later support requires a separate semantic model and proofs.
+- A per-feature obligation linking Python construct, CPython observation/conformance tests, USDT model, translation rule, theorem ID, assumptions, and supported version.
+- Source-to-USDT translation and a simulation, correspondence, or refinement theorem sufficient for each claim.
+- A separate statement of what is language-level semantics and what is CPython implementation conformance. Do not collapse these into one theorem.
 
 Semantic coverage must be classified as exact semantics, sound abstraction, explicit contract boundary, or unmodelled behaviour.
 
@@ -316,10 +319,11 @@ Semantic coverage must be classified as exact semantics, sound abstraction, expl
 - Assume a translated expression is faithful because it type-checks.
 - Treat external function signatures as proof of implementation behaviour.
 - Make unsupported constructs disappear silently.
+- Treat tests of a GIL-enabled build as proof of free-threaded or race-free semantics.
 
 ### Outputs
 
-Python semantic model, coverage catalogue, correspondence theorem(s), assumptions, version scope, and conformance requirements.
+Python semantic model, versioned coverage catalogue, feature-level correspondence obligations, theorem artifacts, assumptions, and conformance requirements.
 
 ## 14. Phase 09 — Program verification logic
 
@@ -380,7 +384,7 @@ Kernel specification, proof-object format specification, TCB statement, conforma
 
 ## 16. Phase 11 — Rust implementation and mathematical conformance
 
-**Purpose:** Implement the specified mathematics and verify the executable engine against it.
+**Purpose:** Implement the specified mathematics and produce the implementation-assurance evidence required by the approved kernel trust decision.
 
 ### Must establish
 
@@ -394,8 +398,9 @@ Kernel specification, proof-object format specification, TCB statement, conforma
 - The executable checker conforms to the reference model and conformance suite.
 - Memory safety and unsafe boundaries are reviewed.
 - Known divergence, resource limits, and unsupported cases fail without producing a false success.
+- The TCB, dependency inventory, independent source audit, test results, residual risks, and implementation-assurance statement are recorded.
 
-The implementation should be tested with positive cases, negative cases, generated inputs, adversarial inputs, regression tests, and independent differential validation where possible.
+The implementation should be tested with positive cases, negative cases, generated inputs, adversarial inputs, regression tests, and independent differential validation where possible. These checks support the stated trust assumption; they are not an implementation-correctness proof.
 
 ### Must not
 
@@ -403,10 +408,11 @@ The implementation should be tested with positive cases, negative cases, generat
 - Infer soundness from unit tests alone.
 - Merge untrusted proof search into the trusted checker.
 - Accept an implementation deviation without updating its specification and impact record.
+- Describe the Rust checker as formally verified under the proposed initial assurance target.
 
 ### Outputs
 
-Rust kernel, conformance evidence, tests, TCB inventory, correspondence report, and independent implementation audit.
+Rust kernel, conformance evidence, tests, TCB inventory, implementation-assurance report, unsafe-code review, and independent implementation audit.
 
 ## 17. Phase 12 — Use USDT and build the foundational mathematical library
 
@@ -415,7 +421,8 @@ Rust kernel, conformance evidence, tests, TCB inventory, correspondence report, 
 ### Must establish
 
 - Core logic and equality library.
-- Natural, integer, rational, and other selected arithmetic foundations.
+- Natural, integer, rational, and selected arithmetic foundations.
+- Explicit treatment of Python/USDT floating-point values: the CPython float model for the frozen reference build, including rounding, signed zero, infinities, NaNs, comparisons, and any platform-dependent boundaries. Do not substitute exact real arithmetic for floating-point semantics without a stated abstraction theorem.
 - Functions, relations, products, sums, and inductive structures.
 - Algebraic and order structures.
 - Collections and indexed structures.
@@ -432,10 +439,11 @@ Every theorem claimed as established must be checked by the USDT kernel.
 - Hide axioms in convenience modules.
 - Build every branch of mathematics before core foundations are stable.
 - Confuse examples with proof of the whole theory.
+- Claim floating-point properties from rational or real-number proofs alone.
 
 ### Outputs
 
-USDT foundational library, checked theorem corpus, example suite, and library acceptance report.
+USDT foundational library, checked theorem corpus, arithmetic and floating-point model, example suite, and library acceptance report.
 
 ## 18. Phase 13 — Python integration and PyProof library
 
@@ -474,11 +482,40 @@ A novelty claim requires prior-art comparison, a precise contribution statement,
 
 ## 20. Phase dependencies and iteration
 
-The phases have dependency order, but research is iterative. A later result may reveal an inconsistency or missing rule in an earlier phase. Such findings must reopen affected documents and proof obligations. Downstream work must not treat a reopened result as an approved foundation.
+The phase numbers remain 00–13. The following gates govern which work may be treated as an accepted foundation:
+
+| Phase | Required accepted foundation before final acceptance |
+|---|---|
+| 00 | Requirements, Python baseline, coverage classification, initial prior-art scope, open questions, risks, glossary, and pilot report |
+| 01 | Phase 00 |
+| 02 | Phase 01; universe design questions resolved sufficiently for the declared fragment |
+| 03 | Phases 01–02; exact STT/HOL source fragment and logical policy specified |
+| 04 | Phases 01–03 for integrated rules; state-independent dynamic rules may be explored earlier |
+| 05 | Provisional Phase 04 dynamic rules and Phase 01 syntax |
+| 06 | Phases 01–05, because conversion must be stated against the selected type and computation rules |
+| 07 | Phases 01–06 accepted; every mandatory theorem listed in the proof register has an explicit status and artifact |
+| 08 | Phases 05–07 accepted for each semantic fragment being related to Python |
+| 09 | Phase 08 correspondence obligations for each feature used by the program logic |
+| 10 | Phases 06–07 accepted, verification protocol in force, and ADR-PYP-001 approved |
+| 11 | Phase 10 approved; all required mathematical rules and relevant audits available |
+| 12 | Phases 07 and 11 accepted for the theorem and kernel capabilities used by the library |
+| 13 | Phases 08–11 accepted for the Python features and proof interfaces used by the released integration |
+
+A later phase may conduct exploratory work against provisional rules, but it MUST label that work provisional. A phase cannot treat an unapproved dependency as an accepted foundation. "Sufficiently stable" is not an acceptance criterion.
+
+The author, reviewer, independent verifier, and approver roles must be recorded separately. When an independent reviewer is unavailable, the phase remains unaccepted where independent review is mandatory; conditional acceptance may only permit explicitly restricted exploratory downstream work.
+
+A later result may reveal an inconsistency or missing rule in an earlier phase. Such findings must reopen affected documents and proof obligations. Downstream work must not treat a reopened result as an approved foundation.
 
 ## 21. Related documents
 
 - [Phase Acceptance Criteria](phase-acceptance-criteria.md)
 - [Proof Register](../research/proof-register.md)
+- [Verification Protocol](../research/verification-protocol.md)
+- [Glossary](../research/glossary.md)
+- [Open-Question Register](../research/open-questions.md)
+- [Risk Register](../research/risk-register.md)
+- [Prior-Art Scope](../research/prior-art.md)
+- [Initial Milestones](milestones.md)
 - [Novelty Register](../research/novelty-register.md)
 - [Testing and Verification Specification](../software-specification/08-testing-and-verification-specification.md)

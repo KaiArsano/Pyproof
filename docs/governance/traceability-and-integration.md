@@ -14,11 +14,23 @@ Maintain traceability so a reviewer can answer why a requirement exists, what de
 
 ## 2. Traceability chain
 
-Where applicable, a significant product capability should be traceable through:
+Each significant product capability must be traceable through:
 
-Product goal → requirement → mathematical definition or architecture element → component/interface → task/issue → pull request → test or proof evidence → phase acceptance → release/operations record.
+Product goal → requirement (with owner, rationale, priority, status, and verification intent) → mathematical definition/theorem or architecture element → component/interface → task/milestone → PR → proof/test/audit evidence → independent review → phase acceptance → release record.
 
-Not every small change requires a separate record for every step. The links must be sufficient to establish rationale, ownership, impact, and verification.
+The requirement owner and rationale are mandatory fields. The Project Maintainer is the initial accountable owner unless a reviewed record reassigns it. Verification intent describes the expected evidence; it does not assert that the evidence exists.
+
+### 2.1 Product goal mapping
+
+The [Functional and Non-Functional Requirements](../software-specification/02-functional-and-non-functional-requirements.md) document contains the authoritative PROD-PYP-to-REQ-PYP mapping. Changes to goals or requirements must update that table and the affected architecture, theorem, implementation, and evidence records.
+
+### 2.2 Mathematical result mapping
+
+Every mandatory theorem must have this chain:
+
+Requirement / research question → exact theorem statement and USDT ID → proof artifact and toolchain → dependencies and assumptions → independent review → phase-gate decision.
+
+The [Proof Register](../research/proof-register.md) is the summary inventory. Broad theorem families must be refined into separately identifiable statements where they have distinct proof dependencies or acceptance conditions.
 
 ## 3. Identifier families
 
@@ -41,15 +53,24 @@ Unmodelled behaviour must be identified as such.
 | Field | Meaning |
 |---|---|
 | Requirement ID | Stable requirement identifier |
-| Source and rationale | Why the requirement exists |
+| Product goal | Product goal supported by the requirement |
+| Source and rationale | Why the requirement exists and where it originates |
 | Owner | Accountable owner |
 | Specification | Authoritative requirement location |
 | Architecture/component | Design element that satisfies it |
-| Task/PR | Implementation or research work |
-| Verification | Test, proof, audit, or review evidence |
+| Theorem / decision | Relevant mathematical obligation or ADR |
+| Task/milestone/PR | Research or implementation work |
+| Verification | Test, proof, conformance, audit, or review evidence |
+| Independent reviewer | Person and recorded scope, or explicit not-yet-available status |
 | Status | Draft, approved, implemented, verified, deferred, or retired |
 | Assumptions | Conditions on which the claim depends |
-| Related decision | ADR or approved change |
+
+### 6.1 Initial capability realization
+
+- REQ-PYP-011 (progressive verification) is designed in Phase 09 and exposed in Phase 13. Acceptance requires sound obligations for the mixed verified/dynamic boundary and tests of the declared feature scope.
+- REQ-PYP-012 (incremental verification) is designed in Phase 10 (evidence identity, dependency validity, invalidation) and implemented in Phase 13. Acceptance requires correctness tests for source, assumptions, kernel-version, and dependency changes; cached evidence cannot be reused after a validity condition changes.
+
+Both are SHOULD requirements. They do not block initial mathematical research, but the product must not claim either capability before the linked milestones and evidence exist.
 
 ## 7. PR integration
 

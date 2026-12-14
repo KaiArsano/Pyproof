@@ -28,6 +28,7 @@ AREA_RULES = (
     ("verification", ("docs/verification/", "crates/pyproof-verification/")),
     ("Rust/kernel", ("crates/",)),
     ("tests", ("tests/",)),
+    ("experimental pilot", ("experiments/",)),
     ("CI/repository governance", (".github/", ".gitignore", ".editorconfig", ".gitattributes")),
     ("product specification", ("docs/software-specification/",)),
     ("team coordination", ("docs/team-coordination-specification/", "CONTRIBUTING.md")),
@@ -96,11 +97,19 @@ def main() -> int:
         if any(path.startswith(prefixes) for path in files):
             categories.append(label)
 
-    has_tests = any(path.startswith("tests/") for path in files)
+    has_tests = any(
+        path.startswith("tests/") or
+        (path.startswith("experiments/phase00-pilot/") and path.endswith("test_pilot.py"))
+        for path in files
+    )
     has_rust = any(path.startswith("crates/") for path in files)
-    has_python = any(path.startswith("python/") for path in files)
+    has_python = any(
+        path.startswith(("python/", "experiments/phase00-pilot/"))
+        and path.endswith(".py")
+        for path in files
+    )
     has_math_spec = any(
-        path.startswith(("docs/usdt/", "docs/plans/"))
+        path.startswith(("docs/usdt/", "docs/plans/", "docs/research/"))
         for path in files
     )
     has_proof_register = "docs/research/proof-register.md" in files
@@ -114,6 +123,12 @@ def main() -> int:
         warnings.append(
             "Executable Rust/Python paths changed without a test-path change. "
             "Explain why tests are unnecessary or add appropriate evidence."
+        )
+    if any(path.startswith(".github/scripts/") for path in files):
+        warnings.append(
+            "CI audit/validation scripts changed. Review the complete script diff, "
+            "their callers, path coverage, failure behavior, and whether the scripts "
+            "can suppress or misreport their own checks."
         )
     if any(path.startswith(".github/workflows/") for path in files):
         warnings.append(
@@ -141,7 +156,8 @@ def main() -> int:
         "",
         "This report inventories changes and checks PR-description/evidence conventions. "
         "It does not establish theorem validity, USDT soundness, Python semantic correspondence, "
-        "or implementation correctness. A warning is not automatically a blocking failure.",
+        "implementation correctness, or phase acceptance. Warnings are intentionally non-blocking; "
+        "a green audit job is not approval and must be reviewed by the maintainer.",
         "",
     ])
 

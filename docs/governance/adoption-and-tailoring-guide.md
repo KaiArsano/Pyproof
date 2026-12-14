@@ -29,20 +29,17 @@ The mathematical and trust-boundary risks justify separate product specification
 | Source-code tree | Deferred | Mathematical and architecture boundaries are not yet settled | SS-13 and later ADR |
 | Novelty work | Optional, tracked separately | Correctness is mandatory; novelty is not | docs/research/novelty-register.md |
 
-## 4. Adoption sequence
+## 4. Authoritative adoption sequence
 
-1. Establish GFS tailoring and product context.
-2. Approve product goals and requirements.
-3. Specify architecture, technical constraints, data/interfaces, and security.
-4. Define testing, verification, and exception behaviour.
-5. Establish phase plan, proof register, and decision process.
-6. Validate the mathematical foundation.
-7. Implement and validate the kernel.
-8. Use USDT and build its foundational library.
-9. Implement the Python semantic and verification integration.
-10. Build, test, and release the Python library.
+1. Establish product context, GFS tailoring, requirements, research questions, risks, and initial Python semantic scope (Phase 00).
+2. Specify and review unified syntax, dependent rules, the exact STT/HOL boundary, dynamic rules, state/effects, conversion, and integrated metatheory (Phases 01–07).
+3. Specify Python semantic correspondence for the declared versioned subset, then program logic and verification-condition soundness (Phases 08–09).
+4. Approve the kernel specification, TCB, proof-object format, and implementation-assurance decision (Phase 10).
+5. Implement and independently assess the Rust checker against its formal specification and conformance suite (Phase 11).
+6. Use USDT and build the kernel-checked foundational mathematical library (Phase 12).
+7. Implement the Python frontend, progressive verification/incremental evidence features where accepted, and package/release integration (Phase 13).
 
-The sequence may iterate. A later discovery may require revisiting earlier specifications.
+High-level logical architecture, security constraints, and technical risks may be recorded during Phase 00. Stable module boundaries and implementation contracts must not be frozen ahead of the mathematical and TCB specifications. The sequence may iterate, but each phase's accepted-entry prerequisites in the [Phase Acceptance Criteria](../plans/phase-acceptance-criteria.md) are authoritative.
 
 ## 5. Document lifecycle
 

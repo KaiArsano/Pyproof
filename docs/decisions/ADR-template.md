@@ -2,14 +2,17 @@
 
 | Field | Value |
 |---|---|
-| Document ID | ADR-PYP-NNN |
+| Document ID | DEC-PYP-ADR-NNN |
 | Version | 0.1.0 |
 | Status | Draft |
+| Decision disposition | Pending |
 | Owner | Project Maintainer |
 | Approver | Project Maintainer |
 | Date | YYYY-MM-DD |
 | Related requirements | REQ-PYP-... |
 | Related specifications | Relative document links |
+
+Document Status MUST use the GFS lifecycle vocabulary: Draft, In Review, Approved, Superseded, or Retired. Decision disposition is a separate field: Pending, Accepted, or Rejected. Do not use Proposed as a document status.
 
 ## 1. Context
 
@@ -25,11 +28,11 @@ For each option, record benefits, costs, assumptions, and consequences.
 
 ## 4. Decision
 
-State the selected option precisely. If no decision is ready, retain Draft status and identify missing evidence.
+State the selected option precisely. If no decision is ready, retain Draft/In Review status and set decision disposition to Pending.
 
 ## 5. Rationale
 
-Explain why the decision best satisfies the decision drivers.
+Explain why the selected option best satisfies the decision drivers.
 
 ## 6. Consequences
 
@@ -37,7 +40,7 @@ Record positive, negative, and uncertain consequences, including impact on the c
 
 ## 7. Verification and review
 
-State how the decision will be checked, who must review it, and what evidence is required.
+State how the decision will be checked, who must review it, and what evidence is required. Record conflicts of interest and reviewer availability.
 
 ## 8. Related records
 
@@ -47,4 +50,4 @@ Link affected requirements, specifications, proof-register entries, tasks, PRs, 
 
 | Version | Date | Change | Approval |
 |---|---|---|---|
-| 0.1.0 | YYYY-MM-DD | Initial proposal | Draft |
+| 0.1.0 | YYYY-MM-DD | Initial proposal | Pending |
