@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Document ID | DEC-PYP-ADR-001 |
-| Version | 0.1.0 |
-| Status | Draft |
-| Decision disposition | Pending |
+| Version | 0.2.0 |
+| Status | Approved |
+| Decision disposition | Accepted |
 | Owner | Project Maintainer |
 | Approver | Project Maintainer |
 | Date | 2026-12-14 |
@@ -40,30 +40,31 @@ The Rust checker is declared part of the TCB. Its assurance consists of a precis
 
 Use Option B as the initial release gate while tracking a formal implementation-correctness proof as a future strengthening objective. If a future proof is completed, update the TCB statement and claims through a reviewed ADR revision.
 
-## 4. Proposed decision
+## 4. Accepted decision
 
-**Pending maintainer approval.** The recommended initial target is Option C: the Rust checker is an explicitly trusted TCB component for the initial implementation, and it must satisfy the independent assurance evidence listed in the Verification Protocol. Formal verification of the Rust implementation is a future strengthening objective, not a requirement silently presumed satisfied.
+**The Project Maintainer approves Option C — staged assurance.** The Rust checker is an explicitly trusted TCB component for the initial implementation and must satisfy the independent assurance evidence listed in the Verification Protocol. Formal verification of the Rust implementation is a future strengthening objective, not a requirement silently presumed satisfied.
 
 The Rust kernel remains the only product proof validator. External proof assistants may check abstract metatheory but do not replace it.
 
 ## 5. Rationale
 
-This proposal separates the mathematical theorem about USDT from the engineering claim that the Rust executable follows its specification. It creates a concrete, reviewable implementation gate without overstating what tests establish. It also keeps the future possibility of formally verifying the Rust implementation open.
+This decision separates the mathematical theorem about USDT from the engineering claim that the Rust executable follows its specification. It creates a concrete, reviewable implementation gate without overstating what tests establish. It also keeps the future possibility of formally verifying the Rust implementation open.
 
 ## 6. Consequences
-
-If approved:
 
 - Phase 10 must enumerate the TCB, reference specification, failure behavior, resource policy, and conformance obligations.
 - Phase 11 must provide independent source/unsafe-code review, conformance evidence, negative/adversarial tests, and residual-risk documentation.
 - Product and release documentation must describe the Rust checker as a trusted component supported by the recorded assurance evidence, not as formally verified.
-- A future formal implementation proof may strengthen the claim but must be recorded separately.
-
-If Option A is selected instead, the Verification Protocol, Phase Acceptance Criteria, requirements traceability, and Phase 10/11 deliverables must be revised before Phase 10 acceptance.
+- A future formal implementation proof may strengthen the claim but must be recorded separately through a reviewed ADR revision.
+- The accepted target does not waive mathematical soundness, kernel conformance, independent review, or phase-acceptance criteria.
 
 ## 7. Verification and review
 
-Before this ADR is accepted, the maintainer must confirm the assurance choice and an eligible independent reviewer must examine the adequacy of the proposed assurance package. Approval of this ADR does not itself constitute an audit of a future Rust implementation.
+This ADR records the maintainer's architecture/assurance decision; it does not certify an implementation that has not yet been built or audited.
+
+An eligible independent reviewer must examine the adequacy of the assurance package and the eventual Rust implementation before the relevant implementation-assurance and phase-acceptance gates can pass. The reviewer must be independent of the implementation work; AI agents do not count as independent reviewers by default.
+
+Approval of this ADR does not itself constitute an audit of a future Rust implementation, a proof of the Rust code, or acceptance of Phase 10 or Phase 11.
 
 ## 8. Related records
 
