@@ -20,9 +20,9 @@ Minor implementation details may be recorded in the owning issue or PR when they
 
 ## 3. Lifecycle
 
-Proposed → Accepted or Rejected → Superseded.
+The document lifecycle follows the GFS: Draft → In Review → Approved → Superseded or Retired. The separate **Decision disposition** field uses Pending, Accepted, or Rejected. "Proposed" may describe an option in prose but is not a lifecycle status or decision disposition.
 
-An ADR records a decision; it does not replace the detailed specification that governs the resulting behaviour.
+An ADR records a decision; it does not replace the detailed specification that governs the resulting behavior. A Draft ADR with Pending disposition is a proposal, not an approved decision.
 
 ## 4. Template
 

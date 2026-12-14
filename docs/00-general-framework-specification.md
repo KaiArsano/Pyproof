@@ -105,6 +105,8 @@ Draft is not an approved baseline. In Review is awaiting decision. Approved appl
 
 A document's existence or a passing documentation workflow does not establish that it is complete, correct, or approved.
 
+ADR metadata MUST use one of the GFS lifecycle statuses above. The decision disposition is a separate field with the values Pending, Accepted, or Rejected; a disposition of Accepted is not a document lifecycle status. Proposed is a decision disposition, not a GFS document status.
+
 ## 8. Stable identifiers
 
 Use stable identifiers that do not encode mutable file paths or team names. Initial prefixes:
@@ -113,17 +115,24 @@ Use stable identifiers that do not encode mutable file paths or team names. Init
 |---|---|
 | PROD-PYP | Product goals |
 | REQ-PYP | Product requirements |
+| GFS-PYP / SS-PYP / TCS-PYP / GOV-PYP | Framework, software, team-coordination, and governance documents |
+| PLAN-PYP | Research plans and phase plans |
+| DOC-PYP | Documentation indexes and controlled glossaries |
+| AGENT-PYP | Agent instructions and profiles |
+| REG-PYP | Research and evidence registers |
 | USDT | Mathematical definitions, rules, and theorems |
 | PYSEM | Python semantic requirements and rules |
+| PVER | Program-verification obligations |
+| KERN | Kernel and implementation-assurance obligations |
 | ARCH-PYP | Architecture elements and decisions |
 | MOD-PYP | Software components |
 | API-PYP | Public or internal interfaces |
 | SEC-PYP | Security requirements |
 | TEST-PYP | Tests and verification evidence |
-| TASK-PYP | Work items |
+| TASK-PYP / MILESTONE-PYP | Work items and milestone records |
+| OPEN-PYP | Tracked open research questions |
 | DEC-PYP | Architecture and governance decisions |
 | RISK-PYP | Risks |
-| TCS-PYP | Team coordination records |
 | NOV-PYP | Optional novelty candidates |
 
 Identifiers remain stable when wording or file paths change. Retired IDs must not be silently reused.

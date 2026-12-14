@@ -34,6 +34,18 @@ REQUIRED_FILES = [
     "docs/plans/phase-acceptance-criteria.md",
     "docs/research/proof-register.md",
     "docs/research/novelty-register.md",
+    "docs/plans/milestones.md",
+    "docs/research/verification-protocol.md",
+    "docs/research/glossary.md",
+    "docs/research/open-questions.md",
+    "docs/research/risk-register.md",
+    "docs/research/prior-art.md",
+    "docs/decisions/ADR-PYP-001-kernel-assurance.md",
+    "experiments/phase00-pilot/README.md",
+    "experiments/phase00-pilot/increment.py",
+    "experiments/phase00-pilot/translator.py",
+    "experiments/phase00-pilot/checker.py",
+    "experiments/phase00-pilot/test_pilot.py",
 ]
 
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
@@ -86,11 +98,33 @@ def main() -> int:
         *sorted((ROOT / "docs/software-specification").glob("*.md")),
         ROOT / "docs/plans/mathematical-work-plan.md",
         ROOT / "docs/plans/phase-acceptance-criteria.md",
+        ROOT / "docs/plans/milestones.md",
         ROOT / "docs/research/proof-register.md",
         ROOT / "docs/research/novelty-register.md",
+        ROOT / "docs/research/verification-protocol.md",
+        ROOT / "docs/research/glossary.md",
+        ROOT / "docs/research/open-questions.md",
+        ROOT / "docs/research/risk-register.md",
+        ROOT / "docs/research/prior-art.md",
+        ROOT / "docs/decisions/ADR-PYP-001-kernel-assurance.md",
     ]
 
-    for path in sorted((ROOT / "docs").rglob("*.md")):
+    root_link_files = (
+        "README.md",
+        "CONTRIBUTING.md",
+        "AGENTS.md",
+        "GOVERNANCE.md",
+        "SECURITY.md",
+        "SUPPORT.md",
+    )
+    link_paths = [
+        *(ROOT / relative for relative in root_link_files if (ROOT / relative).is_file()),
+        *sorted((ROOT / "docs").rglob("*.md")),
+        ROOT / "experiments/phase00-pilot/README.md",
+    ]
+    for path in link_paths:
+        if not path.is_file():
+            continue
         text = path.read_text(encoding="utf-8")
         errors.extend(check_local_links(path, text))
 

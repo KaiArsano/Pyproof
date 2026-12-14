@@ -98,15 +98,23 @@ High-risk kernel, proof-soundness, or semantic-correspondence findings take prec
 
 PRs are the normal change-integration mechanism. Automated checks report change inventory and evidence gaps. The maintainer reviews the diff and required evidence. Independent verification is requested or commissioned for claims whose assurance requires it.
 
-## 7. Ownership map
+## 7. Independent-review route and availability
+
+PyProof currently has no named external independent verifier recorded in this repository. The Project Maintainer must seek a qualified reviewer for foundational mathematical results, kernel implementation assurance, and Python semantic correspondence before the relevant acceptance gate.
+
+The reviewer is selected for the specific scope and competence required; no agent profile, automated workflow, or second AI output is presumed independent. The review record must identify the reviewer, relevant competence, exact commit and claim, evidence inspected, reproduction performed, assumptions, limitations, and verdict.
+
+If a reviewer cannot be obtained, work may continue as research. A conditionally accepted result must explicitly state that the independent-review obligation is open and restrict downstream use. A phase requiring an independent review must remain unaccepted until the required review is complete.
+
+## 8. Ownership map
 
 The current code/document ownership map is maintained in [ownership-map.md](ownership-map.md). It must be updated when stable components or teams are introduced.
 
-## 8. Tailoring and review triggers
+## 9. Tailoring and review triggers
 
 This single TCS combines the twenty-three coordination areas because the project currently has one maintainer. Separate charters and sub-specifications will be added when multiple teams, specialist authorities, external contributors, or operational responsibilities make them necessary. The tailoring is reviewed when project staffing, risk, or integration complexity materially changes.
 
-## 9. Related documents
+## 10. Related documents
 
 - [GFS](../00-general-framework-specification.md)
 - [Software Specification](../software-specification/README.md)

@@ -16,9 +16,9 @@ Define the repository's stable documentation and software boundaries. This docum
 
 ## 2. Current repository structure
 
-The initial repository contains root governance and contribution documents; GitHub Actions workflows and deterministic audit scripts; GFS, SS, and TCS documents; governance, research plan, proof register, novelty register, decision, and audit records.
+The initial repository contains root governance and contribution documents; GitHub Actions workflows and deterministic audit scripts; GFS, SS, and TCS documents; governance, research plans, milestones, research registers, decision records, and audit records.
 
-Rust and Python implementation directories are intentionally deferred until their boundaries are supported by the approved mathematical and architecture specifications.
+The repository is still documentation-first. High-level logical component names may be discussed during research, but stable source directories, crate boundaries, serialization contracts, and implementation APIs are intentionally deferred until the calculus, operational semantics, conversion rules, and TCB are specified. This keeps software structure downstream of the mathematical foundation rather than using a premature architecture to constrain it.
 
 ## 3. Proposed future source domains
 
@@ -35,11 +35,11 @@ The following are provisional domains, not a frozen crate design:
 - Python bridge and reporting;
 - conformance, kernel, and regression tests.
 
-Exact package and crate boundaries will be approved through an architecture change after the formal calculus and TCB are defined.
+Exact package and crate boundaries will be approved through an architecture change after the formal calculus, operational semantics, conversion boundary, Python correspondence interfaces, and TCB are defined. Phase 10 may then turn these logical domains into an implementation structure.
 
 ## 4. Dependency principles
 
-The trusted kernel must not depend on proof search, tracing, diagnostics, or Python convenience APIs. Untrusted components may produce candidate terms and obligations, but the kernel validates the proof objects. Shared core interfaces must be versioned and documented.
+The trusted kernel must not depend on proof search, tracing, diagnostics, or Python convenience APIs. Untrusted components may produce candidate terms and obligations, but the kernel validates the proof objects. Shared core interfaces must be versioned and documented. The dependency sequence is governed by the [Mathematical Work Plan](../plans/mathematical-work-plan.md): early architecture is provisional, while stable code boundaries follow the formal rules and the Phase 10 kernel specification.
 
 Circular dependencies between stable software components SHOULD be avoided. Public interfaces must document inputs, outputs, errors, ownership, and compatibility.
 

@@ -1,76 +1,122 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.1.0  
+**Version:** 0.2.0  
 **Status:** Draft  
 **Owner:** Project Maintainer  
-**Scope:** Mandatory mathematical and implementation-correctness obligations  
+**Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
 **Created:** 2026-12-12  
-**Updated:** 2026-12-12
+**Updated:** 2026-12-14
 
 ## 1. Purpose
 
-Track mandatory claims that must be established for USDT and PyProof. This register is a work ledger, not a proof. All entries begin as Not started.
+This register is the summary-level theorem and assurance inventory. It is not itself a proof. Each obligation must be refined into exact statements, assumptions, dependencies, artifacts, and independent-review records before its status changes.
 
 ## 2. Status vocabulary
 
-- Not started
-- In progress
-- Proposed
-- Proved (paper)
-- Kernel checked
-- Independently reviewed
-- Conditionally accepted
-- Rejected
-- Superseded
+- **Not started** — no proof or implementation evidence submitted.
+- **In progress** — work exists but required evidence is incomplete.
+- **Proposed** — a candidate statement, rule, or assurance argument awaits review.
+- **Mechanized metatheory** — a theorem is checked by a pinned external proof assistant under the [Verification Protocol](verification-protocol.md); this is not USDT-kernel validation.
+- **USDT-kernel checked** — a proof object is accepted by the specified Rust kernel version.
+- **Independently reviewed** — an eligible verifier examined the stated artifact and scope.
+- **Conditionally accepted** — accepted only with explicit open obligations and restrictions.
+- **Rejected** — the statement or evidence failed review.
+- **Superseded** — replaced while retaining traceability.
 
-A status must identify the evidence and scope. "Proved (paper)" is not the same as "Kernel checked"; neither by itself proves Python correspondence.
+Status must identify the artifact commit, checker/tool version, assumptions, and review scope. "Mechanized metatheory", "USDT-kernel checked", and "Independently reviewed" are distinct evidence claims.
 
-## 3. Mandatory mathematical obligations
+## 3. Mandatory USDT mathematical obligations
+
+| ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
+|---|---|---:|---|---|---|---|
+| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal definitions and formation proof | TBD | Not started |
+| USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
+| USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
+| USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
+| USDT-M005 | The selected STT embedding preserves typing and derivations. | 03 | M001–M004, M020 | Embedding and preservation proof | TBD | Not started |
+| USDT-M006 | The selected STT fragment is conservative under the declared translation/logic, or its precise limitation/counter-result is documented. | 03 | M005, M020 | Formal proof or explicit counter-result and scope | TBD | Not started |
+| USDT-M007 | State-independent dynamic refinement is justified by valid runtime evidence. | 04 | M001–M004 | Typing and operational safety proof for the immutable/state-independent fragment | TBD | Not started |
+| USDT-M008 | Dynamic precision/compatibility rules preserve the guarantees actually adopted by the design. Gradual guarantees are conditional on an approved graduality decision. | 04 | M007, OPEN-PYP-001 | Formal results for the selected relation; no unstated gradual guarantee | TBD | Not started |
+| USDT-M009 | State and effect transitions preserve the selected typing guarantees. | 05 | M007, heap/alias rules | Operational metatheory | TBD | Not started |
+| USDT-M010 | Type-level normalization/termination holds for the precisely named fragment. | 06 | M001–M009 as applicable | Formal proof with exact fragment boundary | TBD | Not started |
+| USDT-M011 | The algorithmic conversion/checking procedure is sound and complete for the specified judgment, or its exact one-sided guarantee is stated. | 06 | M001–M010 | Algorithmic correspondence proof | TBD | Not started |
+| USDT-M012 | Subject reduction / type preservation holds for the integrated operational semantics. | 07 | M001–M011, M018, M022 | Formal proof | TBD | Not started |
+| USDT-M013 | Progress holds with exact permitted outcomes: value, explicit exception/dynamic failure, or another evaluation step. | 07 | M001–M009, M019, M023 | Formal proof; divergence defined as an infinite sequence | TBD | Not started |
+| USDT-M014 | Reduction is confluent or the named alternative conversion-correctness property holds. | 07 | M010–M011 | Formal proof | TBD | Not started |
+| USDT-M015 | The selected logical foundation is consistent under explicitly stated assumptions. This is distinct from universe admissibility. | 07 | M003, M020 | Relative/absolute consistency argument with assumption register | TBD | Not started |
+| USDT-M016 | The integrated dynamic extension is sound for the exact adopted rules and semantics. | 07 | M007–M009, M022, M023 | Formal proof over integrated operational semantics | TBD | Not started |
+| USDT-M017 | Weakening is admissible for the specified judgments. | 02/07 | M001 | Separate theorem and proof | TBD | Not started |
+| USDT-M018 | Substitution preserves well-formedness and typing for the specified judgments. | 02/07 | M001, M017 | Separate theorem and proof | TBD | Not started |
+| USDT-M019 | Canonical forms holds for each relevant type/value constructor and permitted runtime outcome. | 07 | M001–M004, M007, M009 | Constructor-by-constructor theorem family | TBD | Not started |
+| USDT-M020 | Classical principles and extensions preserve the declared logical properties under their explicit assumptions. | 03/07 | Selected STT/logical policy | Separate soundness/consistency result per adopted extension | TBD | Not started |
+| USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
+| USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
+| USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
+| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | TBD | Not started |
+
+Rows M017–M024 are separate theorem-level obligations, not optional restatements. Additional lemmas discovered from the inference-rule inventory must receive new IDs.
+
+## 4. Python semantic correspondence obligations
+
+A single broad Python theorem is not sufficient for every language feature. Each supported feature must create a row or linked sub-register entry using this template:
+
+| Field | Required content |
+|---|---|
+| Feature ID | PYSEM-Mxxx plus a stable feature suffix if needed |
+| CPython baseline | Version, patch release, build configuration, platform, and relevant flags |
+| Python construct | Exact syntax and runtime behavior claimed |
+| USDT model | Formal values, state, effects, exceptions, and evaluation rules |
+| Translation | Source-to-USDT rule and source-location mapping |
+| Claim | Exact simulation, correspondence, or refinement statement |
+| Assumptions | Native contracts, external calls, environment, and excluded behaviors |
+| Conformance | Reference tests and corpus, separately from proof |
+| Artifact/review | Formal artifact, reproducible command, and independent reviewer |
+| Status | Not started until the evidence is complete |
 
 | ID | Claim / obligation | Phase | Required evidence | Status |
 |---|---|---:|---|---|
-| USDT-M001 | Well-formedness of syntax and contexts | 01 | Formal rules and proof | Not started |
-| USDT-M002 | Typing and substitution properties | 02 | Formal proof | Not started |
-| USDT-M003 | Universe consistency and admissibility | 02 | Formal rules and metatheory | Not started |
-| USDT-M004 | Admissibility of inductive definitions and elimination | 02 | Positivity/formation proof | Not started |
-| USDT-M005 | Selected STT embedding preserves typing and derivations | 03 | Embedding and preservation proof | Not started |
-| USDT-M006 | Stated conservativity result for the selected STT fragment | 03 | Formal proof or documented counter-result | Not started |
-| USDT-M007 | Dynamic refinement is justified by runtime evidence | 04 | Typing and operational safety proof | Not started |
-| USDT-M008 | Dynamic compatibility/precision rules preserve stated guarantees | 04 | Formal gradual/safety results | Not started |
-| USDT-M009 | State and effect transitions preserve the selected typing guarantees | 05 | Operational metatheory | Not started |
-| USDT-M010 | Type-level conversion/normalization has its stated termination properties | 06 | Formal proof | Not started |
-| USDT-M011 | Conversion algorithm is correct for the specified judgment | 06 | Algorithmic correspondence proof | Not started |
-| USDT-M012 | Subject reduction / type preservation | 07 | Formal proof | Not started |
-| USDT-M013 | Progress with explicit runtime outcomes | 07 | Formal proof | Not started |
-| USDT-M014 | Confluence or required conversion correctness property | 07 | Formal proof | Not started |
-| USDT-M015 | Consistency of the selected logical foundation | 07 | Relative/absolute consistency argument with assumptions | Not started |
-| USDT-M016 | Soundness of the dynamic extension | 07 | Formal proof | Not started |
-| PYSEM-M001 | Python-to-USDT translation preserves relevant execution meaning | 08 | Correspondence/simulation proof | Not started |
-| PYSEM-M002 | Claimed Python construct coverage matches the stated semantics | 08 | Coverage catalogue and conformance evidence | Not started |
-| PVER-M001 | Verification-condition generation is sound for the program logic | 09 | Formal soundness proof | Not started |
-| PVER-M002 | Counterexample classification denotes a valid violating execution | 09 | Formal definition and validation evidence | Not started |
-| KERN-M001 | Rust checker conforms to the specified kernel rules | 11 | Implementation correspondence/conformance evidence | Not started |
-| KERN-M002 | Invalid proof objects cannot receive successful validation | 11 | Formal argument plus negative/adversarial tests | Not started |
+| PYSEM-M001 | The declared Python-to-USDT translation preserves the modeled execution meaning for each claimed feature. | 08 | Feature-indexed simulation/correspondence proofs | Not started |
+| PYSEM-M002 | The claimed Python construct coverage matches the versioned coverage catalogue. | 08 | Coverage catalogue and CPython conformance evidence | Not started |
+| PYSEM-M003 | Each supported Python feature has an explicit semantic, translation, and proof obligation record. | 08 | Completed per-feature template rows; unsupported features excluded from claims | Not started |
 
-## 4. Per-claim evidence record
+The initial reference snapshot is Python Language Reference 3.15 / CPython 3.15.3. Concurrency, thread interleavings, and free-threaded execution remain excluded from the initial subset unless a later reviewed model adds them.
 
-Before changing an entry from Not started, record:
+## 5. Program-verification obligations
 
-- exact theorem or property statement;
-- definitions and assumptions;
+| ID | Claim / obligation | Phase | Dependencies | Required evidence | Status |
+|---|---|---:|---|---|---|
+| PVER-M001 | Verification-condition generation is sound for the declared program logic and Python subset. | 09 | PYSEM rows for used features, USDT metatheory | Formal soundness proof | Not started |
+| PVER-M002 | A reported counterexample denotes a valid violating execution in the modeled semantics. | 09 | Python model and exception/state rules | Formal definition, validation tests, and correspondence evidence | Not started |
+
+## 6. Kernel and implementation-assurance obligations
+
+| ID | Claim / obligation | Phase | Dependencies | Required evidence | Status |
+|---|---|---:|---|---|---|
+| KERN-M001 | The Rust checker implements the specified syntax, typing, conversion, and proof-object checking rules within its declared scope. | 11 | Phase 10 specification; relevant USDT results | Reference-model correspondence/conformance evidence, tests, and implementation report | Not started |
+| KERN-M002 | Invalid, malformed, unsupported, or resource-exhausted proof objects cannot produce a successful validation result. | 11 | KERN-M001 | Fail-closed argument, negative/adversarial tests, and audit | Not started |
+| KERN-M003 | The Rust checker TCB and its residual implementation trust assumptions are accurately stated and independently assessed. | 10/11 | ADR-PYP-001, Phase 10 TCB specification | TCB/dependency inventory, source/unsafe-code audit, conformance report, and residual-risk record | Not started |
+
+KERN-M003 is an implementation-assurance obligation, not a theorem that the Rust code is formally verified. If the assurance target changes, update this row and ADR-PYP-001.
+
+## 7. Per-claim evidence record
+
+Before changing any entry from Not started, record:
+
+- exact theorem/property statement or implementation claim;
+- definitions, assumptions, scope, and exclusions;
 - source specification and stable section;
-- proof artifact or derivation;
-- kernel/checker version where applicable;
-- dependencies and axioms;
-- test evidence, clearly distinguished from proof;
-- independent review scope and result;
-- limitations and unresolved obligations.
+- proof artifact or implementation evidence;
+- checker/tool/kernel version and reproducible command;
+- dependencies, axioms, imports, and trust assumptions;
+- tests, explicitly distinguished from proof;
+- independent review scope, reviewer, and result;
+- limitations, open obligations, and phase decision.
 
-## 5. Axiom and assumption discipline
+## 8. Axiom and assumption discipline
 
-Every axiom, postulate, trusted external theorem, native contract, or semantic assumption must be listed and linked to dependent results. No hidden axiom is permitted.
+Every axiom, postulate, trusted external theorem, native contract, runtime oracle, platform assumption, or semantic abstraction must be listed and linked to dependent results. No hidden axiom is permitted.
 
-## 6. Register change control
+## 9. Register change control
 
-A new claim receives a stable ID. Existing IDs are not reused. Corrections to statements or dependencies must be recorded with rationale. A superseded claim remains traceable to its replacement.
+A new claim receives a stable ID. Existing IDs are not reused. Corrections to statements or dependencies must be recorded with rationale. A superseded claim remains traceable to its replacement. A phase cannot be accepted while a mandatory row is omitted from its gate or silently grouped under a vague summary.

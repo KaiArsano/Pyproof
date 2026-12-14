@@ -18,7 +18,13 @@
 
 - [Mathematical Work Plan](plans/mathematical-work-plan.md)
 - [Phase Acceptance Criteria](plans/phase-acceptance-criteria.md)
+- [Initial Milestones](plans/milestones.md)
 - [Proof Register](research/proof-register.md)
+- [Mathematical Verification Protocol](research/verification-protocol.md)
+- [Research Glossary](research/glossary.md)
+- [Open-Question Register](research/open-questions.md)
+- [Risk Register](research/risk-register.md)
+- [Prior-Art Scope](research/prior-art.md)
 - [Optional Novelty Register](research/novelty-register.md)
 
 ## Governance
@@ -26,6 +32,7 @@
 - [Traceability and Integration](governance/traceability-and-integration.md)
 - [Adoption and Tailoring](governance/adoption-and-tailoring-guide.md)
 - [Decision Records](decisions/README.md)
+- [ADR-PYP-001: Rust Kernel Assurance](decisions/ADR-PYP-001-kernel-assurance.md)
 - [Audit Records](audits/README.md)
 
 ## Document status
