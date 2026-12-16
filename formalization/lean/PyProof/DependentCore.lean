@@ -23,7 +23,7 @@ inductive Identity {A : Type u} (a : A) : A → Type u where
   | refl : Identity a a
 
 /-- Transport along the indexed identity family. -/
-theorem identityTransport {A : Type u} (P : A → Type v)
+def identityTransport {A : Type u} (P : A → Type v)
     {a b : A} (e : Identity a b) (ha : P a) : P b := by
   cases e
   exact ha
