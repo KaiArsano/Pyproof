@@ -161,16 +161,6 @@ OPEN-PYP-005, the Rust kernel assurance decision, is not changed by this Phase 0
 Conditions: maintainer approval/revision of ADR-PYP-002; qualified independent review; propagation of any changed decisions. The CPython 3.15.3 execution condition is now satisfied for the bounded pilot only. Permitted downstream use is provisional Phases 01–03 specification work only. No final calculus rule, soundness, novelty or arbitrary-Python correctness claim is licensed.
 
 
-## 10. Review and conditional-acceptance record
-
-- **Accountable owner for closure:** Project Maintainer.
-- **Authoring record:** AI-assisted research drafting; maintainer authorship/approval attribution remains to be recorded.
-- **Reviewer:** Not assigned/recorded.
-- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
-- **Approver:** Project Maintainer; approval pending.
-- **Permitted downstream use:** The Phase 00 baseline may guide provisional Phase 01–03 development. It may not be cited as an approved calculus decision or as proof of Python semantic correctness.
-- **Closure conditions:** Maintainer resolves ADR-PYP-002; an eligible independent reviewer examines the baseline and pilot evidence; the reviewed exact commit and decision are recorded.
-
 ## 9. Validation evidence (2026-12-16)
 
 The Stage I validation workflow passed on source commit `00dbf1d9583f2ad7101440c276c4f29d6a241494`:
@@ -182,3 +172,12 @@ The Stage I validation workflow passed on source commit `00dbf1d9583f2ad7101440c
 
 This is executable-test evidence for the exact pilot subset and runner. It does not make the structural certificate a proof object, establish an operational semantics for general Python, or prove the USDT dynamic typing rules. The workflow log preserves the runner configuration and test output.
 
+## 10. Review and conditional-acceptance record
+
+- **Accountable owner for closure:** Project Maintainer.
+- **Authoring record:** AI-assisted research drafting; maintainer authorship/approval attribution remains to be recorded.
+- **Reviewer:** Not assigned/recorded.
+- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
+- **Approver:** Project Maintainer; approval pending.
+- **Permitted downstream use:** The Phase 00 baseline may guide provisional Phase 01–03 development. It may not be cited as an approved calculus decision or as proof of Python semantic correctness.
+- **Closure conditions:** Maintainer resolves ADR-PYP-002; an eligible independent reviewer examines the baseline and pilot evidence; the reviewed exact commit and decision are recorded.
