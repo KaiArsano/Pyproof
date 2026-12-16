@@ -3,53 +3,42 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PRIORART-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | Draft |
 | Owner | Project Maintainer |
-| Scope | Prior-art research relevant to unified type theory, dynamic/dependent typing, Python semantics, and Python verification |
+| Scope | Prior art relevant to unified type theory, dynamic/dependent typing, Python semantics and Python verification |
 | Created | 2026-12-14 |
-| Updated | 2026-12-14 |
+| Updated | 2026-12-16 |
 
 ## 1. Purpose and limits
 
-This document defines a minimum prior-art scope. It is not an exhaustive literature review and does not claim novelty for USDT. The Phase 00 review must compare assumptions, semantic coverage, trust boundaries, proof guarantees, supported language versions, and limitations rather than comparing names or feature lists alone.
+This register defines the research landscape that constrains USDT. It is not an exhaustive systematic review and does not claim novelty. Detailed source notes and comparison are in [Phase 00 Literature Review](phase-00-literature-review.md).
 
-The project objective remains one unified calculus incorporating STT, DTT, and first-class dynamic typing, with its own Rust proof kernel and Python as the first integration target.
+USDT remains the intended single calculus integrating STT, DTT and first-class dynamic typing, with an independently specified Rust proof kernel and Python as the first integration target.
 
-## 2. Initial research anchors
+## 2. Initial primary-source anchors
 
-| Work | Area | What PyProof must compare |
+| Work | Area | Comparison required |
 |---|---|---|
-| [Nagini](https://github.com/marcoeilers/nagini) | Static verification of Python using the Viper infrastructure | Supported Python subset, restrictions on dynamic object behavior and magic-method overrides, contract logic, trusted backend, and proof boundary. |
-| [ESBMC-Python](https://arxiv.org/abs/2407.03472) | Bounded model checking for Python programs | Translation to an intermediate representation, SMT-based bounded reasoning, loop bounds, type inference/annotations, and what is or is not a universal proof. |
-| [VeriPy](https://arxiv.org/abs/2610.02814) | Source-preserving verification and compatibility checking for Python components | Contract/proof-hook workflow, use of external provers, explicit dependency models, relational compatibility checks, and the limits of admitted executable bodies. |
-| [Python: The Full Monty](https://cs.brown.edu/~sk/Publications/Papers/Published/pmmwplck-python-full-monty/) | Formal modeling and conformance-oriented study of Python/CPython semantics | How a reference semantics is related to an implementation, how conformance evidence is collected, and why the two claims are separate. |
-| [Gradualizing the Calculus of Inductive Constructions](https://arxiv.org/abs/2011.10618) | Gradual dependent type theory | The trade-off between graduality, normalization, and dependent-product universe closure; which property a candidate design must weaken or restrict. |
-| [GRIP](https://arxiv.org/abs/2209.00975) | Gradual refinement of a dependent type theory | How a restricted gradual design preserves selected metatheoretic properties and what guarantees it gives up. |
-
-These anchors are research leads. Their inclusion does not mean their systems are interchangeable with USDT or that every result transfers to PyProof.
+| [Church, A Formulation of the Simple Theory of Types (1940)](https://doi.org/10.2307/2266170) | Simple type theory / higher-order logic | Simple type grammar, function types, truth type, lambda-conversion and logical assumptions |
+| [Martin-Löf type theory and Calculus of Inductive Constructions](https://coq.inria.fr/doc/) | Dependent type theory | Π/Σ, identity, universes, inductives, conversion and consistency assumptions |
+| [Gradualizing the Calculus of Inductive Constructions (2020)](https://arxiv.org/abs/2011.10618) | Gradual dependent type theory | Trade-off among graduality, normalization and universe closure under dependent products |
+| [A Reasonably Gradual Type Theory / GRIP (2022)](https://arxiv.org/abs/2209.00975) | Gradual dependent type theory | Separate gradual and strict proposition sorts, precision, exceptions and indexed-inductive limitations |
+| [Python: The Full Monty (OOPSLA 2013)](https://cs.brown.edu/people/sk/Publications/Papers/Published/pmmwplck-python-full-monty/) | Formal Python semantics | Small-step semantics, source translation and implementation conformance |
+| [Nagini (CAV 2018)](https://doi.org/10.1007/978-3-319-96145-3_33) | Static Python verification | Supported typed subset, Viper backend, concurrency and permission/contract model |
+| [ESBMC-Python (2024)](https://arxiv.org/abs/2407.03472) | Bounded model checking | AST/IR/SMT pipeline, bounds, type inference and bounded-vs-unbounded claims |
+| [VeriPy (2026 preprint)](https://arxiv.org/abs/2610.02814) | Source-preserving verification and compatibility | Python contracts/proof hooks, admitted bodies, dependency models and update compatibility |
 
 ## 3. Required comparison dimensions
 
-For each relevant work, record:
+For every source record its exact formal language/type theory, status of dynamic typing, STT/DTT coverage, runtime model, Python version, soundness hypotheses, unsupported constructs, trust base, reproducibility and concrete differences from USDT.
 
-1. Formal language and type-theory foundation.
-2. Whether dynamic typing is native, gradual, annotation-driven, or a boundary.
-3. Whether dependent types and simple-type/HOL capabilities are included.
-4. Operational model: values, heap, aliasing, mutation, exceptions, effects, scheduling, and divergence.
-5. Python version and implementation target, if any.
-6. Soundness theorem and exact assumptions.
-7. Treatment of unsupported constructs, native extensions, and reflection.
-8. Trusted computing base and implementation-assurance claims.
-9. Evidence artifact, reproducibility, and independent review.
-10. Differences from the proposed USDT objective.
+## 4. Phase 00 finding
 
-## 4. Python verifier scope
+STT gives an explicit source fragment but not DTT/dynamic integration. Dependent theories provide constructors but their universes, inductive rules and conversion properties must be re-established. Gradual dependent typing has nontrivial metatheoretic trade-offs. Python verifiers demonstrate useful methods but use different subsets and proof boundaries. Formal Python semantics supports per-feature semantics and conformance rather than claims based on syntax translation alone.
 
-The Phase 00 survey MUST include static verification systems (including Nagini), bounded/model-checking systems (including ESBMC-Python), source-preserving and proof-assistant-integrated systems (including VeriPy), and formal Python/CPython semantics work. The survey MUST also search for newer or directly competing tools before Phase 00 is accepted.
-
-The existence of other Python verifiers is not itself a reason to abandon PyProof. It constrains the novelty claim and helps identify where semantic coverage, logic, and trust assumptions differ.
+See [the full literature review](phase-00-literature-review.md).
 
 ## 5. Review process
 
-For each anchor, maintain a short source note with bibliographic details, version/date, reviewed sections, claims used, limitations, and reviewer. A later publication or repository change may require an update. Do not cite a tool's marketing description as a soundness result.
+For new work add a source note with bibliographic details, version/date, reviewed material, claims used, limitations and reviewer. Do not use marketing material as proof of soundness or infer novelty from a short search.
