@@ -1,0 +1,92 @@
+name: Stage I mathematical validation
+
+on:
+  push:
+    branches:
+      - research/stage-00-03-usdt-foundation
+  pull_request:
+    paths:
+      - 'docs/math/**'
+      - 'docs/research/phase-00-literature-review.md'
+      - 'docs/decisions/ADR-PYP-002-foundational-calculus-baseline.md'
+      - 'formalization/lean/**'
+      - 'experiments/phase00-pilot/**'
+      - '.github/workflows/stage1-mathematical-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage1-math-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phase00-pilot:
+    name: Phase 00 pilot on CPython 3.15.3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up reference CPython
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.15.3'
+
+      - name: Record interpreter and platform
+        run: |
+          python --version
+          python - <<'PY'
+          import platform
+          import sys
+          import sysconfig
+          print("implementation:", sys.implementation)
+          print("platform:", platform.platform())
+          print("machine:", platform.machine())
+          print("Py_GIL_DISABLED:", sysconfig.get_config_var("Py_GIL_DISABLED"))
+          for key in ("SOABI", "CONFIG_ARGS", "CC", "CFLAGS"):
+              print(f"{key}:", sysconfig.get_config_var(key))
+          PY
+
+      - name: Run candidate-certificate structural check
+        working-directory: experiments/phase00-pilot
+        run: |
+          python translator.py increment.py > certificate.json
+          python checker.py increment.py certificate.json
+
+      - name: Run finite pilot tests
+        working-directory: experiments/phase00-pilot
+        run: python -m unittest -v
+
+  lean-formalization:
+    name: Lean 4.37.0 research formalization
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: formalization/lean
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: false
+
+      - name: Report toolchain
+        run: lean --version
+
+      - name: Build formalization
+        run: lake build
+
+      - name: Print theorem axiom dependencies
+        run: lake env lean PyProof.lean
