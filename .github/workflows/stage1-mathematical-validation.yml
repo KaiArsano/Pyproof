@@ -77,11 +77,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Install pinned Lean toolchain
-        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
-        with:
-          lake-package-directory: formalization/lean
-          use-mathlib-cache: false
+      - name: Install pinned Lean 4.37.0 toolchain and generate Lake manifest
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSLo "$RUNNER_TEMP/elan-init.sh" \
+            "https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake --version
+          lake update
 
       - name: Report toolchain
         run: lean --version
