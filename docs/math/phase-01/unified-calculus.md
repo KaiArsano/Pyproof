@@ -191,11 +191,33 @@ It does not yet implement context well-formedness rules, a type checker/derivati
 
 The next formal task is to define context-indexed derivations and prove weakening/substitution for the common static fragment before dynamic rules are admitted.
 
+## 8.1 Requirement and theorem traceability
+
+| Requirement | Phase 01 contribution | Theorem / result ID |
+|---|---|---|
+| REQ-USDT-001 | One grammar and shared judgments for simple, dependent, logical and reserved dynamic constructs | USDT-M001 |
+| REQ-USDT-005 | Explicitly separate equality and compatibility judgments | USDT-M001 |
+| REQ-EVID-001 | Distinguish syntax representation and CI checking from a proved derivation system | USDT-M001, USDT-M024 |
+
+USDT-M001 and USDT-M024 remain in progress because the current Lean module represents syntax and judgment forms but does not provide a derivation relation or prove context formation. Weakening and substitution are prerequisite work tracked by USDT-M017/M018.
+
+
 ## 9. Phase 01 gate
 
 **Current disposition: Conditionally Accepted for syntax-baseline development only.**
 
 Conditions: maintainer accepts the grammar; context formation and a context-indexed derivation relation are formalized; weakening/substitution are proved; an independent verifier checks grammar/rule correspondence. The Lean AST compilation condition is satisfied by [Stage I validation #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). The AST still does not implement a type checker or prove the rules. No claim of type safety, decidability, normalization or dynamic soundness follows from the AST.
+
+
+## 11. Review and conditional-acceptance record
+
+- **Accountable owner for closure:** Project Maintainer.
+- **Authoring record:** AI-assisted specification/formalization preparation; maintainer attribution is pending.
+- **Reviewer:** Not assigned/recorded.
+- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
+- **Approver:** Project Maintainer; approval pending.
+- **Permitted downstream use:** Grammar and syntax AST may be used as provisional design material only. No later phase may rely on unproved typing, context or substitution properties as accepted foundations.
+- **Closure conditions:** Phase 00 must be accepted; complete inference/context rules and context-indexed derivations must be supplied; USDT-M001/M024 must be discharged for the declared scope; required independent review must be recorded.
 
 ## 10. Validation result
 
