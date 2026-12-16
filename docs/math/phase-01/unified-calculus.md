@@ -209,6 +209,10 @@ USDT-M001 and USDT-M024 remain in progress because the current Lean module repre
 Conditions: maintainer accepts the grammar; context formation and a context-indexed derivation relation are formalized; weakening/substitution are proved; an independent verifier checks grammar/rule correspondence. The Lean AST compilation condition is satisfied by [Stage I validation #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). The AST still does not implement a type checker or prove the rules. No claim of type safety, decidability, normalization or dynamic soundness follows from the AST.
 
 
+## 10. Validation result
+
+Lean 4.37.0 successfully built `PyProof.CoreSyntax` as part of an 11-job Lake build. This checks the mutually recursive syntax and judgment data representation. It does not check a declarative inference system, context validity, binding/substitution, conversion, or runtime semantics. USDT-M001 and USDT-M024 therefore remain In progress / proof pending; Phase 01 is not accepted.
+
 ## 11. Review and conditional-acceptance record
 
 - **Accountable owner for closure:** Project Maintainer.
@@ -218,8 +222,3 @@ Conditions: maintainer accepts the grammar; context formation and a context-inde
 - **Approver:** Project Maintainer; approval pending.
 - **Permitted downstream use:** Grammar and syntax AST may be used as provisional design material only. No later phase may rely on unproved typing, context or substitution properties as accepted foundations.
 - **Closure conditions:** Phase 00 must be accepted; complete inference/context rules and context-indexed derivations must be supplied; USDT-M001/M024 must be discharged for the declared scope; required independent review must be recorded.
-
-## 10. Validation result
-
-Lean 4.37.0 successfully built `PyProof.CoreSyntax` as part of an 11-job Lake build. This checks the mutually recursive syntax and judgment data representation. It does not check a declarative inference system, context validity, binding/substitution, conversion, or runtime semantics. USDT-M001 and USDT-M024 therefore remain In progress / proof pending; Phase 01 is not accepted.
-
