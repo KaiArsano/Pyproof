@@ -10,6 +10,7 @@
 | Scope | USDT research baseline and initial Python semantic scope |
 | Created | 2026-12-16 |
 | Updated | 2026-12-16 |
+| Baseline commit | `42e3323369252209edfdf8ebbc1d22e3601af6ff` (`main`) |
 
 ## 1. Outcome
 
@@ -130,10 +131,10 @@ No novelty claim is made. These sources constrain the design; they do not establ
 | OPEN-PYP-002 | Proposed STT fragment specified in Phase 03 | Maintainer approval and derivation-preservation proof |
 | OPEN-PYP-003 | Proposed universe policy specified in Phase 02 | Universe/admissibility metatheory and independent review |
 | OPEN-PYP-004 | Lean 4.37.0 proposed for research mechanization | CI confirmation and maintainer acceptance |
-| OPEN-PYP-006 | CPython 3.15.3 proposed | Record exact CI build and approve update policy |
+| OPEN-PYP-006 | CPython 3.15.3 executed in CI | Exact runner/build recorded below; maintainer must approve patch-update policy |
 | OPEN-PYP-007 | Concurrency/free-threaded excluded from initial subset | Long-term concurrency decision remains open |
 | OPEN-PYP-008 | Floating point excluded from initial subset | Detailed model remains a Phase 12 prerequisite |
-| OPEN-PYP-009 | Existing pilot inspected | Run on CPython 3.15.3 and preserve logs |
+| OPEN-PYP-009 | Existing pilot executed on CPython 3.15.3; structural check and 7 tests passed | Structural-only certificate; not a USDT proof object; formal semantics and independent review remain open |
 | OPEN-PYP-010 | Native extensions excluded from initial subset | Define contracts/ABI/ownership before Phase 08 claims |
 | OPEN-PYP-011 | Async and thread semantics excluded from initial subset | Long-term semantics remain open |
 
@@ -143,4 +144,16 @@ OPEN-PYP-005, the Rust kernel assurance decision, is not changed by this Phase 0
 
 **Current disposition: Conditionally Accepted for research-baseline drafting only.**
 
-Conditions: maintainer approval/revision of ADR-PYP-002; CPython 3.15.3 CI; qualified independent review; propagation of any changed decisions. Permitted downstream use is provisional Phases 01–03 specification work only. No final calculus rule, soundness, novelty or Python-correctness claim is licensed.
+Conditions: maintainer approval/revision of ADR-PYP-002; qualified independent review; propagation of any changed decisions. The CPython 3.15.3 execution condition is now satisfied for the bounded pilot only. Permitted downstream use is provisional Phases 01–03 specification work only. No final calculus rule, soundness, novelty or arbitrary-Python correctness claim is licensed.
+
+## 9. Validation evidence (2026-12-16)
+
+The Stage I validation workflow passed on source commit `00dbf1d9583f2ad7101440c276c4f29d6a241494`:
+- Runner: Ubuntu 24.04, x86-64.
+- Interpreter: CPython 3.15.3; `SOABI=cpython-315-x86_64-linux-gnu`; `Py_GIL_DISABLED=0`.
+- The existing candidate-certificate structural check passed.
+- All 7 existing pilot unit tests passed.
+- Workflow run: [Stage I validation #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816).
+
+This is executable-test evidence for the exact pilot subset and runner. It does not make the structural certificate a proof object, establish an operational semantics for general Python, or prove the USDT dynamic typing rules. The workflow log preserves the runner configuration and test output.
+
