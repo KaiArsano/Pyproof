@@ -89,3 +89,13 @@ KERN-M003 is implementation assurance, not a theorem that Rust code is formally 
 Every axiom, postulate, trusted external theorem, native contract, runtime oracle, platform assumption or semantic abstraction must be listed and linked to dependent results. The three named logical assumptions in STT formalization are source-profile assumptions; they must not discharge a consistency theorem.
 
 Before changing status, record exact claim, definitions, assumptions, scope, specification, artifact, toolchain, clean-check command, imports, axioms/admissions, reviewer, limitations and phase decision.
+
+## 8. Stage I validation snapshot
+
+The following CI evidence applies to source commit `00dbf1d9583f2ad7101440c276c4f29d6a241494`:
+- Stage I validation: [run 49739925816](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816) — passed; CPython 3.15.3 pilot structural check and 7 tests; Lean 4.37.0 Lake build and axiom report.
+- Documentation validation: [run 49739925631](https://github.com/KaiArsano/Pyproof/actions/runs/49739925631) — passed; controlled-document metadata and local links.
+- PR audit: [run 49739925602](https://github.com/KaiArsano/Pyproof/actions/runs/49739925602) — passed.
+
+Evidence class: executable tests, document validation, and Lean-kernel checking of the bounded research declarations. This is not a USDT-kernel proof object and does not discharge USDT-M001 through USDT-M006 or USDT-M017/M018/M020/M021. The corresponding statuses above remain unchanged where their actual mathematical obligations are still open. No independent reviewer has been recorded; phase acceptance is not inferred from green CI.
+
