@@ -22,7 +22,7 @@ def Denote (I : Type) : SimpleTy → Type
 
 inductive Context where
   | nil
-  | snoc (prefix : Context) (type : SimpleTy)
+  | snoc (parent : Context) (type : SimpleTy)
 
 inductive Var : Context → SimpleTy → Type where
   | here {Γ : Context} {A : SimpleTy} :
@@ -61,12 +61,12 @@ def Env (I : Type) : Context → Type
 def lookup {I : Type} {Γ : Context} {A : SimpleTy} :
     Var Γ A → Env I Γ → Denote I A
   | .here, (_, value) => value
-  | .there variable, (environment, _) => lookup variable environment
+  | .there varRef, (environment, _) => lookup varRef environment
 
 /-- Denotation of an intrinsically well-typed source term. -/
 def interpret {I : Type} {Γ : Context} {A : SimpleTy} :
     Term Γ A → Env I Γ → Denote I A
-  | .var variable, environment => lookup variable environment
+  | .var varRef, environment => lookup varRef environment
   | .lam body, environment =>
       fun value => interpret body (environment, value)
   | .app function argument, environment =>
