@@ -7,7 +7,7 @@ typing rules, reduction, conversion, or runtime-evidence validity.
 
 namespace PyProof.CoreSyntax
 
-inductive Sort where
+inductive SortTag where
   | prop
   | type (level : Nat)
 
@@ -52,7 +52,7 @@ abbrev Context := List TypeExpr
 /-- Data representation of judgment families listed in the Phase 01 specification. -/
 inductive Judgment where
   | contextWellFormed (context : Context)
-  | formation (context : Context) (type : TypeExpr) (sort : Sort)
+  | formation (context : Context) (type : TypeExpr) (sort : SortTag)
   | typing (context : Context) (term : Expr) (type : TypeExpr)
   | typeDefinitionalEquality (context : Context) (left right : TypeExpr) (sort : Sort)
   | termDefinitionalEquality (context : Context) (left right : Expr) (type : TypeExpr)
