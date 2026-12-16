@@ -21,6 +21,10 @@ This directory contains detailed mathematical results and phase reports for USDT
 | 02 | [Dependent type foundation](phase-02/dependent-core.md) | Universe policy proposal, Π/Σ/identity rules, inductive fragment and proof obligations |
 | 03 | [STT/HOL integration](phase-03/stt-integration.md) | Exact source fragment, target interpretation, logical assumptions and proof boundary |
 
+## Validation evidence
+
+- [Stage I validation report](stage1-validation-report.md): CPython 3.15.3 pilot, Lean 4.37.0 build, axiom report, documentation validation and PR audit.
+
 ## Formalization evidence
 
 The [Lean research formalization](../../formalization/lean/README.md) is a mechanization aid for the abstract theory. It is not the PyProof product kernel and does not, by itself, establish that the proposed USDT rules have been accepted or proved.
