@@ -80,6 +80,7 @@ jobs:
       - name: Install pinned Lean toolchain
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
+          lake-package-directory: formalization/lean
           use-mathlib-cache: false
 
       - name: Report toolchain
