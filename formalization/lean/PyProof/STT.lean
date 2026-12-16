@@ -85,7 +85,7 @@ def interpret {I : Type} {Γ : Context} {A : SimpleTy} :
       fun x => fun y => x = y
 
 /-- Interpretation returns an element of the translation of the source type. -/
-theorem interpretationHasTranslatedType {I : Type} {Γ : Context}
+def interpretationHasTranslatedType {I : Type} {Γ : Context}
     {A : SimpleTy} (term : Term Γ A) (environment : Env I Γ) :
     Denote I A := interpret term environment
 
