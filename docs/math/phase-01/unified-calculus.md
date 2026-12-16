@@ -9,6 +9,7 @@
 | Scope | Proposed common syntax and judgment framework for USDT |
 | Created | 2026-12-16 |
 | Updated | 2026-12-16 |
+| Baseline commit | `42e3323369252209edfdf8ebbc1d22e3601af6ff` (`main`) |
 
 ## 1. Objective and disposition
 
@@ -185,7 +186,7 @@ It does not yet implement context well-formedness rules, a type checker/derivati
 
 | ID | Required result | Current evidence/status |
 |---|---|---|
-| USDT-M001 | Syntax, contexts, declarations and judgments well formed | Proposed grammar/AST; Lean CI pending; no derivation theorem yet |
+| USDT-M001 | Syntax, contexts, declarations and judgments well formed | Proposed grammar/AST; Lean 4.37.0 build passed on source commit `00dbf1d`; no derivation theorem yet |
 | USDT-M024 | Context extension/declaration formation preserved | Rule schema specified; proof not established |
 
 The next formal task is to define context-indexed derivations and prove weakening/substitution for the common static fragment before dynamic rules are admitted.
@@ -194,4 +195,9 @@ The next formal task is to define context-indexed derivations and prove weakenin
 
 **Current disposition: Conditionally Accepted for syntax-baseline development only.**
 
-Conditions: maintainer accepts the grammar; Lean CI confirms AST compilation; context formation/weakening/substitution are formalized; an independent verifier checks grammar/rule correspondence. No claim of type safety, decidability, normalization or dynamic soundness follows from the AST.
+Conditions: maintainer accepts the grammar; context formation and a context-indexed derivation relation are formalized; weakening/substitution are proved; an independent verifier checks grammar/rule correspondence. The Lean AST compilation condition is satisfied by [Stage I validation #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). The AST still does not implement a type checker or prove the rules. No claim of type safety, decidability, normalization or dynamic soundness follows from the AST.
+
+## 10. Validation result
+
+Lean 4.37.0 successfully built `PyProof.CoreSyntax` as part of an 11-job Lake build. This checks the mutually recursive syntax and judgment data representation. It does not check a declarative inference system, context validity, binding/substitution, conversion, or runtime semantics. USDT-M001 and USDT-M024 therefore remain In progress / proof pending; Phase 01 is not accepted.
+
