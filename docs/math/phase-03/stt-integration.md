@@ -9,6 +9,7 @@
 | Scope | Selected Church-style STT/HOL fragment and proposed USDT interpretation |
 | Created | 2026-12-16 |
 | Updated | 2026-12-16 |
+| Baseline commit | `42e3323369252209edfdf8ebbc1d22e3601af6ff` (`main`) |
 
 ## 1. Objective and disposition
 
@@ -142,6 +143,16 @@ The root module uses Lean's axiom report commands. These axioms are assumptions,
 
 **Current disposition: Conditionally Accepted for source-fragment and interpretation development only.**
 
-Conditions: maintainer approves source fragment and named assumptions; Lean CI confirms AST/interpretation/beta theorem; source and target derivation systems exist; derivation preservation is proved; conservativity limitation remains explicit; eligible independent verifier reviews assumptions and proof correspondence.
+Conditions: maintainer approves source fragment and named assumptions; source and target derivation systems exist; derivation preservation is proved; conservativity limitation remains explicit; eligible independent verifier reviews assumptions and proof correspondence. Lean CI has confirmed compilation of the typed source AST, its interpretation and the beta-semantic theorem.
 
 A Lean semantic model does not mean the final USDT calculus is complete, consistent, conservative or sound.
+
+## 9. Validation result
+
+Lean 4.37.0 successfully compiled `PyProof.STT`. The beta-semantic theorem is axiom-free. The root axiom report shows:
+- excluded middle depends only on the named `PyProof.STT.excludedMiddle` assumption;
+- function extensionality depends only on `PyProof.STT.functionExtensionality`;
+- propositional extensionality depends only on `PyProof.STT.propositionExtensionality`.
+
+No hidden extra axiom appears in those three named declarations. This validates the bounded Lean model and its declared axiom boundary. It does not prove source-to-USDT derivation preservation because the target USDT derivation relation is not yet implemented; it does not prove conservativity. See [validation run #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). Phase 03 remains conditional and is not accepted.
+
