@@ -188,6 +188,16 @@ The package has no Mathlib dependency. Lean's universe-polymorphic Type u is the
 
 These rows must not be changed to Mechanized metatheory merely because example declarations compile.
 
+## 6.1 Requirement and theorem traceability
+
+| Requirement | Phase 02 contribution | Theorem / result ID |
+|---|---|---|
+| REQ-USDT-002 | Π, Σ, identity, universe and indexed-inductive core | USDT-M002, M003, M004, M017, M018, M021 |
+| REQ-EVID-001 | Explicit distinction between Lean host examples and USDT object-theory metatheory | USDT-M003, M004, M021 |
+
+The Lean model currently establishes selected host-theory examples only. The object-level universe and inductive obligations remain Proposed until the USDT derivation rules and required metatheory are encoded and checked.
+
+
 ## 7. Phase 02 gate
 
 **Current disposition: Conditionally Accepted for continued specification/formalization only.**
@@ -195,6 +205,17 @@ These rows must not be changed to Mechanized metatheory merely because example d
 Conditions: maintainer approves the Prop/Type_i and Π/Σ policy; complete universe/cumulativity rules are formalized in the object calculus; a context-indexed derivation system is supplied; weakening/substitution are proved; universe and inductive admissibility arguments are completed; an eligible independent verifier reviews the artifacts.
 
 No general normalization, logical consistency, inductive admissibility or type-safety theorem is claimed here.
+
+
+## 9. Review and conditional-acceptance record
+
+- **Accountable owner for closure:** Project Maintainer.
+- **Authoring record:** AI-assisted specification/formalization preparation; maintainer attribution is pending.
+- **Reviewer:** Not assigned/recorded.
+- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
+- **Approver:** Project Maintainer; approval pending.
+- **Permitted downstream use:** The Π/Σ/identity and universe rules are candidate specifications only. They cannot be used as accepted foundations for conversion, dynamic-soundness or kernel claims.
+- **Closure conditions:** Phase 01 must be accepted; the complete object-level universe/typing rules must be formalized; USDT-M002/M003/M004/M017/M018/M021 must be proved for the declared fragment; required independent review must be recorded.
 
 ## 8. Validation result
 
