@@ -117,6 +117,15 @@ To prove it, the source derivation relation, complete target derivation relation
 
 The Lean model makes source terms intrinsically type-indexed and interprets them into Lean types. This validates the denotation type of that AST and its beta-computation behavior; it is not a substitute for the full theorem above.
 
+## 4.1 Requirement and theorem traceability
+
+| Requirement | Phase 03 contribution | Theorem / result ID |
+|---|---|---|
+| REQ-USDT-001 | STT functions are interpreted as non-dependent instances of unified Π | USDT-M005 |
+| REQ-USDT-003 | Exact STT fragment, logical vocabulary and explicit classical/extensional assumptions | USDT-M005, M006, M020 |
+| REQ-USDT-005 | Distinguish HOL equality from target dependent identity | USDT-M005, M020 |
+| REQ-EVID-001 | Distinguish a checked semantic model from derivation preservation and conservativity | USDT-M005, M006, M020 |
+
 ## 5. Conservativity boundary
 
 No conservativity theorem is claimed.
@@ -156,3 +165,13 @@ Lean 4.37.0 successfully compiled `PyProof.STT`. The beta-semantic theorem is ax
 
 No hidden extra axiom appears in those three named declarations. This validates the bounded Lean model and its declared axiom boundary. It does not prove source-to-USDT derivation preservation because the target USDT derivation relation is not yet implemented; it does not prove conservativity. See [validation run #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). Phase 03 remains conditional and is not accepted.
 
+
+## 10. Review and conditional-acceptance record
+
+- **Accountable owner for closure:** Project Maintainer.
+- **Authoring record:** AI-assisted specification/formalization preparation; maintainer attribution is pending.
+- **Reviewer:** Not assigned/recorded.
+- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
+- **Approver:** Project Maintainer; approval pending.
+- **Permitted downstream use:** The selected source fragment and interpretation may guide provisional integration work. The target calculus must not claim to embed STT until derivation preservation is proved.
+- **Closure conditions:** Phases 01–02 must be accepted; equality/Prop mappings and assumptions must be fixed; USDT-M005 must be proved; USDT-M006 must retain its explicit limitation until resolved; USDT-M020 assumptions/results must be audited; independent verification must be recorded.
