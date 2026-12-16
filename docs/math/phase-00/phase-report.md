@@ -29,6 +29,20 @@ Phase 00 constrains the design before a foundational inference rule is accepted.
 7. Correctness is mandatory; novelty is optional.
 8. No result is called proved, mechanically checked or independently verified without the corresponding evidence.
 
+## 2.1 Stable requirement identifiers
+
+| Requirement ID | Requirement | Phase 00 evidence / trace |
+|---|---|---|
+| REQ-USDT-001 | STT, DTT and native dynamic typing must be capabilities of one calculus and one coherent judgment system. | Project invariant 1; Phase 01 grammar/judgments; M001 |
+| REQ-USDT-002 | The unified calculus must support the selected dependent type fragment, including Π, Σ, identity and admissible inductives. | Phase 02 design proposal; M002–M004, M017–M018, M021 |
+| REQ-USDT-003 | The selected STT/HOL fragment must be represented within the unified calculus with explicit logical assumptions. | Phase 03 source-fragment proposal; M005, M006, M020 |
+| REQ-USDT-004 | Dynamic runtime values, descriptors, checking and justified refinement are native requirements, not an Any-only boundary. | Project invariant 3; Phase 04 requirements carried into Stage I; M007–M008 |
+| REQ-USDT-005 | Definitional equality, propositional equality, logical equivalence, runtime compatibility and logical consistency remain distinct. | Project invariant 5; Phase 01 judgment catalogue |
+| REQ-PY-001 | Python-facing claims must identify a versioned language/runtime baseline and an explicit feature coverage boundary. | Section 4 coverage matrix; OPEN-PYP-006–011 |
+| REQ-EVID-001 | Mathematical proofs, mechanized proofs, runtime tests, conformance and independent review are distinct evidence classes. | Project invariants 7–8; verification protocol; Phase 00 pilot audit |
+
+These identifiers are the Phase 00 requirement crosswalk. A new requirement receives a new stable identifier; existing identifiers are not reused.
+
 ## 3. Baseline design proposals
 
 | Topic | Proposed baseline | Reason / consequence |
@@ -145,6 +159,17 @@ OPEN-PYP-005, the Rust kernel assurance decision, is not changed by this Phase 0
 **Current disposition: Conditionally Accepted for research-baseline drafting only.**
 
 Conditions: maintainer approval/revision of ADR-PYP-002; qualified independent review; propagation of any changed decisions. The CPython 3.15.3 execution condition is now satisfied for the bounded pilot only. Permitted downstream use is provisional Phases 01–03 specification work only. No final calculus rule, soundness, novelty or arbitrary-Python correctness claim is licensed.
+
+
+## 10. Review and conditional-acceptance record
+
+- **Accountable owner for closure:** Project Maintainer.
+- **Authoring record:** AI-assisted research drafting; maintainer authorship/approval attribution remains to be recorded.
+- **Reviewer:** Not assigned/recorded.
+- **Independent verifier:** Not assigned/recorded; no independent review is claimed.
+- **Approver:** Project Maintainer; approval pending.
+- **Permitted downstream use:** The Phase 00 baseline may guide provisional Phase 01–03 development. It may not be cited as an approved calculus decision or as proof of Python semantic correctness.
+- **Closure conditions:** Maintainer resolves ADR-PYP-002; an eligible independent reviewer examines the baseline and pilot evidence; the reviewed exact commit and decision are recorded.
 
 ## 9. Validation evidence (2026-12-16)
 
