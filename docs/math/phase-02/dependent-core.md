@@ -9,6 +9,7 @@
 | Scope | Candidate dependent fragment, universe policy and inductive discipline |
 | Created | 2026-12-16 |
 | Updated | 2026-12-16 |
+| Baseline commit | `42e3323369252209edfdf8ebbc1d22e3601af6ff` (`main`) |
 
 ## 1. Objective and disposition
 
@@ -191,6 +192,11 @@ These rows must not be changed to Mechanized metatheory merely because example d
 
 **Current disposition: Conditionally Accepted for continued specification/formalization only.**
 
-Conditions: maintainer approves the Prop/Type_i and Π/Σ policy; complete universe/cumulativity rules are formalized; a context-indexed derivation system is supplied; weakening/substitution are proved; universe and inductive admissibility arguments are completed; an eligible independent verifier reviews the artifacts.
+Conditions: maintainer approves the Prop/Type_i and Π/Σ policy; complete universe/cumulativity rules are formalized in the object calculus; a context-indexed derivation system is supplied; weakening/substitution are proved; universe and inductive admissibility arguments are completed; an eligible independent verifier reviews the artifacts.
 
 No general normalization, logical consistency, inductive admissibility or type-safety theorem is claimed here.
+
+## 8. Validation result
+
+Lean 4.37.0 successfully compiled `PyProof.DependentCore` in the 11-job Lake build. The axiom report lists `identityTransport` and `piBeta` as axiom-free; the Σ projection lemmas and the concrete `Vec`/`Even` declarations also compiled. These are bounded constructions in Lean's host type theory. They do not prove the proposed object-level `Type_i` hierarchy, its impredicative Prop rule, cumulative Π/Σ formation, a general positivity checker, or universe consistency. [Validation run #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). Phase 02 remains conditional and is not accepted.
+
