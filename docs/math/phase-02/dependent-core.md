@@ -207,6 +207,10 @@ Conditions: maintainer approves the Prop/Type_i and Π/Σ policy; complete unive
 No general normalization, logical consistency, inductive admissibility or type-safety theorem is claimed here.
 
 
+## 8. Validation result
+
+Lean 4.37.0 successfully compiled `PyProof.DependentCore` in the 11-job Lake build. The axiom report lists `identityTransport` and `piBeta` as axiom-free; the Σ projection lemmas and the concrete `Vec`/`Even` declarations also compiled. These are bounded constructions in Lean's host type theory. They do not prove the proposed object-level `Type_i` hierarchy, its impredicative Prop rule, cumulative Π/Σ formation, a general positivity checker, or universe consistency. [Validation run #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). Phase 02 remains conditional and is not accepted.
+
 ## 9. Review and conditional-acceptance record
 
 - **Accountable owner for closure:** Project Maintainer.
@@ -216,8 +220,3 @@ No general normalization, logical consistency, inductive admissibility or type-s
 - **Approver:** Project Maintainer; approval pending.
 - **Permitted downstream use:** The Π/Σ/identity and universe rules are candidate specifications only. They cannot be used as accepted foundations for conversion, dynamic-soundness or kernel claims.
 - **Closure conditions:** Phase 01 must be accepted; the complete object-level universe/typing rules must be formalized; USDT-M002/M003/M004/M017/M018/M021 must be proved for the declared fragment; required independent review must be recorded.
-
-## 8. Validation result
-
-Lean 4.37.0 successfully compiled `PyProof.DependentCore` in the 11-job Lake build. The axiom report lists `identityTransport` and `piBeta` as axiom-free; the Σ projection lemmas and the concrete `Vec`/`Even` declarations also compiled. These are bounded constructions in Lean's host type theory. They do not prove the proposed object-level `Type_i` hierarchy, its impredicative Prop rule, cumulative Π/Σ formation, a general positivity checker, or universe consistency. [Validation run #19](https://github.com/KaiArsano/Pyproof/actions/runs/49739925816). Phase 02 remains conditional and is not accepted.
-
