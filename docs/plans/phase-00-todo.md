@@ -9,45 +9,45 @@
 | Baseline | main at branch creation |
 | Working branch | research/stage-1-mathematics-phase-00 |
 
-This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathematical-work-plan.md) and the [Phase Acceptance Criteria](phase-acceptance-criteria.md). It is a work tracker, not an acceptance decision. Items are complete only when the linked artifact and its evidence have been inspected.
+This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathematical-work-plan.md) and the [Phase Acceptance Criteria](phase-acceptance-criteria.md). It is a work tracker, not an acceptance decision. Checked items indicate that the corresponding documentation/research work package was completed; unchecked items are outstanding acceptance evidence.
 
 ## A. Scope, requirements, and baseline
 
-- [ ] **P00-01 — Reconcile governing requirements.** Check the README, General Framework Specification, product requirements, mathematical work plan, milestone plan, phase criteria, and relevant decisions for conflicts. Preserve the single-calculus objective: STT, DTT, and native dynamic typing are first-class parts of USDT.
-- [ ] **P00-02 — Define the three typing capabilities.** State the intended scope and boundaries of STT, DTT, and dynamic typing. Explicitly distinguish dynamic typing from gradual typing, the type Any, and a top type.
-- [ ] **P00-03 — Freeze the Python reference proposal.** Verify the proposed Python Language Reference 3.15 / CPython 3.15.3 snapshot against official release records. Record the exact source tag/commit, build configuration, platform assumptions, GIL mode, and patch-update/change-control policy. Do not claim a reproducible build configuration that has not been pinned.
-- [ ] **P00-04 — Define the initial feasibility subset.** Specify plain function definitions, local bindings, integer literals, exact built-in integer guards, integer addition, conditional branches, returns, and explicit exception outcomes. State the precise builtins/environment assumptions.
-- [ ] **P00-05 — Publish a Python coverage matrix.** Classify each in-scope and named out-of-scope feature as supported, contracted, or unmodeled. Explicitly address mutation, aliases, descriptors, reflection/metaprogramming, custom operator dispatch, native extensions, generators, async, OS-thread interleavings, GIL-enabled threading, and free-threaded execution.
-- [ ] **P00-06 — Resolve the Phase 00 floating-point scope statement.** State whether floating-point semantics are outside the initial feasibility slice and record the deferred obligations for CPython float representation, rounding, signed zero, infinities, NaNs, comparisons, and platform dependence.
+- [x] **P00-01 — Reconcile governing requirements.** Read the README, General Framework Specification, product requirements, mathematical work plan, milestone plan, phase criteria, ADR-PYP-001, and role instructions. Preserved the one-calculus objective and the distinct product/kernel assurance boundary.
+- [x] **P00-02 — Define the three typing capabilities.** Recorded the requirements-level scope and boundaries of STT, DTT, and first-class dynamic typing. Explicitly distinguished dynamic typing from gradual typing, Any, and a top type. Final calculus rules remain deferred to later phases.
+- [ ] **P00-03 — Freeze and reproduce the Python reference build.** Pinned Python Language Reference 3.15.3 / CPython 3.15.3, tag, peeled source commit, and official source archive SHA-256. Outstanding: canonical OS/architecture/compiler/configuration/GIL build tuple and an execution record from CPython 3.15.3.
+- [x] **P00-04 — Define the initial feasibility subset.** Specified the exact single-function AST shape and the global/builtins/resource preconditions for the increment pilot.
+- [x] **P00-05 — Publish a Python coverage matrix.** Classified pilot-supported, contracted, and unmodeled behavior, including mutation, aliases, descriptors, reflection, custom operator dispatch, native extensions, generators, async, thread interleavings, GIL-enabled threads, and free-threaded execution.
+- [x] **P00-06 — Resolve the initial floating-point scope.** Classified floating-point as unmodeled in the pilot and recorded deferred CPython float obligations; this does not close the long-term float model question.
 
 ## B. Mathematical design constraints and decisions
 
-- [ ] **P00-07 — Analyse graduality separately.** Compare mandatory, optional, and extension-only gradual typing. Record what is decided and what remains open; first-class dynamic typing remains mandatory.
-- [ ] **P00-08 — Analyse the dependent/universe/normalization trade-off.** Compare the selected alternatives for dependent products and universes, normalization, decidability, and gradual guarantees. Do not promise mutually incompatible properties absent a theorem. Separate requirements, restrictions, optional properties, and open questions.
-- [ ] **P00-09 — Record STT/HOL source-fragment questions.** Identify the exact decisions still required for types, propositions versus Booleans, quantifiers, connectives, equality, extensionality, classical principles, and the intended embedding target. Do not prematurely choose the Phase 03 embedding.
-- [ ] **P00-10 — Record universe research questions.** Identify hierarchy, formation, cumulativity, impredicativity, dependent product and pair closure, and admissibility decisions that must precede Phase 02.
-- [ ] **P00-11 — Maintain assumptions and dependencies.** Label requirements, decisions, assumptions, proposals, conjectures, test observations, and theorem obligations separately. Map Phase 00 decisions/questions to affected later phases and proof-register IDs.
+- [x] **P00-07 — Analyse graduality separately.** Compared mandatory, optional, and extension-only gradual typing and recorded the unresolved decision. First-class dynamic typing remains mandatory; OPEN-PYP-001 remains open.
+- [x] **P00-08 — Analyse the dependent/universe/normalization trade-off.** Reviewed GCIC, GRIP, and GDTL at abstract level and recorded that no incompatible combination of guarantees may be promised without an exact design and theorem. No calculus choice is claimed.
+- [x] **P00-09 — Record STT/HOL source-fragment questions.** Recorded the remaining choices for terms/types, propositions versus Booleans, quantifiers, equality, extensionality, classical principles, and preservation.
+- [x] **P00-10 — Record universe research questions.** Recorded hierarchy, formation, cumulativity, impredicativity, Π/Σ closure, inductive admissibility, and consistency dependencies.
+- [x] **P00-11 — Maintain assumptions and dependencies.** Added a Phase 00 requirement-to-evidence crosswalk to later phases and proof-register obligations. Open design decisions remain labeled open.
 
 ## C. Prior-art and literature review
 
-- [ ] **P00-12 — Review the relevant theory literature.** Cover gradual/dependent type theory, higher-order logic with dependent types, dynamic semantics, object calculi, effects, and relevant metatheory. Compare assumptions and guarantees, not just terminology.
-- [ ] **P00-13 — Review Python semantics and verification work.** Include formal Python/CPython semantics and the required verifier classes: Nagini, ESBMC-Python, and VeriPy. Search for newer or directly competing work. Distinguish language semantics from CPython-specific behavior and bounded testing from universal proof.
-- [ ] **P00-14 — Add source notes and references.** For each relied-upon source record title, authors, year/version, venue or official repository, URL/DOI, reviewed material, the precise claim used, limitations, and review date. Do not infer novelty from an incomplete survey.
+- [x] **P00-12 — Review relevant theory literature.** Covered gradual/dependent type theory, higher-order/dependent logic, dynamic semantics/refinement, object calculi, effects, and relevant metatheory using scholarly metadata and abstracts. Full-text comparison remains a follow-up before novelty claims.
+- [x] **P00-13 — Review Python semantics and verification work.** Included Python: The Full Monty, executable Python SOS, Nagini, ESBMC-Python, VeriPy, and newer PyVeritas/PyFlow records. Explicitly separated bounded/static-analysis evidence from semantic correspondence and universal proof.
+- [x] **P00-14 — Add source notes and references.** Recorded authors, years, venues/DOIs where returned, source links, abstract-level claims, limitations, and the fact that the review is not exhaustive.
 
 ## D. Disposable feasibility pilot
 
-- [ ] **P00-15 — Inspect and reproduce the pilot.** Inspect the parser/translator, checker, sample program, and tests. Run the documented commands where an execution environment is available; otherwise record that execution was not reproduced. Check source digest binding, unsupported-syntax rejection, exact-int behavior (including bool), exception behavior, certificate tampering, and changed-source rejection.
-- [ ] **P00-16 — Write the pilot report.** Record exact environment/commands/results, assumptions about standard builtins and globals, supported syntax, observed limitations, and the fact that the pilot is disposable and untrusted. Do not treat tests or candidate certificates as USDT proofs or product-kernel evidence.
+- [ ] **P00-15 — Reproduce the exact pilot at the reference target.** The retrieved source logic was reconstructed and exercised locally on CPython 3.13.5; eight tests passed. Outstanding: clean-checkout run of the exact branch files and run against CPython 3.15.3 with the frozen build profile.
+- [x] **P00-16 — Write the pilot report.** Recorded commands, local environment, test results, global/builtins assumptions, resource conditions, supported syntax, limitations, and the explicit non-proof/non-product boundary.
 
 ## E. Traceability and Phase 00 exit dossier
 
-- [ ] **P00-17 — Update the glossary.** Align terms with the scope and preserve provisional status for terms lacking an approved formal definition.
-- [ ] **P00-18 — Update the open-question register.** Close only questions for which a documented decision and supporting evidence exist. Assign owners and due gates to remaining questions.
-- [ ] **P00-19 — Update the risk register.** Reassess baseline drift, incompatible metatheoretic goals, semantic overclaiming, unmodeled Python behavior, and pilot-to-product leakage.
-- [ ] **P00-20 — Complete requirements-to-evidence traceability.** Map the requirements and research questions to the Phase 00 artifacts, evidence, later theorem obligations, owners, and acceptance state.
-- [ ] **P00-21 — Prepare the Phase 00 report and decision record.** State scope, baseline commit, artifact inventory, completed evidence, assumptions, exclusions, risks, unresolved questions, downstream restrictions, and explicit verdict.
-- [ ] **P00-22 — Perform a separate review pass.** Review the finished diff against the plan and acceptance criteria. Disclose that a review by the same agent that authored/materially shaped the work is not an eligible independent verification. Keep the formal independent-review gate open until an eligible external reviewer records their own assessment.
+- [x] **P00-17 — Update the glossary.** Added the Phase 00 scope classifications, reference snapshot/build distinction, and dynamic evidence terminology; provisional status is retained.
+- [x] **P00-18 — Update the open-question register.** Closed only the Rust assurance target decision and initial concurrency-scope classification; recorded partial/in-progress baseline and pilot questions and added the integer-resource question.
+- [x] **P00-19 — Update the risk register.** Recorded baseline/build risk, unsigned source-tag metadata, independent-review risk, prototype assumption leakage, and existing mathematical/semantic risks.
+- [x] **P00-20 — Complete requirements-to-evidence traceability.** Linked requirements and open questions to Phase 00 scope, prior-art, pilot evidence, and later theorem/semantic obligations.
+- [x] **P00-21 — Prepare the Phase 00 report and decision record.** Prepared the artifact inventory, evidence classification, unresolved gates, and downstream restrictions in the Phase 00 completion report.
+- [x] **P00-22 — Perform a separate review pass.** A second pass checked the branch scope, assumptions, test evidence, and acceptance criteria. This was performed by the same agent that authored/materially shaped the work and is **not independent verification**. An eligible external reviewer remains unassigned.
 
 ## Completion rule
 
-Phase 00 is not **Accepted** merely because these checkboxes are checked or CI is green. The phase verdict must follow the repository's acceptance criteria. Any unresolved mandatory evidence or unavailable eligible independent reviewer must be stated explicitly and must restrict downstream work to provisional exploration as required by the governing documents.
+The research/documentation work package is prepared, but the formal Phase 00 gate is **not Accepted**. P00-03 and P00-15 remain open for the reference build and exact target-version reproduction. P00-22's internal second pass does not satisfy the independent-review requirement. Until those gates close, later phases may proceed only as clearly labeled exploratory work and may not treat Phase 00 as an accepted foundation.
