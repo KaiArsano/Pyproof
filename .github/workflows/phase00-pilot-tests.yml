@@ -1,0 +1,87 @@
+name: Phase 00 pilot tests
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths:
+      - "experiments/phase00-pilot/**"
+      - ".github/workflows/phase00-pilot-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "experiments/phase00-pilot/**"
+      - ".github/workflows/phase00-pilot-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase00-pilot-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    name: CPython 3.15.3 pilot tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up CPython 3.15.3
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.15.3"
+
+      - name: Record reference interpreter and build profile
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import platform
+          import sys
+          import sysconfig
+
+          keys = (
+              "CONFIG_ARGS",
+              "CC",
+              "CFLAGS",
+              "LDFLAGS",
+              "SOABI",
+              "MULTIARCH",
+              "Py_GIL_DISABLED",
+              "Py_DEBUG",
+              "WITH_PYMALLOC",
+          )
+          evidence = {
+              "python_implementation": platform.python_implementation(),
+              "python_version": sys.version,
+              "python_version_info": list(sys.version_info[:3]),
+              "platform": platform.platform(),
+              "machine": platform.machine(),
+              "libc": list(platform.libc_ver()),
+              "sysconfig_platform": sysconfig.get_platform(),
+              "runner_os": os.environ.get("RUNNER_OS"),
+              "runner_arch": os.environ.get("RUNNER_ARCH"),
+              "runner_image_os": os.environ.get("ImageOS"),
+              "runner_image_version": os.environ.get("ImageVersion"),
+              "sysconfig": {key: sysconfig.get_config_var(key) for key in keys},
+          }
+          print(json.dumps(evidence, indent=2, sort_keys=True))
+          assert sys.implementation.name == "cpython"
+          assert sys.version_info[:3] == (3, 15, 3), sys.version
+          PY
+
+      - name: Generate and check pilot certificate
+        working-directory: experiments/phase00-pilot
+        run: |
+          python translator.py increment.py > certificate.json
+          python checker.py increment.py certificate.json
+
+      - name: Run pilot tests
+        working-directory: experiments/phase00-pilot
+        run: python -m unittest -v
