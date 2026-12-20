@@ -36,7 +36,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## D. Disposable feasibility pilot
 
-- [x] **P00-15 — Reproduce the exact pilot at the reference target.** GitHub Actions ran the PR merge checkout on CPython 3.15.3, recorded the runtime profile, accepted the candidate certificate, and passed all eight tests (run 50620634155, job 156197246787). The separate local CPython 3.13.5 reconstruction also passed; the CI result is the reference-target evidence.
+- [x] **P00-15 — Reproduce the exact pilot at the reference target.** GitHub Actions ran clean PR merge checkouts on CPython 3.15.3 in two successful runs: initial run 50620634155 (job 156197246787) and final-branch rerun 50621143201 (job 156198867045). Both accepted the candidate certificate and passed all eight tests. The separate local CPython 3.13.5 reconstruction also passed; CI is the reference-target evidence. The hosted runner kernel/provider string varied between runs and is recorded in the reports.
 - [x] **P00-16 — Write the pilot report.** Recorded commands, local environment, test results, global/builtins assumptions, resource conditions, supported syntax, limitations, and the explicit non-proof/non-product boundary.
 
 ## E. Traceability and Phase 00 exit dossier
