@@ -77,8 +77,8 @@ The source release snapshot is pinned, and an initial execution profile was capt
 
 | Field | Captured value |
 |---|---|
-| PR merge commit checked out | d05094beaedd33ec66725bf35e0801e07b2e9dd3 |
-| Workflow run / job | 50620634155 / 156197246787 |
+| PR merge commits checked out | Initial run: d05094beaedd33ec66725bf35e0801e07b2e9dd3; final branch rerun: 38bece8905d32feddc486ca4161df7bd63489b0a |
+| Workflow run / job | Initial: 50620634155 / 156197246787; final branch rerun: 50621143201 / 156198867045 |
 | CPython | 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0] |
 | Distribution asset | actions/python-versions release asset 3.15.3-48195386273, python-3.15.3-linux-24.04-x64.tar.gz |
 | Runner image | ubuntu-24.04, Ubuntu 24.04.5 LTS, image 20261129.29.1 |
@@ -89,7 +89,9 @@ The source release snapshot is pinned, and an initial execution profile was capt
 | Build flags | CFLAGS: -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall |
 | Link flags | -Wl,--rpath=/opt/hostedtoolcache/Python/3.15.3/x64/lib |
 | GIL / debug / pymalloc | Py_GIL_DISABLED=0 (GIL enabled); Py_DEBUG=0; WITH_PYMALLOC=1 |
-| Platform string | Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 |
+| Platform strings | Initial run: Linux-7.0.0-1020-azure-x86_64-with-glibc2.39; final branch rerun: Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 |
+
+A later rerun on the final PR branch head (workflow run 50621143201, job 156198867045) checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a. It recorded the same CPython version string, ABI, compiler, glibc version, and sysconfig build values, while the hosted runner platform string changed from an Azure-backed kernel identifier to an AWS-backed kernel identifier. Thus the Ubuntu runner label/image and CPython distribution profile were consistent across the two runs, but the underlying hosted VM/kernel is not a fixed reproducible machine identity.
 
 This is a recorded hosted-binary execution profile, not a source build performed by PyProof. The setup-python action and exact hosted artifact version identify what CI installed, but the run does not independently prove that this binary was compiled from the pinned CPython Git commit. A later source-build/provenance check is required before making a stronger source-to-binary reproducibility claim.
 
