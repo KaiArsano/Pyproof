@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent, untrusted structural checker for the Phase 00 pilot certificate."""
+"""Separate, untrusted structural checker for the Phase 00 pilot certificate."""
 from __future__ import annotations
 
 import argparse
@@ -11,6 +11,11 @@ from pathlib import Path
 from typing import Any
 
 FORMAT = "pyproof-phase00-certificate-v1"
+ASSUMPTIONS = [
+    "x : Dyn",
+    "the names type, int, and TypeError resolve through function-global/builtins lookup to the standard builtins; none is shadowed",
+    "the builtins namespace is unmodified, and integer addition completes without resource exhaustion or external interruption",
+]
 EXPECTED_STEPS = [
     {
         "rule": "DYN-EXACT-INT-TEST",
@@ -40,7 +45,7 @@ def _is_name(node: ast.AST, identifier: str) -> bool:
 
 
 def _source_has_expected_shape(source: str) -> bool:
-    """Re-check the source independently; do not trust translator output."""
+    """Re-check the exact source shape separately; do not trust translator output."""
     try:
         module = ast.parse(source)
     except SyntaxError:
@@ -114,13 +119,10 @@ def check(source: str, certificate: dict[str, Any]) -> None:
         "format": FORMAT,
         "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
         "function": "increment",
-        "assumptions": [
-            "x : Dyn",
-            "the builtins type, int, and TypeError are the standard unmodified builtins",
-        ],
-        "conclusion": "increment : Dyn -> Int ! TypeError",
+        "assumptions": ASSUMPTIONS,
+        "conclusion": "increment : Dyn -> Int ! TypeError (under the stated environment and resource assumptions)",
         "steps": EXPECTED_STEPS,
-        "scope_note": "candidate derivation for the Phase 00 pilot subset only; not a USDT proof object",
+        "scope_note": "conditional candidate derivation for the Phase 00 pilot subset only; not a USDT proof object",
     }
     if certificate != expected:
         raise CertificateError("certificate fields, source digest, or rule sequence do not match")
