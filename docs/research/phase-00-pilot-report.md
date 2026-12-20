@@ -14,7 +14,7 @@
 
 The pilot is a disposable feasibility spike for one ordinary Python function. It exercises parsing, syntactic subset rejection, a candidate derivation record, a separate structural checker, and finite runtime behavior tests.
 
-**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The PR's GitHub Actions run checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the CI run.
+**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The PR's first GitHub Actions run checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A final rerun on the updated branch checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a and also passed all eight tests (workflow run 50621143201, job 156198867045). A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the CI run.
 
 The CPython 3.15.3 run closes the Phase 00 pilot execution obligation (OPEN-PYP-009). The full runtime profile is recorded in Phase 00 Requirements and Scope. The hosted interpreter was installed as a prebuilt actions/python-versions artifact; CI did not compile it from the pinned upstream CPython source commit, so this report does not claim independent source-to-binary provenance or a reproducible source build.
 
@@ -65,8 +65,8 @@ The certificate's TypeError effect annotation applies only within the stated mod
 - Git clone: attempted from the branch, but failed because this execution environment could not resolve github.com.
 - Reference interpreter in local tool environment: CPython 3.15.3 was not available.
 - Exact PR merge tree: reproduced by GitHub Actions on a clean checkout of merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3.
-- Target CI run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
-- Job ID: 156197246787.
+- Initial target CI run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155 (job 156197246787).
+- Final-branch target CI rerun: https://github.com/KaiArsano/Pyproof/actions/runs/50621143201 (job 156198867045).
 
 The local 3.13.5 reconstruction remains secondary evidence. The CI run is the exact-PR-tree CPython 3.15.3 result.
 
@@ -122,14 +122,14 @@ The successful Actions job recorded:
 
 - CPython 3.15.3, version string 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0];
 - Ubuntu 24.04.5 LTS, runner image ubuntu-24.04 version 20261129.29.1;
-- x86_64 / X64, Linux kernel string 7.0.0-1020-azure, glibc 2.39;
+- x86_64 / X64, glibc 2.39; the first hosted runner reported an Azure kernel string (7.0.0-1020-azure), while the final rerun reported an AWS kernel string (7.0.0-1018-aws);
 - GCC 13.3.0, SOABI=cpython-315-x86_64-linux-gnu, MULTIARCH=x86_64-linux-gnu;
 - CONFIG_ARGS: shared build, optimizations, and loadable SQLite extensions; hosted prefix/RPATH;
 - CFLAGS: -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall;
 - LDFLAGS: hosted-toolcache RPATH;
 - Py_GIL_DISABLED=0, Py_DEBUG=0, WITH_PYMALLOC=1.
 
-The workflow used the immutable actions/setup-python v7.1.0 commit pin and downloaded the hosted artifact python-3.15.3-linux-24.04-x64.tar.gz from the actions/python-versions release 3.15.3-48195386273. The source commit and archive checksum for upstream CPython 3.15.3 are separately pinned in the scope dossier. This run did not prove that the hosted binary is built from that exact source commit.
+The workflow used the immutable actions/setup-python v7.1.0 commit pin and downloaded the hosted artifact python-3.15.3-linux-24.04-x64.tar.gz from the actions/python-versions release 3.15.3-48195386273. Both runs recorded the same Python version string, ABI, GCC, glibc version, CFLAGS, configure arguments, GIL/debug/pymalloc settings. The host kernel/provider string varied, demonstrating that the ubuntu-24.04 hosted runner is not an immutable VM image. The source commit and archive checksum for upstream CPython 3.15.3 are separately pinned in the scope dossier. These runs did not prove that the hosted binary is built from that exact source commit.
 
 ## 5. Technical assessment
 
