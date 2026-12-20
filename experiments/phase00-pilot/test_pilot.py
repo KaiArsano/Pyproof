@@ -10,6 +10,7 @@ from translator import UnsupportedSubset, translate
 ROOT = Path(__file__).resolve().parent
 SOURCE_PATH = ROOT / "increment.py"
 
+
 class PilotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -45,12 +46,27 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.increment(41), 42)
 
     def test_non_integer_input_raises_type_error(self) -> None:
-        with self.assertRaises(TypeError):
+        with self.assertRaisesRegex(TypeError, "increment expects an int"):
             self.increment("41")
 
     def test_bool_is_not_accepted_as_exact_int(self) -> None:
-        with self.assertRaises(TypeError):
+        with self.assertRaisesRegex(TypeError, "increment expects an int"):
             self.increment(True)
+
+    def test_shadowed_type_global_violates_environment_precondition(self) -> None:
+        namespace = self.increment.__globals__
+        sentinel = object()
+        previous = namespace.get("type", sentinel)
+        namespace["type"] = lambda _value: False
+        try:
+            with self.assertRaisesRegex(TypeError, "increment expects an int"):
+                self.increment(41)
+        finally:
+            if previous is sentinel:
+                del namespace["type"]
+            else:
+                namespace["type"] = previous
+
 
 if __name__ == "__main__":
     unittest.main()
