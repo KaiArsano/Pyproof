@@ -3,29 +3,30 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-OPEN-001 |
-| Version | 0.1.0 |
-| Status | Draft |
+| Version | 0.2.0 |
+| Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Unresolved mathematical and engineering decisions that constrain phase acceptance |
 | Created | 2026-12-14 |
-| Updated | 2026-12-14 |
+| Updated | 2026-12-20 |
 
-This register records unresolved questions, not approved rules. Research may proceed on provisional branches, but a question cannot be treated as settled until its decision evidence is recorded and the affected documents are updated.
+This register records unresolved questions, not approved rules. Research may proceed on provisional branches, but a question cannot be treated as settled until its decision evidence is recorded and the affected documents are updated. A partially completed analysis is not a closed decision.
 
 | ID | Question | Required decision/evidence | Owner | Due gate | Status |
 |---|---|---|---|---|---|
-| OPEN-PYP-001 | Is gradual typing mandatory, optional, or an extension? | Decide whether gradual precision/consistency and static/dynamic gradual guarantees are required; compare theoretical trade-offs and record an ADR. First-class dynamic typing remains mandatory regardless. | Project Maintainer | Phase 00 exit; refine by Phase 04 | Open |
-| OPEN-PYP-002 | Which exact STT/HOL source fragment is embedded? | Define types, terms, Boolean propositions, quantifiers, connectives, equality, extensionality, classical axioms, and preservation target. | Project Maintainer | Before Phase 03 acceptance | Open |
+| OPEN-PYP-001 | Is gradual typing mandatory, optional, or an extension? | Compare mandatory, optional, and extension-only graduality; analyze the normalization/universe/graduality trade-offs; record an approved decision and exact guarantees. First-class dynamic typing remains mandatory regardless. | Project Maintainer | Phase 00 exit; refine by Phase 04 | In Progress |
+| OPEN-PYP-002 | Which exact STT/HOL source fragment is embedded? | Define types, terms, Boolean/proposition relationship, quantifiers, connectives, equality, extensionality, classical axioms, and preservation target. | Project Maintainer | Before Phase 03 acceptance | Open |
 | OPEN-PYP-003 | What universe hierarchy is used? | State universe levels, formation, cumulativity, impredicativity policy, Π/Σ closure, and required consistency/admissibility results. | Project Maintainer | Before Phase 02 acceptance | Open |
 | OPEN-PYP-004 | Which external proof assistant checks metatheory artifacts? | Select and pin the toolchain per theorem; record its trusted kernel, imports, axioms, build command, and independent reproduction. This does not select the PyProof product kernel. | Project Maintainer | Before first theorem is called mechanized | Open |
-| OPEN-PYP-005 | What is the Rust kernel implementation assurance target? | Review and approve ADR-PYP-001: explicitly trusted, independently audited component or formally verified implementation. | Project Maintainer | Before Phase 10 acceptance | Open |
-| OPEN-PYP-006 | What exact Python semantic baseline is frozen? | Confirm Python Language Reference 3.15 and CPython 3.15.3 snapshot, build configuration, platform-specific behaviour, and supported patch-update policy. | Project Maintainer | Phase 00 exit | Open |
-| OPEN-PYP-007 | How are threads and free-threaded Python handled? | Classify thread scheduling, shared-state interleavings, GIL-enabled threading, and free-threaded execution as supported, contracted, or unsupported; no silent coverage claims. | Project Maintainer | Phase 00 coverage freeze; full work before any such claim in Phase 08 | Open |
-| OPEN-PYP-008 | What is the floating-point target? | Specify CPython float representation/operations for the reference build, including rounding, signed zero, infinities, NaNs, comparisons, and platform limits. | Project Maintainer | Phase 00 scope; theorem work by Phase 12 | Open |
-| OPEN-PYP-009 | What is the minimum end-to-end prototype? | Execute the bounded pilot in [Milestones](../plans/milestones.md), record what it proves about feasibility, and discard or explicitly redesign any prototype code before product implementation. | Project Maintainer | Phase 00/01 research gate | Open |
+| OPEN-PYP-005 | What is the Rust kernel implementation assurance target? | Resolved by approved ADR-PYP-001 v0.2.0: staged assurance with an explicitly trusted Rust component, independent source/conformance assessment, and formal implementation proof left as future strengthening. | Project Maintainer | Before Phase 10 acceptance | Closed for target selection; implementation evidence remains due in Phases 10–11 |
+| OPEN-PYP-006 | What exact Python semantic baseline is frozen? | Source release is pinned to Python Language Reference 3.15.3 / CPython 3.15.3, annotated tag v3.15.3, peeled commit 3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3, and official XZ source archive SHA-256 56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8. Still required: canonical OS/architecture/compiler/build tuple, actual 3.15.3 interpreter build record, and conformance run. | Project Maintainer | Phase 00 exit | In Progress |
+| OPEN-PYP-007 | How are threads and free-threaded Python handled in the initial scope? | Initial matrix classifies OS-thread interleavings, GIL-enabled threaded programs, and free-threaded execution as unmodeled. This closes the initial Phase 00 scope classification only; the long-term support decision remains OPEN-PYP-011. | Project Maintainer | Phase 00 coverage freeze | Closed for initial-scope classification |
+| OPEN-PYP-008 | What is the floating-point target? | Floating-point is unmodeled in the initial pilot. Specify CPython float representation/operations for the reference build, including rounding, signed zero, infinities, NaNs, comparisons, and platform limits before making float claims. | Project Maintainer | Full model before Phase 12 float claims | Open |
+| OPEN-PYP-009 | Has the minimum end-to-end prototype been reproduced at the reference target? | Inspect the exact source, run translator/checker/tests under CPython 3.15.3, record a clean command/result, and compare with the frozen CPython reference build. Current file-level reproduction was on local CPython 3.13.5, not the reference target. | Project Maintainer | Phase 00/01 research gate | In Progress |
 | OPEN-PYP-010 | What native-extension boundary is claimed? | Define explicit contracts, unsupported behavior, ABI assumptions, memory ownership, and per-extension conformance obligations. | Project Maintainer | Before Phase 08 acceptance | Open |
-| OPEN-PYP-011 | Which concurrency and async semantics are required in the long-term product? | Distinguish sequential semantics, cooperative async scheduling, and OS-thread concurrency; specify the proof obligations for each selected scope. | Project Maintainer | Before Phase 08/09 corresponding claims | Open |
+| OPEN-PYP-011 | Which concurrency and async semantics are required in the long-term product? | Distinguish sequential semantics, cooperative async scheduling, GIL-enabled OS-thread concurrency, and free-threaded execution; specify the proof obligations for each selected scope. | Project Maintainer | Before Phase 08/09 corresponding claims | Open |
+| OPEN-PYP-012 | How are CPython integer resource failures represented in the semantic model? | Separate mathematical integer arithmetic from finite-resource CPython execution; specify the conditions for allocation failure, interruption, and the exact outcome set before making unbounded runtime claims. The pilot contracts resource exhaustion away and does not prove this question. | Project Maintainer | Before Phase 08 integer correspondence beyond the pilot contract | Open |
 
 ## Closure rule
 
-An item closes only when the decision or research result, assumptions, evidence, owner, reviewer, affected requirement/theorem IDs, and linked specification updates are recorded. If no choice is justified, it remains Open and dependent acceptance is restricted.
+An item closes only when the decision or research result, assumptions, evidence, owner, reviewer, affected requirement/theorem IDs, and linked specification updates are recorded. If no choice is justified, it remains Open and dependent acceptance is restricted. A closed scope classification does not close a separate long-term feature requirement.
