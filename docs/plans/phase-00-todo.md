@@ -15,7 +15,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 - [x] **P00-01 — Reconcile governing requirements.** Read the README, General Framework Specification, product requirements, mathematical work plan, milestone plan, phase criteria, ADR-PYP-001, and role instructions. Preserved the one-calculus objective and the distinct product/kernel assurance boundary.
 - [x] **P00-02 — Define the three typing capabilities.** Recorded the requirements-level scope and boundaries of STT, DTT, and first-class dynamic typing. Explicitly distinguished dynamic typing from gradual typing, Any, and a top type. Final calculus rules remain deferred to later phases.
-- [ ] **P00-03 — Freeze and reproduce the Python reference build.** Pinned Python Language Reference 3.15.3 / CPython 3.15.3, tag, peeled source commit, and official source archive SHA-256. Outstanding: canonical OS/architecture/compiler/configuration/GIL build tuple and an execution record from CPython 3.15.3.
+- [x] **P00-03 — Freeze and record the Python reference build profile.** Pinned Python Language Reference 3.15.3 / CPython 3.15.3, tag, peeled source commit, and official source archive SHA-256. Captured the hosted CPython 3.15.3 runtime profile (Ubuntu 24.04.5, x86_64, glibc 2.39, GCC 13.3.0, build flags/configuration, GIL/debug/pymalloc settings) from the successful PR workflow. The hosted binary was not rebuilt from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up.
 - [x] **P00-04 — Define the initial feasibility subset.** Specified the exact single-function AST shape and the global/builtins/resource preconditions for the increment pilot.
 - [x] **P00-05 — Publish a Python coverage matrix.** Classified pilot-supported, contracted, and unmodeled behavior, including mutation, aliases, descriptors, reflection, custom operator dispatch, native extensions, generators, async, thread interleavings, GIL-enabled threads, and free-threaded execution.
 - [x] **P00-06 — Resolve the initial floating-point scope.** Classified floating-point as unmodeled in the pilot and recorded deferred CPython float obligations; this does not close the long-term float model question.
@@ -36,7 +36,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## D. Disposable feasibility pilot
 
-- [ ] **P00-15 — Reproduce the exact pilot at the reference target.** The retrieved source logic was reconstructed and exercised locally on CPython 3.13.5; eight tests passed. Outstanding: clean-checkout run of the exact branch files and run against CPython 3.15.3 with the frozen build profile.
+- [x] **P00-15 — Reproduce the exact pilot at the reference target.** GitHub Actions ran the PR merge checkout on CPython 3.15.3, recorded the runtime profile, accepted the candidate certificate, and passed all eight tests (run 50620634155, job 156197246787). The separate local CPython 3.13.5 reconstruction also passed; the CI result is the reference-target evidence.
 - [x] **P00-16 — Write the pilot report.** Recorded commands, local environment, test results, global/builtins assumptions, resource conditions, supported syntax, limitations, and the explicit non-proof/non-product boundary.
 
 ## E. Traceability and Phase 00 exit dossier
@@ -50,4 +50,4 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## Completion rule
 
-The research/documentation work package is prepared, but the formal Phase 00 gate is **not Accepted**. P00-03 and P00-15 remain open for the reference build and exact target-version reproduction. P00-22's internal second pass does not satisfy the independent-review requirement. Until those gates close, later phases may proceed only as clearly labeled exploratory work and may not treat Phase 00 as an accepted foundation.
+The research/documentation and pilot work package is prepared, including the CPython 3.15.3 reference-profile run. The formal Phase 00 gate is still **not Accepted** because P00-22's second-pass review was performed by the authoring agent and does not satisfy the required eligible independent review. The hosted runtime profile is recorded, but the binary's provenance relative to the pinned upstream source commit remains a disclosed limitation. Until an eligible external reviewer assesses the exact evidence, later phases may proceed only as clearly labeled exploratory work and may not treat Phase 00 as an accepted foundation.
