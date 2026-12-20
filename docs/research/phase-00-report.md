@@ -58,7 +58,7 @@ Primary release records:
 - https://github.com/python/cpython/tree/v3.15.3
 - https://github.com/python/cpython/commit/3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3
 
-The initial hosted execution profile is now recorded from PR #6 workflow run 50620634155, including Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. OPEN-PYP-006 is closed for this declared pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
+The initial hosted execution profile is now recorded from PR #6 workflow runs 50620634155 and 50621143201, including Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. The CPython/sysconfig profile remained the same, while the hosted runner platform string varied from an Azure-backed to an AWS-backed host. OPEN-PYP-006 is closed for this declared hosted pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
 
 ### 2.3 Prior art
 
@@ -78,7 +78,7 @@ The source notes state what was reviewed and the limitations. Much of the review
 
 The [Phase 00 Pilot Report](phase-00-pilot-report.md) records the local reproduction boundary and the experiment's limits.
 
-On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. More importantly, PR #6's CPython 3.15.3 workflow checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. The exact target-version run is recorded at https://github.com/KaiArsano/Pyproof/actions/runs/50620634155 (job 156197246787). This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
+On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. More importantly, PR #6's CPython 3.15.3 workflow passed on both the initial and final branch revisions. The final-branch run checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. The final target-version run is recorded at https://github.com/KaiArsano/Pyproof/actions/runs/50621143201 (job 156198867045); the earlier successful run is 50620634155 (job 156197246787). This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
 
 The pilot's assumptions were clarified in the source and README. In particular, the names type, int, and TypeError must resolve to the standard builtins; the builtins namespace must remain unchanged; and integer addition must complete without resource exhaustion or external interruption. The checker remains a structural prototype, not an interpreter, a general type checker, a mathematical proof checker, or an independent verifier.
 
@@ -148,7 +148,7 @@ Downstream restriction: Phases 01–13 may be explored provisionally where depen
 - CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
 - TODO: docs/plans/phase-00-todo.md
 - Evidence records: the four Phase 00 research reports linked above
-- CI: Documentation validation passed (run 50620634107; 36 required files, 26 controlled document IDs, local links). CPython 3.15.3 pilot tests passed (run 50620634155; all eight tests). PR inventory/evidence audit completed successfully (run 50620634156) with two non-blocking warnings: no proof-register change and workflow-file changes. The proof register was intentionally unchanged because no theorem status or proof artifact changed; the workflow was reviewed for read-only permissions, immutable action pins, no secrets, and non-suppressing path triggers. Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
+- CI on the latest recorded branch head: Documentation validation passed (run 50621191006; 36 required files, 26 controlled document IDs, local links). CPython 3.15.3 pilot tests passed (run 50621143201; all eight tests). PR inventory/evidence audit completed successfully (run 50621191011) with two non-blocking warnings: no proof-register change and workflow-file changes. The proof register was intentionally unchanged because no theorem status or proof artifact changed; the workflow was reviewed for read-only permissions, immutable action pins, no secrets, and non-suppressing path triggers. Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
 - Requested review: an eligible external reviewer should independently assess the scope, prior-art limitations, pilot conditions, release baseline, and this gate report.
 
 ## 8. Related documents
