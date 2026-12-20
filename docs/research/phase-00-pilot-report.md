@@ -14,9 +14,9 @@
 
 The pilot is a disposable feasibility spike for one ordinary Python function. It exercises parsing, syntactic subset rejection, a candidate derivation record, a separate structural checker, and finite runtime behavior tests.
 
-**Pilot result: Partial pass for the narrow experiment on the locally available interpreter.** The candidate certificate was emitted and accepted, and all eight tests passed on CPython 3.13.5. The test environment did not contain CPython 3.15.3, and direct GitHub cloning was unavailable because the environment could not resolve github.com. The checked files were manually reconstructed in a temporary local directory from repository content retrieved through the GitHub connector. Therefore this is not a clean-checkout reproduction of the branch's exact bytes and not a CPython 3.15.3 reference run.
+**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The PR's GitHub Actions run checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the CI run.
 
-The pilot does not complete the CPython-specific milestone exit evidence. OPEN-PYP-006 and OPEN-PYP-009 remain In Progress.
+The CPython 3.15.3 run closes the Phase 00 pilot execution obligation (OPEN-PYP-009). The full runtime profile is recorded in Phase 00 Requirements and Scope. The hosted interpreter was installed as a prebuilt actions/python-versions artifact; CI did not compile it from the pinned upstream CPython source commit, so this report does not claim independent source-to-binary provenance or a reproducible source build.
 
 ## 2. Scope exercised
 
@@ -63,10 +63,12 @@ The certificate's TypeError effect annotation applies only within the stated mod
 - Working directory: temporary directory under /tmp/pyproof-phase00/experiments/phase00-pilot.
 - Source acquisition: file contents retrieved through the repository connector and manually reassembled into the temporary directory.
 - Git clone: attempted from the branch, but failed because this execution environment could not resolve github.com.
-- Reference interpreter: CPython 3.15.3 was not available in this local environment.
-- Clean-checkout reproduction of the exact branch tree: not performed.
+- Reference interpreter in local tool environment: CPython 3.15.3 was not available.
+- Exact PR merge tree: reproduced by GitHub Actions on a clean checkout of merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3.
+- Target CI run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
+- Job ID: 156197246787.
 
-The local reassembly is adequate to exercise the candidate behavior and test logic, but it is not a substitute for running the exact committed files from a clean checkout. The PR's CI and a CPython 3.15.3 execution remain required closure evidence.
+The local 3.13.5 reconstruction remains secondary evidence. The CI run is the exact-PR-tree CPython 3.15.3 result.
 
 ### 4.2 Commands
 
@@ -99,6 +101,8 @@ Ran 8 tests in 0.002s
 OK
 ~~~
 
+The same eight tests also passed in the CPython 3.15.3 GitHub Actions job. The target-version job recorded the interpreter/build profile and completed certificate generation/check before running the tests.
+
 All eight tests passed:
 
 | Test | Result | Evidence boundary |
@@ -111,6 +115,21 @@ All eight tests passed:
 | String input raises the specified TypeError | Pass | One finite runtime observation. |
 | bool is rejected | Pass | Confirms exact type guard rejects a bool value in this test. |
 | Shadowed global type name violates the precondition | Pass | Demonstrates that environment assumptions are not enforced by syntax validation. |
+
+### 4.4 CPython 3.15.3 CI build profile
+
+The successful Actions job recorded:
+
+- CPython 3.15.3, version string 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0];
+- Ubuntu 24.04.5 LTS, runner image ubuntu-24.04 version 20261129.29.1;
+- x86_64 / X64, Linux kernel string 7.0.0-1020-azure, glibc 2.39;
+- GCC 13.3.0, SOABI=cpython-315-x86_64-linux-gnu, MULTIARCH=x86_64-linux-gnu;
+- CONFIG_ARGS: shared build, optimizations, and loadable SQLite extensions; hosted prefix/RPATH;
+- CFLAGS: -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall;
+- LDFLAGS: hosted-toolcache RPATH;
+- Py_GIL_DISABLED=0, Py_DEBUG=0, WITH_PYMALLOC=1.
+
+The workflow used the immutable actions/setup-python v7.1.0 commit pin and downloaded the hosted artifact python-3.15.3-linux-24.04-x64.tar.gz from the actions/python-versions release 3.15.3-48195386273. The source commit and archive checksum for upstream CPython 3.15.3 are separately pinned in the scope dossier. This run did not prove that the hosted binary is built from that exact source commit.
 
 ## 5. Technical assessment
 
@@ -137,14 +156,12 @@ The checker is structural: it validates a fixed source form, digest, assumptions
 
 All pilot files remain disposable research code. They must not be copied into the Rust TCB, treated as the USDT kernel, or used as the trusted mathematical library. Any later reuse requires new formal rules, a reviewed interface, security analysis, and independent verification appropriate to the claim.
 
-## 6. Required closure work
+## 6. Remaining follow-up work
 
-1. Run the exact committed source on CPython 3.15.3 from a clean checkout.
-2. Record the full interpreter build profile: operating system, architecture, ABI, compiler, configure arguments, build features, GIL mode, linked libraries, and build/configuration output.
-3. Re-run the translator, checker, and all tests in that exact profile.
-4. Record CPython comparison evidence for each claimed pilot outcome.
-5. Keep the environmental assumptions visible and ensure later formal semantics either enforce them, model them, or state them as explicit contracts.
-6. Obtain eligible independent review of the pilot claim and its boundary. The author or agent that produced the pilot cannot independently verify it.
+1. Independently assess the provenance of the hosted CPython distribution relative to the pinned upstream source release before making a source-to-binary reproducibility claim.
+2. Extend CPython comparison evidence beyond the finite pilot examples before making broader feature-level semantic correspondence claims.
+3. Keep the environmental assumptions visible and ensure later formal semantics either enforce them, model them, or state them as explicit contracts.
+4. Obtain eligible independent review of the pilot claim and its boundary. The author or agent that produced the pilot cannot independently verify it.
 
 ## 7. Related documents
 
