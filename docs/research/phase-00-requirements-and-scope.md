@@ -17,7 +17,7 @@ This document records the Phase 00 research constraints and provisional scope th
 
 The project objective remains one coherent calculus and one future trusted proof-validation kernel. STT, DTT, and dynamic typing are not separate systems to be joined by a shallow bridge. Dynamic typing is a first-class requirement. Gradual typing is a separate optional design question.
 
-The status “In Review” is deliberate. The source reference is pinned at the release/tag level, but the exact reference build and a CPython 3.15.3 pilot run have not yet been reproduced in this environment. The phase gate must not treat those missing items as complete.
+The status “In Review” is deliberate. The CPython 3.15.3 source release is pinned, and the exact PR merge tree was exercised on CPython 3.15.3 in GitHub Actions. The initial runtime profile is recorded below. The hosted interpreter was downloaded as a prebuilt binary distribution; this evidence does not assert that the binary was rebuilt from the pinned CPython source commit or that source-to-binary provenance was independently established.
 
 ## 2. Research requirements and boundaries
 
@@ -73,7 +73,27 @@ Primary release records:
 
 ### 3.2 Build profile and reproduction status
 
-The source snapshot is pinned; the reference build is not yet fully frozen or reproduced. In particular, the current evidence does not identify a complete build tuple for a canonical reference executable. The following must be captured before a CPython-specific correspondence claim is accepted:
+The source release snapshot is pinned, and an initial execution profile was captured from the successful CPython 3.15.3 GitHub Actions run for PR #6. The workflow checked out the PR merge ref and used the immutable actions/setup-python v7.1.0 action pin to install the hosted CPython distribution. The recorded run profile is:
+
+| Field | Captured value |
+|---|---|
+| PR merge commit checked out | d05094beaedd33ec66725bf35e0801e07b2e9dd3 |
+| Workflow run / job | 50620634155 / 156197246787 |
+| CPython | 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0] |
+| Distribution asset | actions/python-versions release asset 3.15.3-48195386273, python-3.15.3-linux-24.04-x64.tar.gz |
+| Runner image | ubuntu-24.04, Ubuntu 24.04.5 LTS, image 20261129.29.1 |
+| Architecture / ABI | x86_64 / SOABI cpython-315-x86_64-linux-gnu / MULTIARCH x86_64-linux-gnu |
+| System library | glibc 2.39 |
+| Compiler | GCC 13.3.0 |
+| Configure arguments | --enable-shared --enable-optimizations --enable-loadable-sqlite-extensions; hostedtoolcache prefix and RPATH |
+| Build flags | CFLAGS: -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall |
+| Link flags | -Wl,--rpath=/opt/hostedtoolcache/Python/3.15.3/x64/lib |
+| GIL / debug / pymalloc | Py_GIL_DISABLED=0 (GIL enabled); Py_DEBUG=0; WITH_PYMALLOC=1 |
+| Platform string | Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 |
+
+This is a recorded hosted-binary execution profile, not a source build performed by PyProof. The setup-python action and exact hosted artifact version identify what CI installed, but the run does not independently prove that this binary was compiled from the pinned CPython Git commit. A later source-build/provenance check is required before making a stronger source-to-binary reproducibility claim.
+
+The following remain necessary before broader CPython-specific correspondence claims:
 
 - operating system and exact version, architecture, ABI, endianness, and C library;
 - compiler name/version and relevant compiler/linker flags;
@@ -91,7 +111,7 @@ Patch-update policy:
 3. A proposed patch update must record the old and new source revisions, release notes, changed semantic areas, rebuilt configuration, and re-run conformance evidence.
 4. A security-critical update may justify expedited review, but it still creates a new labeled evidence baseline; old evidence is not silently transferred.
 
-OPEN-PYP-006 remains In Progress until the full build tuple and a CPython 3.15.3 execution record are committed. The reference version is therefore pinned, while implementation-specific claims remain gated.
+OPEN-PYP-006 is closed for the declared Phase 00 hosted CPython 3.15.3 pilot profile: version, runner image, architecture/ABI, compiler/configuration fields, GIL mode, and exact run are recorded. The source-to-binary provenance caveat remains an explicit risk; no stronger reproducible-source-build claim is made. Broader platform and build variants remain outside this profile.
 
 ## 4. Initial feasibility subset
 
@@ -217,7 +237,7 @@ Still unresolved:
 - Approved decision on gradual typing.
 - Exact STT/HOL fragment and logical policy.
 - Universe hierarchy and admissibility policy.
-- Fully recorded reference build tuple and actual CPython 3.15.3 pilot run.
+- A source-build/provenance check tying the hosted CPython distribution to the pinned upstream source revision, if a stronger source-to-binary reproducibility claim is required.
 - Long-term Python concurrency, native-extension, reflection, async, and floating-point scope.
 - Eligible external independent review of this Phase 00 evidence.
 
