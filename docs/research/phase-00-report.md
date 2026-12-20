@@ -14,15 +14,11 @@
 
 ## 1. Executive disposition
 
-The Phase 00 research/documentation work package has been prepared, the governing records have been updated, and the narrow pilot has been exercised on the locally available interpreter.
+The Phase 00 research/documentation work package has been prepared, the governing records have been updated, and the exact PR merge tree has been exercised on CPython 3.15.3 in GitHub Actions. Documentation validation and the repository PR audit also passed.
 
 **Formal Phase 00 acceptance: NOT YET ACCEPTED.**
 
-This is not a rejection of the research direction. The remaining mandatory evidence is identifiable and bounded:
-
-1. The Python 3.15.3 source snapshot is pinned, but the canonical reference build tuple and a CPython 3.15.3 pilot execution record are not yet available.
-2. The pilot source logic was exercised locally on CPython 3.13.5 from a manually reconstructed temporary copy. The exact branch files have not been run from a clean checkout under CPython 3.15.3.
-3. The required independent review has not been performed by an eligible reviewer. The authoring agent's second-pass review is explicitly non-independent.
+This is not a rejection of the research direction. The CPython 3.15.3 source snapshot and a hosted runtime profile are recorded, and the exact PR merge checkout passed the pilot on the target version. The remaining formal gate is the required independent review by an eligible reviewer. The authoring agent's second-pass review is explicitly non-independent. A separate provenance limitation remains: Actions installed a hosted prebuilt CPython distribution, and the run did not independently prove that this binary was built from the pinned upstream CPython source commit.
 
 The repository's Phase Acceptance Criteria make independent review a formal gate. Accordingly, this report does not declare Phase 00 Accepted or independently verified. Work against later phases may continue only as provisional exploration, with no claim that Phase 00 is an accepted foundation.
 
@@ -62,7 +58,7 @@ Primary release records:
 - https://github.com/python/cpython/tree/v3.15.3
 - https://github.com/python/cpython/commit/3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3
 
-The complete build tuple has not yet been recorded. OS and version, architecture/ABI, C library, compiler, configure/build flags, build features, linked libraries, GIL mode, runtime flags, and binary/configuration evidence remain due. OPEN-PYP-006 remains In Progress.
+The initial hosted execution profile is now recorded from PR #6 workflow run 50620634155, including Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. OPEN-PYP-006 is closed for this declared pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
 
 ### 2.3 Prior art
 
@@ -82,12 +78,7 @@ The source notes state what was reviewed and the limitations. Much of the review
 
 The [Phase 00 Pilot Report](phase-00-pilot-report.md) records the local reproduction boundary and the experiment's limits.
 
-On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files:
-- emitted a candidate certificate;
-- was accepted by the separate structural checker;
-- passed all eight tests, including the shadowed-global precondition test.
-
-The environment could not resolve github.com for a clean clone, and CPython 3.15.3 was not installed locally. Therefore this is partial experimental evidence only. It does not satisfy the reference-target run required to close the pilot milestone.
+On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. More importantly, PR #6's CPython 3.15.3 workflow checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. The exact target-version run is recorded at https://github.com/KaiArsano/Pyproof/actions/runs/50620634155 (job 156197246787). This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
 
 The pilot's assumptions were clarified in the source and README. In particular, the names type, int, and TypeError must resolve to the standard builtins; the builtins namespace must remain unchanged; and integer addition must complete without resource exhaustion or external interruption. The checker remains a structural prototype, not an interpreter, a general type checker, a mathematical proof checker, or an independent verifier.
 
@@ -100,7 +91,7 @@ The branch updates these existing records:
 - Phase Acceptance Criteria: strengthens Phase 00 exit evidence and records the independent-review gate.
 - Glossary: distinguishes pilot-supported, contracted, unmodeled, source snapshot, build profile, and runtime type/refinement terminology.
 - Open-Question Register: records the pinned source snapshot, unresolved build/pilot reproduction, graduality/STT/universe questions, closed initial concurrency classification, and CPython integer-resource question.
-- Risk Register: records source-tag authenticity, incomplete build profile, independent-review conflict, and pilot-precondition risks.
+- Risk Register: records source-tag authenticity, hosted binary/source provenance, independent-review conflict, and pilot-precondition risks.
 - Prior-Art Scope: indexes the new literature review.
 - Pilot README, translator, checker, and tests: clarify and encode the pilot's conditional assumptions and add the shadowed-global test.
 
@@ -121,7 +112,7 @@ A second review pass was performed against the work plan, phase criteria, root a
 Findings recorded or corrected in this pass:
 
 1. **Dynamic typing and gradual typing were at risk of being conflated.** The scope now states the distinction and keeps graduality open.
-2. **The Python target was underspecified at build level.** The release source is pinned, but the report explicitly leaves the complete executable build profile outstanding.
+2. **The Python target was underspecified at build level.** The release source and hosted execution profile are now recorded. The remaining distinction between the hosted binary and the pinned upstream source commit is explicitly disclosed.
 3. **The Python pilot's environment assumptions were underspecified.** The source, certificate, and README now mention function-global/builtins name resolution and resource/external-interruption conditions.
 4. **The candidate certificate effect annotation could be overread.** Its conclusion is explicitly conditional on the stated environment/resource assumptions.
 5. **The test suite had no explicit demonstration of global-name shadowing.** A test now demonstrates that a shadowed global type name violates the intended environment precondition.
@@ -136,11 +127,8 @@ This review pass was performed by the same AI agent that materially authored and
 
 | ID | Open obligation | Evidence needed to close | Permitted work until closure |
 |---|---|---|---|
-| GATE-P00-01 / OPEN-PYP-006 | CPython reference build profile | A reproducible 3.15.3 build record with OS/architecture/ABI, compiler, configure flags, GIL mode, linked libraries, and configuration output. | Source-level requirements and provisional design only. |
-| GATE-P00-02 / OPEN-PYP-009 | Exact pilot reproduction at reference target | Clean checkout of the exact branch files, CPython 3.15.3 run, commands, test output, and CPython comparison evidence. | Local tests remain finite, non-reference evidence. |
-| GATE-P00-03 | Independent mathematical/specification review | Eligible reviewer different from the authoring agent; reviewer must inspect the exact commit, sources, assumptions, scope, and test/CI evidence and record a verdict and limitations. | Phase 00 remains unaccepted; later work is exploratory only. |
-| GATE-P00-04 / OPEN-PYP-001 | Graduality decision | Maintainer-approved decision identifying whether graduality is core, optional, or extension-only and exactly which guarantees are intended. | No gradual guarantees may be claimed or required of the core. |
-| GATE-P00-05 / OPEN-PYP-002 and OPEN-PYP-003 | STT/HOL fragment and universe policy | Separate reviewed decisions before the relevant Phase 02 and Phase 03 acceptance gates. | No final embedding or universe claims. |
+| GATE-P00-03 | Independent mathematical/specification review | Eligible reviewer different from the authoring agent; reviewer must inspect the exact PR #6 commit, sources, assumptions, scope, and test/CI evidence and record a verdict and limitations. | Phase 00 remains unaccepted; later work is exploratory only. |
+| Follow-up / OPEN-PYP-006 provenance caveat | Hosted binary source provenance | Determine whether the hosted CPython 3.15.3 distribution can be tied to the pinned upstream source commit, or establish a reproducible source build before making that stronger claim. | No source-to-binary reproducibility claim. |
 
 The prior-art review also requires deeper full-text and current-implementation examination before any novelty claim. This is a research follow-up, not a mandatory theorem result.
 
@@ -148,7 +136,7 @@ The prior-art review also requires deeper full-text and current-implementation e
 
 **Decision: In Review / Not Accepted.**
 
-The documentation and preliminary research deliverables are ready for maintainer and external review. The Phase 00 acceptance gate remains open because the exact reference build/pilot reproduction and eligible independent verification are missing. No theorem, soundness, Python correspondence, or implementation-correctness claim is made by this report.
+The documentation, prior-art, and pilot deliverables are prepared. The declared CPython 3.15.3 runtime profile and target-version pilot execution are now recorded; documentation validation, the PR audit, and all eight target-version pilot tests passed. The Phase 00 acceptance gate remains open solely because an eligible independent reviewer has not assessed the exact evidence. The hosted-binary source-provenance limitation is recorded separately. No theorem, soundness, Python correspondence, or implementation-correctness claim is made by this report.
 
 Downstream restriction: Phases 01–13 may be explored provisionally where dependencies permit, but must not treat Phase 00 as an accepted foundation. The phase plan and proof register remain authoritative for later entry/exit gates. This report itself does not approve later phases or close the open research decisions.
 
@@ -156,10 +144,11 @@ Downstream restriction: Phases 01–13 may be explored provisionally where depen
 
 - Branch: research/stage-1-mathematics-phase-00
 - Base: main at 42e3323369252209edfdf8ebbc1d22e3601af6ff
-- Reported branch head at report preparation: f3b270c00b63853d8e13a6d3d91030845355e898
+- Review PR: https://github.com/KaiArsano/Pyproof/pull/6
+- CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
 - TODO: docs/plans/phase-00-todo.md
 - Evidence records: the four Phase 00 research reports linked above
-- CI: not yet assessed in this report; GitHub pull-request workflows must run against the exact branch tree and be inspected. A green documentation or PR-inventory workflow is not a mathematical acceptance decision.
+- CI: Documentation validation passed (run 50620634107); PR inventory/evidence audit passed (run 50620634156); CPython 3.15.3 pilot tests passed (run 50620634155, all eight tests). Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
 - Requested review: an eligible external reviewer should independently assess the scope, prior-art limitations, pilot conditions, release baseline, and this gate report.
 
 ## 8. Related documents
