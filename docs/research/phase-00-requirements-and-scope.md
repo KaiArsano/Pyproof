@@ -93,7 +93,7 @@ The source release snapshot is pinned, and an initial execution profile was capt
 
 This is a recorded hosted-binary execution profile, not a source build performed by PyProof. The setup-python action and exact hosted artifact version identify what CI installed, but the run does not independently prove that this binary was compiled from the pinned CPython Git commit. A later source-build/provenance check is required before making a stronger source-to-binary reproducibility claim.
 
-The following remain necessary before broader CPython-specific correspondence claims:
+The recorded profile is sufficient to identify the Phase 00 pilot execution environment. For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
 
 - operating system and exact version, architecture, ABI, endianness, and C library;
 - compiler name/version and relevant compiler/linker flags;
