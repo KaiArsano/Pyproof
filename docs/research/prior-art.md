@@ -3,16 +3,18 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PRIORART-001 |
-| Version | 0.1.0 |
-| Status | Draft |
+| Version | 0.2.0 |
+| Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Prior-art research relevant to unified type theory, dynamic/dependent typing, Python semantics, and Python verification |
 | Created | 2026-12-14 |
-| Updated | 2026-12-14 |
+| Updated | 2026-12-20 |
 
 ## 1. Purpose and limits
 
-This document defines a minimum prior-art scope. It is not an exhaustive literature review and does not claim novelty for USDT. The Phase 00 review must compare assumptions, semantic coverage, trust boundaries, proof guarantees, supported language versions, and limitations rather than comparing names or feature lists alone.
+This document is the index and minimum scope for related-work research. It is not an exhaustive literature review and does not claim novelty for USDT. The Phase 00 synthesis is [Phase 00 — Prior-Art and Literature Review](phase-00-prior-art-review.md). That document records the research question, method, compared areas, source notes, evidence limits, and follow-up requirements.
+
+The reviewed material includes abstract-level scholarly records across gradual/dependent type theory, HOL/DTT integration, dynamic typing and refinement, formal Python semantics, Python verification, and object/effect calculi. The full text and current implementation were not inspected for every source. A future novelty claim must examine the closest full papers and artifacts.
 
 The project objective remains one unified calculus incorporating STT, DTT, and first-class dynamic typing, with its own Rust proof kernel and Python as the first integration target.
 
@@ -20,12 +22,21 @@ The project objective remains one unified calculus incorporating STT, DTT, and f
 
 | Work | Area | What PyProof must compare |
 |---|---|---|
-| [Nagini](https://github.com/marcoeilers/nagini) | Static verification of Python using the Viper infrastructure | Supported Python subset, restrictions on dynamic object behavior and magic-method overrides, contract logic, trusted backend, and proof boundary. |
-| [ESBMC-Python](https://arxiv.org/abs/2407.03472) | Bounded model checking for Python programs | Translation to an intermediate representation, SMT-based bounded reasoning, loop bounds, type inference/annotations, and what is or is not a universal proof. |
-| [VeriPy](https://arxiv.org/abs/2610.02814) | Source-preserving verification and compatibility checking for Python components | Contract/proof-hook workflow, use of external provers, explicit dependency models, relational compatibility checks, and the limits of admitted executable bodies. |
-| [Python: The Full Monty](https://cs.brown.edu/~sk/Publications/Papers/Published/pmmwplck-python-full-monty/) | Formal modeling and conformance-oriented study of Python/CPython semantics | How a reference semantics is related to an implementation, how conformance evidence is collected, and why the two claims are separate. |
-| [Gradualizing the Calculus of Inductive Constructions](https://arxiv.org/abs/2011.10618) | Gradual dependent type theory | The trade-off between graduality, normalization, and dependent-product universe closure; which property a candidate design must weaken or restrict. |
-| [GRIP](https://arxiv.org/abs/2209.00975) | Gradual refinement of a dependent type theory | How a restricted gradual design preserves selected metatheoretic properties and what guarantees it gives up. |
+| [Gradualizing the Calculus of Inductive Constructions](https://scispace.com/papers/gradualizing-the-calculus-of-inductive-constructions-hwin7pbo) | Gradual dependent type theory | The graduality/normalization/dependent-product-universe trade-off and the exact compromise each variant chooses. |
+| [A reasonably gradual type theory (GRIP)](https://scispace.com/papers/a-reasonably-gradual-type-theory-1pyqnpqr) | Restricted gradual dependent type theory | Its normalizing/conservative fragment, internal precision, and the limits of its graduality result. |
+| [Approximate Normalization for Gradual Dependent Types](https://scispace.com/papers/approximate-normalization-for-gradual-dependent-types-6uakkwrfuvw7) | Gradual dependent programming | Separation of compile-time normalization from failing/diverging runtime execution. |
+| [Dependently-Typed Higher-Order Logic](https://scispace.com/papers/dependently-typed-higher-order-logic-jgpamvnhlsf9) | HOL/DTT integration | Exact source fragment, translation to HOL, preservation result, and relationship to a native unified calculus. |
+| [Dynamic typing: syntax and proof theory](https://scispace.com/papers/dynamic-typing-syntax-and-proof-theory-37lolml74p) | Dynamic type calculus | Runtime tagging, check/untag coercions, and safety assumptions. |
+| [Nested refinements: a logic for duck typing](https://scispace.com/papers/nested-refinements-a-logic-for-duck-typing-qu5istfk4v) | Dynamic-language refinement typing | Runtime tests, higher-order/dictionary reasoning, refinement logic, and soundness boundary. |
+| [Python: The Full Monty](https://scispace.com/papers/python-the-full-monty-2xvj2b7zot) | Python operational semantics | Source-to-core translation and conformance testing against a reference implementation. |
+| [An Executable Structural Operational Formal Semantics for Python](https://scispace.com/papers/an-executable-structural-operational-formal-semantics-for-38js4wa0ch) | Python executable formal semantics | Operational semantics, environment interactions, concurrency intentions, and version scope. |
+| [Nagini: A Static Verifier for Python](https://scispace.com/papers/nagini-a-static-verifier-for-python-58odq0rizu) | Static verification of Python | Statically typed/concurrent subset, Viper trust boundary, and property guarantees. |
+| [ESBMC-Python](https://scispace.com/papers/esbmc-python-a-bounded-model-checker-for-python-programs-50haz7ktzp) | Bounded model checking | Front-end translation, inferred types, bounds, SMT encoding, and limits of universal claims. |
+| [VeriPy](https://scispace.com/papers/veripy-source-preserving-verification-and-compatibility-xrtkqgapmys4) | Source-preserving verification | Proof hooks, generated artifacts, admitted executable bodies, dependency models, and review status. |
+| [PyVeritas](https://scispace.com/papers/pyveritas-on-verifying-python-via-llm-based-transpilation-h9cf345v7qwn) | LLM-assisted verification pipeline | Translation accuracy, C/CBMC boundary, benchmark scope, and limits of bounded verification. |
+| [PyFlow](https://scispace.com/papers/pyflow-an-inter-procedural-static-analysis-framework-for-imlwuszde3kp) | Inter-procedural Python static analysis | Dynamic dispatch, metaprogramming, descriptors, exceptions, and distinction between analysis and proof. |
+| [MJ: An Imperative Core Calculus for Java and Java with Effects](https://scispace.com/papers/mj-an-imperative-core-calculus-for-java-and-java-with-3b20fxy17f) | Imperative object calculus | Object identity, mutation, operational semantics, and type-safety method; not a Python substitute. |
+| [An Effectful Object Calculus](https://scispace.com/papers/an-effectful-object-calculus-8vs9pcbcsxkn) | Object and effect systems | Effect semantics/handlers and soundness method; language-specific differences from Python. |
 
 These anchors are research leads. Their inclusion does not mean their systems are interchangeable with USDT or that every result transfers to PyProof.
 
@@ -44,12 +55,19 @@ For each relevant work, record:
 9. Evidence artifact, reproducibility, and independent review.
 10. Differences from the proposed USDT objective.
 
-## 4. Python verifier scope
+## 4. Python verifier and semantics scope
 
-The Phase 00 survey MUST include static verification systems (including Nagini), bounded/model-checking systems (including ESBMC-Python), source-preserving and proof-assistant-integrated systems (including VeriPy), and formal Python/CPython semantics work. The survey MUST also search for newer or directly competing tools before Phase 00 is accepted.
+The Phase 00 survey includes static verification (Nagini), bounded/model checking (ESBMC-Python), source-preserving and proof-assistant-integrated verification (VeriPy), Python source translation/semantics, and newer approaches such as PyVeritas and PyFlow. The survey must continue to search for newer or directly competing tools before any novelty claim.
 
-The existence of other Python verifiers is not itself a reason to abandon PyProof. It constrains the novelty claim and helps identify where semantic coverage, logic, and trust assumptions differ.
+The existence of other Python verifiers is not itself a reason to abandon PyProof. It constrains novelty and helps identify where semantic coverage, logic, and trust assumptions differ. In particular, bounded model checking, admitted executable bodies, source-to-core conformance tests, abstract interpretation, and a formal semantic correspondence theorem are different kinds of evidence.
 
 ## 5. Review process
 
-For each anchor, maintain a short source note with bibliographic details, version/date, reviewed sections, claims used, limitations, and reviewer. A later publication or repository change may require an update. Do not cite a tool's marketing description as a soundness result.
+For each relied-upon source, retain title, authors, year/version, venue or official repository, DOI/URL, reviewed sections, exact claim used, limitations, and review date. The detailed Phase 00 review currently relies on metadata and abstracts for many sources; full-text review remains a follow-up before any publication or novelty assertion. Do not cite a tool's marketing description as a soundness result.
+
+## Related documents
+
+- [Phase 00 Prior-Art Review](phase-00-prior-art-review.md)
+- [Phase 00 Requirements and Scope](phase-00-requirements-and-scope.md)
+- [Novelty Register](novelty-register.md)
+- [Mathematical Work Plan](../plans/mathematical-work-plan.md)
