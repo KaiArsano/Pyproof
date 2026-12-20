@@ -10,7 +10,7 @@
 | Phase | Stage I / Phase 00 — Requirements, prior art, and mathematical research framing |
 | Base commit | 42e3323369252209edfdf8ebbc1d22e3601af6ff |
 | Working branch | research/stage-1-mathematics-phase-00 |
-| Branch head recorded for this report | f3b270c00b63853d8e13a6d3d91030845355e898 |
+| Review PR | #6 — branch head tracked by GitHub |
 
 ## 1. Executive disposition
 
@@ -148,7 +148,7 @@ Downstream restriction: Phases 01–13 may be explored provisionally where depen
 - CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
 - TODO: docs/plans/phase-00-todo.md
 - Evidence records: the four Phase 00 research reports linked above
-- CI: Documentation validation passed (run 50620634107); PR inventory/evidence audit passed (run 50620634156); CPython 3.15.3 pilot tests passed (run 50620634155, all eight tests). Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
+- CI: Documentation validation passed (run 50620634107; 36 required files, 26 controlled document IDs, local links). CPython 3.15.3 pilot tests passed (run 50620634155; all eight tests). PR inventory/evidence audit completed successfully (run 50620634156) with two non-blocking warnings: no proof-register change and workflow-file changes. The proof register was intentionally unchanged because no theorem status or proof artifact changed; the workflow was reviewed for read-only permissions, immutable action pins, no secrets, and non-suppressing path triggers. Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
 - Requested review: an eligible external reviewer should independently assess the scope, prior-art limitations, pilot conditions, release baseline, and this gate report.
 
 ## 8. Related documents
