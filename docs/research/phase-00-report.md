@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-REPORT-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Report date | 2026-12-20 |
+| Report date | 2026-12-25 |
 | Phase | Stage I / Phase 00 — Requirements, prior art, and mathematical research framing |
 | Base commit | 42e3323369252209edfdf8ebbc1d22e3601af6ff |
-| Working branch | research/stage-1-mathematics-phase-00 |
-| Review PR | #6 — branch head tracked by GitHub |
+| Working branch | research/phase00-finalization-2026-12 |
+| Review PR | Pending creation of the Phase 00 finalization PR |
 
 ## 1. Executive disposition
 
@@ -102,6 +102,7 @@ New Phase 00 records:
 - docs/research/phase-00-prior-art-review.md
 - docs/research/phase-00-pilot-report.md
 - docs/research/phase-00-report.md
+- docs/decisions/ADR-PYP-002-graduality-policy.md
 
 No USDT theorem status was changed: Phase 00 produced requirements, literature, and finite experimental evidence, not a proved USDT theorem.
 
@@ -144,14 +145,14 @@ Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundatio
 
 ## 7. Handover
 
-- Branch: research/stage-1-mathematics-phase-00
+- Branch: research/phase00-finalization-2026-12
 - Base: main at 42e3323369252209edfdf8ebbc1d22e3601af6ff
-- Review PR: https://github.com/KaiArsano/Pyproof/pull/6
+- Review PR: pending; this report is included in the new Phase 00 finalization PR.
 - CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
 - TODO: docs/plans/phase-00-todo.md
 - Evidence records: the four Phase 00 research reports linked above
 - CI on the latest recorded branch head: Documentation validation passed (run 50621191006; 36 required files, 26 controlled document IDs, local links). CPython 3.15.3 pilot tests passed (run 50621143201; all eight tests). PR inventory/evidence audit completed successfully (run 50621191011) with two non-blocking warnings: no proof-register change and workflow-file changes. The proof register was intentionally unchanged because no theorem status or proof artifact changed; the workflow was reviewed for read-only permissions, immutable action pins, no secrets, and non-suppressing path triggers. Workflow runs are reproducibility and finite-test evidence only, not a mathematical acceptance decision.
-- Requested review: an eligible external reviewer should independently assess the scope, prior-art limitations, pilot conditions, release baseline, and this gate report.
+- Requested maintainer action: review ADR-PYP-002 and the proposed Python reference baseline; record both dispositions and then accept, conditionally accept, or reject the Phase 00 report. A separate external independent-verifier review is not a Phase 00 exit requirement under the current criteria.
 
 ## 8. Related documents
 

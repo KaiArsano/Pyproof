@@ -93,45 +93,51 @@ Each item records the exact bibliographic record returned by the scholarly index
    Source: https://scispace.com/papers/nested-refinements-a-logic-for-duck-typing-qu5istfk4v  
    Reviewed: metadata and abstract. Used claim: System D combines SMT logical implication with syntactic subtyping and uses nested refinements for dynamic-language constructs including runtime tests and dictionaries; the abstract reports a soundness proof. Limitation: it is not a full dependent type theory or an account of every Python runtime feature.
 
-### 3.3 Python language and implementation semantics
+### 3.3 Dependent types with dynamic values and blame
+
+8. **Jakub Zalewski, James McKinna, J. Garrett Morris, and Philip Wadler (2020), “λdB: Blame tracking at higher fidelity.”**  
+   Source: https://scispace.com/papers/ldb-blame-tracking-at-higher-fidelity-3xks1lig6e  
+   Reviewed: bibliographic metadata and abstract. Used claim: λdB is a dependent blame calculus supporting dependent functions, predicate refinement at arbitrary types, a dynamic type, and an operational account of blame safety using a witness-based subtyping technique. Limitation: this is a particular gradual/blame calculus; it is not a Python semantics, does not settle PyProof's target STT fragment or kernel, and does not establish that its properties transfer to USDT.
+
+### 3.4 Python language and implementation semantics
 
 7. **Joe Gibbs Politz, Alejandro Martinez, Matthew Milano, Sumner Warren, Daniel Patterson, Junsong Li, Anand Chitipothu, and Shriram Krishnamurthi (2013), “Python: The Full Monty,” OOPSLA, DOI 10.1145/2509136.2509536.**  
    Source: https://scispace.com/papers/python-the-full-monty-2xvj2b7zot  
    Reviewed: metadata and abstract. Used claim: the paper presents a small-step core semantics and a source-to-core translation, and reports conformance testing of the composition against the primary Python implementation. Limitation: the reported testing supports confidence for the paper's covered version/features; it is not a theorem of full Python equivalence and does not establish conformance to CPython 3.15.3.
 
-8. **Maximilian A. Köhl (2021), “An Executable Structural Operational Formal Semantics for Python,” arXiv preprint.**  
+9. **Maximilian A. Köhl (2021), “An Executable Structural Operational Formal Semantics for Python,” arXiv preprint.**  
    Source: https://scispace.com/papers/an-executable-structural-operational-formal-semantics-for-38js4wa0ch  
    Reviewed: metadata and abstract. Used claim: the work develops a framework for formal Python SOS and interpreter derivation, with a semantics designed to support environment interaction and concurrency. Limitation: the exact version coverage and the degree of implementation correspondence must be checked in the full thesis/preprint.
 
-### 3.4 Python verification and analysis
+### 3.5 Python verification and analysis
 
-9. **Marco Eilers and Peter Müller (2018), “Nagini: A Static Verifier for Python,” Computer Aided Verification, DOI 10.1007/978-3-319-96145-3_33.**  
+10. **Marco Eilers and Peter Müller (2018), “Nagini: A Static Verifier for Python,” Computer Aided Verification, DOI 10.1007/978-3-319-96145-3_33.**  
    Source: https://scispace.com/papers/nagini-a-static-verifier-for-python-58odq0rizu  
    Reviewed: metadata and abstract. Used claim: Nagini verifies specified properties of statically typed concurrent Python 3 using Viper. Limitation: paper-level claims are scoped to Nagini's supported language/specification and backend; this is not unrestricted dynamic Python coverage.
 
-10. **Bruno Farias, Rafael Menezes, Eddie B. de Lima Filho, Youcheng Sun, and Lucas C. Cordeiro (2024), “ESBMC-Python: A Bounded Model Checker for Python Programs,” arXiv:2407.03472.**  
+11. **Bruno Farias, Rafael Menezes, Eddie B. de Lima Filho, Youcheng Sun, and Lucas C. Cordeiro (2024), “ESBMC-Python: A Bounded Model Checker for Python Programs,” arXiv:2407.03472.**  
     Source: https://arxiv.org/abs/2407.03472  
     Reviewed: full text. Used claim: the front end transforms Python ASTs, enriches type information, lowers statements to ESBMC's intermediate representation, and sends bounded verification conditions to SMT solvers. The paper's example explicitly bounds recursive exploration with an unwind limit. Limitation: a successful bounded run establishes a property only for the modeled inputs/paths and configured bounds under the tool's translation assumptions; it is not an unbounded proof of all Python executions or a theorem about unrestricted dynamic Python.
 
-11. **Naing Oo Lwin (2026), “VeriPy: Source-Preserving Verification and Compatibility Checking for Python Components,” arXiv:2610.02814.**  
+12. **Naing Oo Lwin (2026), “VeriPy: Source-Preserving Verification and Compatibility Checking for Python Components,” arXiv:2610.02814.**  
     Source: https://arxiv.org/abs/2610.02814  
     Reviewed: full text. Used claim: the workflow places specifications/proof hooks in source comments and generates Dafny/Lean artifacts while executable function bodies may remain admitted and dependencies are modeled. Its backwards-compatibility product compares a declared callable boundary: old admitted inputs must also be admitted by the new version, and returned values or modeled exception tags must agree. Limitation: the paper explicitly excludes messages, tracebacks, object identity, resource use, and concurrent interference from its observation relation; mutable-buffer products are not admitted by the evaluated implementation. It is a 2026 preprint, and the result is scoped to accepted functions and declared models rather than whole-program Python equivalence.
 
-12. **Pedro Orvalho and Marta Kwiatkowska (2025), “PyVeritas: On Verifying Python via LLM-Based Transpilation and Bounded Model Checking for C,” DOI 10.48550/arXiv.2508.08171.**  
+13. **Pedro Orvalho and Marta Kwiatkowska (2025), “PyVeritas: On Verifying Python via LLM-Based Transpilation and Bounded Model Checking for C,” DOI 10.48550/arXiv.2508.08171.**  
     Source: https://scispace.com/papers/pyveritas-on-verifying-python-via-llm-based-transpilation-h9cf345v7qwn  
     Reviewed: metadata and abstract. Used claim: the proposal uses LLM-assisted Python-to-C translation followed by bounded model checking and empirical evaluation on two Python benchmarks. Limitation: benchmark translation accuracy does not prove semantic equivalence for arbitrary programs; the translation boundary is a central assurance obligation.
 
-13. **Zinan Gu, Haoxiang Yan, and Peisen Yao (2026), “PyFlow: An Inter-procedural Static Analysis Framework for Python,” arXiv:2608.07026.**  
+14. **Zinan Gu, Haoxiang Yan, and Peisen Yao (2026), “PyFlow: An Inter-procedural Static Analysis Framework for Python,” arXiv:2608.07026.**  
     Source: https://arxiv.org/abs/2608.07026  
     Reviewed: full text. Used claim: PyFlow provides a generic IFDS-based interprocedural static-analysis framework and demonstrates it with a taint-analysis implementation. Limitation: static dataflow analysis is not a proof assistant, type theory, semantic correspondence proof, or trusted proof kernel; its precision and soundness are limited by its abstract domains and modeling choices.
 
-### 3.5 Object calculi and effects
+### 3.6 Object calculi and effects
 
-14. **Gavin Bierman, Matthew Parkinson, and Andrew M. Pitts (2003), “MJ: An Imperative Core Calculus for Java and Java with Effects.”**  
+15. **Gavin Bierman, Matthew Parkinson, and Andrew M. Pitts (2003), “MJ: An Imperative Core Calculus for Java and Java with Effects.”**  
     Source: https://scispace.com/papers/mj-an-imperative-core-calculus-for-java-and-java-with-3b20fxy17f  
     Reviewed: metadata and abstract. Used claim: a compact imperative object calculus captures object identity, field assignment, constructors, operational semantics, and type-safety/effect results. Limitation: it is a Java calculus; it informs state-model design but cannot stand in for Python's object model.
 
-15. **Francesco Dagnino, Paola Giannini, and Elena Zucca (2025), “An Effectful Object Calculus,” DOI 10.4230/LIPIcs.ECOOP.2025.8.**  
+16. **Francesco Dagnino, Paola Giannini, and Elena Zucca (2025), “An Effectful Object Calculus,” DOI 10.4230/LIPIcs.ECOOP.2025.8.**  
     Source: https://scispace.com/papers/an-effectful-object-calculus-8vs9pcbcsxkn  
     Reviewed: metadata and abstract. Used claim: an object calculus with algebraic effect handling and a type-and-effect system is accompanied by soundness results. Limitation: the formal language and effect model differ from Python; exact transfer requires a separate derivation.
 
@@ -152,11 +158,7 @@ No novelty claim is made. The reviewed work demonstrates substantial prior art i
 
 The review is sufficient to constrain Phase 00 design discussions, not to support a publication novelty claim or to close every OPEN-PYP research question.
 
-### 3.6 Dependent types with dynamic values and blame
 
-16. **Jakub Zalewski, James McKinna, J. Garrett Morris, and Philip Wadler (2020), “λdB: Blame tracking at higher fidelity.”**  
-   Source: https://scispace.com/papers/ldb-blame-tracking-at-higher-fidelity-3xks1lig6e  
-   Reviewed: bibliographic metadata and abstract. Used claim: λdB is a dependent blame calculus supporting dependent functions, predicate refinement at arbitrary types, a dynamic type, and an operational account of blame safety using a witness-based subtyping technique. Limitation: this is a particular gradual/blame calculus; it is not a Python semantics, does not settle PyProof's target STT fragment or kernel, and does not establish that its properties transfer to USDT.
 
 ## 6. Follow-up research required
 
