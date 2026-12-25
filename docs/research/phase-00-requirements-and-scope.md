@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-SCOPE-001 |
-| Version | 0.2.0 |
+| Version | 0.2.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Research date | 2026-12-25 |
@@ -74,12 +74,12 @@ Primary release records:
 
 ### 3.2 Build profile and reproduction status
 
-The source release snapshot is pinned. The current PR #7 reference execution profile was captured by [CPython 3.15.3 pilot workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), which checked out the PR merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f and installed the hosted CPython distribution using the immutable actions/setup-python v7.1.0 action pin. The recorded run profile is:
+The source release snapshot is pinned. The current PR #7 reference execution profile was captured by [CPython 3.15.3 pilot workflow run #23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), which checked out the PR merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8 and installed the hosted CPython distribution using the immutable actions/setup-python v7.1.0 action pin. The recorded run profile is:
 
 | Field | Captured value |
 |---|---|
-| PR merge commit checked out | 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f |
-| Workflow run / job | PR #7 run 18 (51729521831) / 159915035257 |
+| PR merge commit checked out | ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8 |
+| Workflow run / job | PR #7 run 18 (51732651875) / 159925022016 |
 | CPython | 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0] |
 | Distribution asset | actions/python-versions release asset 3.15.3-48195386273, python-3.15.3-linux-24.04-x64.tar.gz |
 | Runner image | ubuntu-24.04, Ubuntu 24.04.5 LTS, image 20261129.29.1 |

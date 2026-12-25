@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-PILOT-001 |
-| Version | 0.2.0 |
+| Version | 0.2.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Report date | 2026-12-20 |
+| Report date | 2026-12-25 |
 | Pilot | MILESTONE-PYP-001 |
 | Source | experiments/phase00-pilot |
 
@@ -14,7 +14,7 @@
 
 The pilot is a disposable feasibility spike for one ordinary Python function. It exercises parsing, syntactic subset rejection, a candidate derivation record, a separate structural checker, and finite runtime behavior tests.
 
-**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The current PR #7 GitHub Actions run [#18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831) checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the PR #7 CPython 3.15.3 CI run.
+**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The current PR #7 GitHub Actions run [#23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875) checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the PR #7 CPython 3.15.3 CI run.
 
 The CPython 3.15.3 run closes the Phase 00 pilot execution obligation (OPEN-PYP-009). The full runtime profile is recorded in Phase 00 Requirements and Scope. The hosted interpreter was installed as a prebuilt actions/python-versions artifact; CI did not compile it from the pinned upstream CPython source commit, so this report does not claim independent source-to-binary provenance or a reproducible source build.
 
@@ -64,7 +64,7 @@ The certificate's TypeError effect annotation applies only within the stated mod
 - Source acquisition: file contents retrieved through the repository connector and manually reassembled into the temporary directory.
 - Git clone: attempted from the branch, but failed because this execution environment could not resolve github.com.
 - Reference interpreter in local tool environment: CPython 3.15.3 was not available.
-- Current PR #7 exact-merge-tree evidence: [CPython 3.15.3 workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257; checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, accepted the candidate certificate, and passed all eight tests.
+- Current PR #7 exact-merge-tree evidence: [CPython 3.15.3 workflow run #23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), job 159925022016; checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8, accepted the candidate certificate, and passed all eight tests.
 - The current PR #7 run is the target-version evidence for this reviewed branch; it is not a source-build reproducibility or Python semantic-correspondence proof.
 
 The local 3.13.5 reconstruction remains secondary evidence. The CI run is the exact-PR-tree CPython 3.15.3 result.

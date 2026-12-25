@@ -36,7 +36,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## D. Disposable feasibility pilot
 
-- [x] **P00-15 — Reproduce the exact pilot at the reference target.** PR #7's CPython 3.15.3 run [#18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831) checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, accepted the candidate certificate, and passed all eight tests. The separate local CPython 3.13.5 reconstruction is supplemental; CI is the reference-target evidence. The hosted runner identity is recorded in the pilot report and is not claimed to be a reproducible VM.
+- [x] **P00-15 — Reproduce the exact pilot at the reference target.** PR #7's CPython 3.15.3 run [#23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875) checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8, accepted the candidate certificate, and passed all eight tests. The separate local CPython 3.13.5 reconstruction is supplemental; CI is the reference-target evidence. The hosted runner identity is recorded in the pilot report and is not claimed to be a reproducible VM.
 - [x] **P00-16 — Write the pilot report.** Recorded commands, local environment, test results, global/builtins assumptions, resource conditions, supported syntax, limitations, and the explicit non-proof/non-product boundary.
 
 ## E. Traceability and Phase 00 exit dossier

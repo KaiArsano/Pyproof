@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-REPORT-001 |
-| Version | 0.3.0 |
+| Version | 0.3.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-25 |
@@ -58,7 +58,7 @@ Primary release records:
 - https://github.com/python/cpython/tree/v3.15.3
 - https://github.com/python/cpython/commit/3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3
 
-The current PR #7 hosted execution profile is recorded from [CPython 3.15.3 pilot run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257. It checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f and recorded Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. The hosted platform string was Linux-7.0.0-1020-azure-x86_64-with-glibc2.39. OPEN-PYP-006 remains closed only for this declared hosted pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
+The current PR #7 hosted execution profile is recorded from [CPython 3.15.3 pilot run #23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), job 159925022016. It checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8 and recorded Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. The hosted platform string was Linux-7.0.0-1020-azure-x86_64-with-glibc2.39. OPEN-PYP-006 remains closed only for this declared hosted pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
 
 ### 2.3 Prior art
 
@@ -78,7 +78,7 @@ The source notes state what was reviewed and the limitations. Much of the review
 
 The [Phase 00 Pilot Report](phase-00-pilot-report.md) records the local reproduction boundary and the experiment's limits.
 
-On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. The current PR #7 [CPython 3.15.3 workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257, checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
+On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. The current PR #7 [CPython 3.15.3 workflow run #23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), job 159925022016, checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
 
 The pilot's assumptions were clarified in the source and README. In particular, the names type, int, and TypeError must resolve to the standard builtins; the builtins namespace must remain unchanged; and integer addition must complete without resource exhaustion or external interruption. The checker remains a structural prototype, not an interpreter, a general type checker, a mathematical proof checker, or an independent verifier.
 
@@ -142,7 +142,7 @@ The prior-art review also requires deeper full-text and current-implementation e
 
 **Decision recommendation: remain In Review pending maintainer disposition; do not mark Phase 00 Accepted yet.**
 
-The documentation, prior-art, and pilot deliverables are prepared for maintainer review. The current PR #7 pilot run #18 reports CPython 3.15.3, candidate-certificate acceptance by the structural prototype, and all eight tests passing. The remaining formal actions are the Project Maintainer's disposition of ADR-PYP-002, approval or rejection of the Python reference baseline, approval or rejection of the two revised governing documents, and acceptance, conditional acceptance, or rejection of this report. An external independent review remains a non-gating assurance follow-up for Phase 00 under the criteria revision proposed here. No theorem, soundness, Python semantic correspondence, or implementation-correctness claim is made.
+The documentation, prior-art, and pilot deliverables are prepared for maintainer review. The current PR #7 pilot run #23 reports CPython 3.15.3, candidate-certificate acceptance by the structural prototype, and all eight tests passing. The remaining formal actions are the Project Maintainer's disposition of ADR-PYP-002, approval or rejection of the Python reference baseline, approval or rejection of the two revised governing documents, and acceptance, conditional acceptance, or rejection of this report. An external independent review remains a non-gating assurance follow-up for Phase 00 under the criteria revision proposed here. No theorem, soundness, Python semantic correspondence, or implementation-correctness claim is made.
 
 Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundation until the Phase 00 gate is approved. The revised plan and phase criteria also remain proposals until maintainer approval. Other later-phase exploration may occur only provisionally and subject to the explicit dependencies in the work plan. The hosted-binary source-provenance limitation remains disclosed; it does not justify a source-build reproducibility claim.
 
@@ -151,10 +151,10 @@ Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundatio
 - Branch: research/phase00-finalization-2026-12
 - Base: main at 42e3323369252209edfdf8ebbc1d22e3601af6ff
 - Review PR: https://github.com/KaiArsano/Pyproof/pull/7
-- CPython 3.15.3 pilot: [PR #7 workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257; all eight tests passed on merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f.
-- Documentation validation: [run #51](https://github.com/KaiArsano/Pyproof/actions/runs/51729661193), job 159915484227; 42 required files, 32 unique controlled-document IDs, and local links checked.
-- PR inventory/evidence audit: [run #45](https://github.com/KaiArsano/Pyproof/actions/runs/51729661054), job 159915483563; completed successfully with non-blocking prompts about the intentionally unchanged proof register and changed CI validator/workflow. The proof register was not changed because this PR adds no formal theorem or proof artifact and changes no theorem status. The validator and workflow were manually checked for required-file coverage, failure behavior, read-only permissions, event/path scope, immutable action pins, and secret exposure.
-- The three runs above are the evidence on the independently audited PR #7 head `801d9830a832ae5a6c0469fb8a490275fbeec58e`. They demonstrate documentation integrity, finite target-version tests, and change inventory; they do not establish mathematical acceptance, USDT soundness, or Python semantic correspondence.
+- CPython 3.15.3 pilot: [PR #7 workflow run #23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), job 159925022016; all eight tests passed on merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8.
+- Documentation validation: [run #57](https://github.com/KaiArsano/Pyproof/actions/runs/51732741312), job 159925304740; 42 required files, 32 unique controlled-document IDs, and local links checked.
+- PR inventory/evidence audit: [run #51](https://github.com/KaiArsano/Pyproof/actions/runs/51732741307), job 159925304584; completed successfully with non-blocking prompts about the intentionally unchanged proof register and changed CI validator/workflow. The proof register was not changed because this PR adds no formal theorem or proof artifact and changes no theorem status. The validator and workflow were manually checked for required-file coverage, failure behavior, read-only permissions, event/path scope, immutable action pins, and secret exposure.
+- All three jobs checked out the same generated PR merge commit `ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8`, which merges PR head `97364b61ae190112117b94e71e89aed7f057f01a` into base `42e3323369252209edfdf8ebbc1d22e3601af6ff`. The workflow-run metadata identifies PR head `97364b61ae190112117b94e71e89aed7f057f01a`; the job checkout logs identify the exact tested merge commit. These checks demonstrate documentation integrity, finite target-version tests, and change inventory; they do not establish mathematical acceptance, USDT soundness, or Python semantic correspondence.
 - Requested maintainer action: decide ADR-PYP-002 and the Python baseline; approve or reject the In Review Mathematical Work Plan and Phase Acceptance Criteria; and then record acceptance, conditional acceptance, or rejection of this Phase 00 report. External independent review remains an optional, non-gating assurance follow-up for Phase 00.
 
 ## 8. Related documents
