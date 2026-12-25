@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | TASK-PYP-PHASE00-001 |
-| Status | In Progress |
+| Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I mathematical Phase 00: requirements, prior art, and research framing |
 | Baseline | main at branch creation |

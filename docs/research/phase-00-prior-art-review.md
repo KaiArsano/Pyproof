@@ -95,13 +95,13 @@ Each item records the exact bibliographic record returned by the scholarly index
 
 ### 3.3 Dependent types with dynamic values and blame
 
-8. **Jakub Zalewski, James McKinna, J. Garrett Morris, and Philip Wadler (2020), “λdB: Blame tracking at higher fidelity.”**  
+7. **Jakub Zalewski, James McKinna, J. Garrett Morris, and Philip Wadler (2020), “λdB: Blame tracking at higher fidelity.”**  
    Source: https://scispace.com/papers/ldb-blame-tracking-at-higher-fidelity-3xks1lig6e  
    Reviewed: bibliographic metadata and abstract. Used claim: λdB is a dependent blame calculus supporting dependent functions, predicate refinement at arbitrary types, a dynamic type, and an operational account of blame safety using a witness-based subtyping technique. Limitation: this is a particular gradual/blame calculus; it is not a Python semantics, does not settle PyProof's target STT fragment or kernel, and does not establish that its properties transfer to USDT.
 
 ### 3.4 Python language and implementation semantics
 
-7. **Joe Gibbs Politz, Alejandro Martinez, Matthew Milano, Sumner Warren, Daniel Patterson, Junsong Li, Anand Chitipothu, and Shriram Krishnamurthi (2013), “Python: The Full Monty,” OOPSLA, DOI 10.1145/2509136.2509536.**  
+8. **Joe Gibbs Politz, Alejandro Martinez, Matthew Milano, Sumner Warren, Daniel Patterson, Junsong Li, Anand Chitipothu, and Shriram Krishnamurthi (2013), “Python: The Full Monty,” OOPSLA, DOI 10.1145/2509136.2509536.**  
    Source: https://scispace.com/papers/python-the-full-monty-2xvj2b7zot  
    Reviewed: metadata and abstract. Used claim: the paper presents a small-step core semantics and a source-to-core translation, and reports conformance testing of the composition against the primary Python implementation. Limitation: the reported testing supports confidence for the paper's covered version/features; it is not a theorem of full Python equivalence and does not establish conformance to CPython 3.15.3.
 
