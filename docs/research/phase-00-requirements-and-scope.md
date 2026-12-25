@@ -40,11 +40,12 @@ Dynamic typing concerns runtime values, runtime type information, and operations
 They are not synonyms. A calculus may require first-class dynamic values without adopting gradual typing or gradual guarantees. Therefore:
 
 - First-class dynamic typing remains mandatory under REQ-PYP-001 and REQ-PYP-004.
-- Gradual typing is not presumed mandatory.
-- The exact meaning of precision, consistency, gradual casts, and static/dynamic gradual guarantees remains open.
-- No gradual guarantee may be asserted until the project adopts a precise design and proves the corresponding statement.
+- Gradual typing is **not a mandatory base-calculus requirement** in the current research recommendation.
+- The proposed disposition is to keep gradual typing available only as a possible, separately justified extension after the core calculus and its universe/conversion boundaries are specified.
+- No precision order, gradual consistency relation, gradual cast, or static/dynamic gradual guarantee is part of the current base-calculus requirements.
+- No gradual guarantee may be asserted until its exact semantics and theorem have been accepted and proved.
 
-OPEN-PYP-001 remains open pending an approved decision. The literature and trade-off analysis are recorded in [the Phase 00 prior-art review](phase-00-prior-art-review.md).
+**Decision proposal:** [ADR-PYP-002 — Gradual Typing Policy](../decisions/ADR-PYP-002-graduality-policy.md) recommends an optional extension rather than a mandatory core feature or a permanent prohibition. Its document status is In Review and its decision disposition is Pending. This recommendation is not an approved mathematical rule. OPEN-PYP-001 remains open until the Project Maintainer records an Accepted or Rejected disposition. The literature and trade-off analysis are recorded in [the Phase 00 prior-art review](phase-00-prior-art-review.md).
 
 ## 3. Python reference target
 
@@ -184,17 +185,19 @@ The matrix is a statement of Phase 00 scope and exclusions. It is not an impleme
 
 ### 6.1 Gradual dependent types, normalization, and universes
 
-The reviewed literature establishes that a design combining dependent type theory with full graduality cannot simply assume all familiar metatheoretic properties remain available. The Gradual CIC work identifies a no-go trade-off among graduality, normalization, and closure of universes under dependent products, and develops alternatives that relax different parts of that combination. GRIP provides one design point that preserves normalization and conservativity for a well-defined gradual fragment, with graduality restricted to a specified class. GDTL takes another approach by separating total approximate normalization for compile-time checking from runtime execution that can fail or diverge.
+The Gradualizing the Calculus of Inductive Constructions (GCIC) paper proves a no-go result for a particular gradualization of CIC: its “fire triangle” concerns graduality, normalization, and closure of universes under dependent products. The result is a trade-off among those three properties in the studied setting; it is not a theorem that every dynamic type system must sacrifice normalization, nor does it by itself settle USDT's decidability. GCIC presents parameterized compromises that relax one edge of that triangle.
+
+GRIP demonstrates a different design point: for a carefully defined class of terms it combines graduality with normalization and conservativity with respect to CIC, using internal precision and a controlled treatment of unknown terms and universe levels. GDTL instead separates approximate-but-total compile-time normalization from exact runtime execution, which may fail or diverge. The dependent blame calculus λdB further shows that dynamic values, dependent functions, arbitrary-type predicate refinements, and blame safety can coexist in one specific calculus; it does not establish a direct transfer to USDT or Python.
 
 Consequences for PyProof:
 
-- Do not require all gradual guarantees, full normalization, full dependent-product universe closure, and unrestricted type checking simultaneously without an explicit theorem and design justification.
-- Keep dynamic values and runtime type evidence in the mandatory core requirements.
-- Compare a non-gradual dynamic core, a gradual extension, and a restricted gradual fragment as separate design alternatives.
-- Record precisely which normalization and decidability claims apply to type-level computation and which do not apply to runtime execution.
-- Do not infer that a result proved for CIC or a particular gradual calculus transfers automatically to USDT.
+- Do not require gradual guarantees, normalization, and dependent-product universe closure simultaneously without identifying the exact language fragment and proving the relevant theorem.
+- Keep first-class dynamic values and runtime type evidence in the mandatory core requirements.
+- Treat gradual typing as a possible extension, not a synonym for dynamic typing or an assumed base requirement; see the pending [ADR-PYP-002](../decisions/ADR-PYP-002-graduality-policy.md).
+- State separately the guarantees for type-level normalization, type-checking decidability, and runtime execution/failure/divergence.
+- Do not infer that a result proved for CIC, GRIP, GDTL, or λdB transfers automatically to USDT.
 
-OPEN-PYP-001 remains open. This document does not select a gradual calculus.
+OPEN-PYP-001 remains open pending maintainer disposition of ADR-PYP-002.
 
 ### 6.2 STT/HOL source fragment
 
