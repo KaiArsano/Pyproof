@@ -32,6 +32,12 @@ REQUIRED_FILES = [
     "docs/governance/adoption-and-tailoring-guide.md",
     "docs/plans/mathematical-work-plan.md",
     "docs/plans/phase-acceptance-criteria.md",
+    "docs/plans/phase-00-todo.md",
+    "docs/research/phase-00-requirements-and-scope.md",
+    "docs/research/phase-00-prior-art-review.md",
+    "docs/research/phase-00-pilot-report.md",
+    "docs/research/phase-00-report.md",
+    "docs/decisions/ADR-PYP-002-graduality-policy.md",
     "docs/research/proof-register.md",
     "docs/research/novelty-register.md",
     "docs/plans/milestones.md",
@@ -98,6 +104,11 @@ def main() -> int:
         *sorted((ROOT / "docs/software-specification").glob("*.md")),
         ROOT / "docs/plans/mathematical-work-plan.md",
         ROOT / "docs/plans/phase-acceptance-criteria.md",
+        ROOT / "docs/plans/phase-00-todo.md",
+        ROOT / "docs/research/phase-00-requirements-and-scope.md",
+        ROOT / "docs/research/phase-00-prior-art-review.md",
+        ROOT / "docs/research/phase-00-pilot-report.md",
+        ROOT / "docs/research/phase-00-report.md",
         ROOT / "docs/plans/milestones.md",
         ROOT / "docs/research/proof-register.md",
         ROOT / "docs/research/novelty-register.md",
@@ -107,6 +118,7 @@ def main() -> int:
         ROOT / "docs/research/risk-register.md",
         ROOT / "docs/research/prior-art.md",
         ROOT / "docs/decisions/ADR-PYP-001-kernel-assurance.md",
+        ROOT / "docs/decisions/ADR-PYP-002-graduality-policy.md",
     ]
 
     root_link_files = (

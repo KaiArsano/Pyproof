@@ -486,7 +486,7 @@ The phase numbers remain 00–13. The following gates govern which work may be t
 
 | Phase | Required accepted foundation before final acceptance |
 |---|---|
-| 00 | Phase 00 scope and requirements; pinned Python source snapshot plus reproducible build/profile and target-version pilot evidence; versioned coverage matrix; graduality trade-off analysis; prior-art review; open questions, risks, glossary, traceability, pilot report, phase report, and eligible independent review |
+| 00 | Phase 00 requirements and scope; proposed Python Language Reference 3.15 / CPython 3.15.3 source snapshot pinned by tag, commit, and archive checksum; recorded hosted reference build profile and target-version pilot evidence; versioned coverage matrix; graduality/dependent-universe trade-off analysis and a maintainer-reviewable decision record; prior-art review with evidence limits; open questions, assumptions, risks, glossary, requirements-to-evidence traceability, pilot report, and Phase 00 completion report |
 | 01 | Phase 00 |
 | 02 | Phase 01; universe design questions resolved sufficiently for the declared fragment |
 | 03 | Phases 01–02; exact STT/HOL source fragment and logical policy specified |

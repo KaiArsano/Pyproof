@@ -14,13 +14,13 @@
 
 ## 1. Executive disposition
 
-The Phase 00 research/documentation work package has been prepared, the governing records have been updated, and the exact PR merge tree has been exercised on CPython 3.15.3 in GitHub Actions. Documentation validation and the repository PR audit also passed.
+The Phase 00 research/documentation package and disposable feasibility pilot have been prepared against the current Stage I Phase 00 plan. The exact PR merge tree was run on CPython 3.15.3 in GitHub Actions; the previously recorded target run accepted the candidate structural certificate and passed all eight pilot tests. The requirements, versioned scope, reference build profile, literature review, open-question/risk/glossary updates, traceability, and gate report are recorded.
 
-**Formal Phase 00 acceptance: NOT YET ACCEPTED.**
+**Formal Phase 00 acceptance: PENDING MAINTAINER DISPOSITION.**
 
-This is not a rejection of the research direction. The CPython 3.15.3 source snapshot and a hosted runtime profile are recorded, and the exact PR merge checkout passed the pilot on the target version. The remaining formal gate is the required independent review by an eligible reviewer. The authoring agent's second-pass review is explicitly non-independent. A separate provenance limitation remains: Actions installed a hosted prebuilt CPython distribution, and the run did not independently prove that this binary was built from the pinned upstream CPython source commit.
+The current main-branch Phase Acceptance Criteria do not impose an eligible external independent-verifier gate on Phase 00. The authoring-agent consistency pass described below is not independent verification and is not presented as such. Two Phase 00 decisions still require the Project Maintainer's disposition: (1) the graduality recommendation in ADR-PYP-002 and (2) approval or rejection of the proposed Python 3.15.3 / CPython 3.15.3 reference baseline. The hosted CPython binary was installed as a prebuilt distribution rather than built from the pinned upstream source commit; this remains a provenance limitation, not a basis for claiming source-build reproducibility.
 
-The repository's Phase Acceptance Criteria make independent review a formal gate. Accordingly, this report does not declare Phase 00 Accepted or independently verified. Work against later phases may continue only as provisional exploration, with no claim that Phase 00 is an accepted foundation.
+Until the maintainer records those decisions and accepts the gate report, Phase 00 remains In Review and Phase 01 cannot treat it as an accepted foundation. Later independent-review gates remain applicable to foundational theorem, kernel, and Python-correspondence work as specified by the repository criteria.
 
 ## 2. Scope completed
 
@@ -62,7 +62,7 @@ The initial hosted execution profile is now recorded from PR #6 workflow runs 50
 
 ### 2.3 Prior art
 
-The [Phase 00 Prior-Art Review](phase-00-prior-art-review.md) records 15 scholarly source records across:
+The [Phase 00 Prior-Art Review](phase-00-prior-art-review.md) records 16 scholarly source records across:
 
 - gradual dependent type theory and the interaction of graduality, normalization, and dependent-product universe closure;
 - restricted gradual dependent type theory and approximate normalization;
@@ -88,7 +88,7 @@ The branch updates these existing records:
 
 - README: links the Stage I Phase 00 evidence package.
 - Mathematical Work Plan: links the exact scope, prior-art, pilot, and checklist deliverables; updates the Python source baseline and Phase 00 dependency evidence.
-- Phase Acceptance Criteria: strengthens Phase 00 exit evidence and records the independent-review gate.
+- Phase Acceptance Criteria: makes Phase 00 evidence requirements explicit without adding an external independent-verifier gate not present in the current main-branch criteria.
 - Glossary: distinguishes pilot-supported, contracted, unmodeled, source snapshot, build profile, and runtime type/refinement terminology.
 - Open-Question Register: records the pinned source snapshot, unresolved build/pilot reproduction, graduality/STT/universe questions, closed initial concurrency classification, and CPython integer-resource question.
 - Risk Register: records source-tag authenticity, hosted binary/source provenance, independent-review conflict, and pilot-precondition risks.
@@ -117,28 +117,30 @@ Findings recorded or corrected in this pass:
 4. **The candidate certificate effect annotation could be overread.** Its conclusion is explicitly conditional on the stated environment/resource assumptions.
 5. **The test suite had no explicit demonstration of global-name shadowing.** A test now demonstrates that a shadowed global type name violates the intended environment precondition.
 6. **Pilot evidence could be mistaken for proof.** The checker is described as structural and untrusted; the report separates finite tests, a candidate certificate, CPython correspondence, USDT proof, and independent review.
-7. **The prior-art index was too narrow for the stated research scope.** It now points to the 15-record initial review and discloses the abstract-level coverage.
+7. **The prior-art index was too narrow for the stated research scope.** It now points to the 16-record initial review and discloses which full-text checks were performed.
+8. **The former checklist overstated the Phase 00 review gate.** Current main-branch Phase Acceptance Criteria require an independent verifier only where specified; this Phase 00 requirements/research gate does not add that external-verifier requirement. The maintainer decision remains pending instead.
 
-### Independence disclosure
+### Review-role disclosure
 
-This review pass was performed by the same AI agent that materially authored and modified the work. It is **not independent verification** under AGENTS.md, agents/independent-auditor/AGENTS.md, the Verification Protocol, or the Phase Acceptance Criteria. No external reviewer is named or presumed to have reviewed the branch.
+This consistency pass was performed by the same AI agent that materially authored and modified the work. It is **not independent verification**. The distinction is recorded to prevent self-review being overstated. Under the current Phase Acceptance Criteria, an eligible independent verifier is not a separate Phase 00 exit requirement; later theorem, kernel, and Python-correspondence gates retain their applicable independent-review requirements.
 
 ## 5. Open acceptance obligations
 
 | ID | Open obligation | Evidence needed to close | Permitted work until closure |
 |---|---|---|---|
-| GATE-P00-03 | Independent mathematical/specification review | Eligible reviewer different from the authoring agent; reviewer must inspect the exact PR #6 commit, sources, assumptions, scope, and test/CI evidence and record a verdict and limitations. | Phase 00 remains unaccepted; later work is exploratory only. |
-| Follow-up / OPEN-PYP-006 provenance caveat | Hosted binary source provenance | Determine whether the hosted CPython 3.15.3 distribution can be tied to the pinned upstream source commit, or establish a reproducible source build before making that stronger claim. | No source-to-binary reproducibility claim. |
+| GATE-P00-01 | Maintainer disposition of ADR-PYP-002 | The Project Maintainer records Accepted or Rejected, approver identity, date, and rationale for the recommended optional-extension policy. | No gradual casts, precision relation, or gradual guarantees are treated as mandatory base-calculus rules until the decision is approved. |
+| GATE-P00-02 | Python reference-baseline approval | The Project Maintainer approves or rejects the proposed Python Language Reference 3.15 / CPython 3.15.3 snapshot and its recorded build profile for the declared initial pilot. | The 3.15.3 record remains a proposed research baseline, not an approved project target, until disposition. |
+| Follow-up / OPEN-PYP-006 provenance caveat | Hosted binary source provenance | Tie the hosted CPython 3.15.3 binary to the pinned upstream source commit or perform a reproducible source build before making a source-to-binary reproducibility claim. | This remains a disclosed follow-up; the existing evidence supports only the recorded hosted-binary execution profile. |
 
 The prior-art review also requires deeper full-text and current-implementation examination before any novelty claim. This is a research follow-up, not a mandatory theorem result.
 
 ## 6. Phase decision
 
-**Decision: In Review / Not Accepted.**
+**Decision recommendation: remain In Review pending maintainer disposition; do not mark Phase 00 Accepted yet.**
 
-The documentation, prior-art, and pilot deliverables are prepared. The declared CPython 3.15.3 runtime profile and target-version pilot execution are now recorded; documentation validation, the PR audit, and all eight target-version pilot tests passed. The Phase 00 acceptance gate remains open solely because an eligible independent reviewer has not assessed the exact evidence. The hosted-binary source-provenance limitation is recorded separately. No theorem, soundness, Python correspondence, or implementation-correctness claim is made by this report.
+The documentation, prior-art, and pilot deliverables are prepared for maintainer review. The declared CPython 3.15.3 runtime profile and target-version pilot execution are recorded; the historic PR #6 workflow evidence reports all eight pilot tests passing. The remaining Phase 00 gate items are the Project Maintainer's decisions on ADR-PYP-002 and the proposed Python reference baseline, followed by acceptance or rejection of this report. A separate external independent-verifier review is not a Phase 00 requirement in the current main-branch criteria. No theorem, soundness, Python semantic correspondence, or implementation-correctness claim is made.
 
-Downstream restriction: Phases 01–13 may be explored provisionally where dependencies permit, but must not treat Phase 00 as an accepted foundation. The phase plan and proof register remain authoritative for later entry/exit gates. This report itself does not approve later phases or close the open research decisions.
+Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundation until the Phase 00 gate is approved. Other later-phase exploration may occur only provisionally and subject to the explicit dependencies in the work plan. The hosted-binary source-provenance limitation remains disclosed; it does not justify a source-build reproducibility claim.
 
 ## 7. Handover
 

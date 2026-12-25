@@ -35,6 +35,7 @@ Project documentation follows the Software Development Specification Framework (
 - [Phase 00 Prior-Art Review](docs/research/phase-00-prior-art-review.md)
 - [Phase 00 Pilot Report](docs/research/phase-00-pilot-report.md)
 - [Phase 00 Completion Report](docs/research/phase-00-report.md)
+- [ADR-PYP-002 — Gradual Typing Policy (Pending)](docs/decisions/ADR-PYP-002-graduality-policy.md)
 - [Traceability and Integration](docs/governance/traceability-and-integration.md)
 
 ## Governing principles

@@ -22,7 +22,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## B. Mathematical design constraints and decisions
 
-- [x] **P00-07 — Analyse graduality separately.** Compared mandatory, optional, and extension-only gradual typing and recorded the unresolved decision. First-class dynamic typing remains mandatory; OPEN-PYP-001 remains open.
+- [x] **P00-07 — Analyse graduality separately.** Compared mandatory, optional, and extension-only graduality against GCIC, GRIP, GDTL, and dependent blame-calculus prior art. Recorded the research recommendation to keep graduality outside the mandatory base core and permit it only as a possible later extension in [ADR-PYP-002](../decisions/ADR-PYP-002-graduality-policy.md). The ADR is In Review / Pending maintainer approval; OPEN-PYP-001 remains open until disposition.
 - [x] **P00-08 — Analyse the dependent/universe/normalization trade-off.** Reviewed GCIC, GRIP, and GDTL at abstract level and recorded that no incompatible combination of guarantees may be promised without an exact design and theorem. No calculus choice is claimed.
 - [x] **P00-09 — Record STT/HOL source-fragment questions.** Recorded the remaining choices for terms/types, propositions versus Booleans, quantifiers, equality, extensionality, classical principles, and preservation.
 - [x] **P00-10 — Record universe research questions.** Recorded hierarchy, formation, cumulativity, impredicativity, Π/Σ closure, inductive admissibility, and consistency dependencies.
@@ -30,8 +30,8 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## C. Prior-art and literature review
 
-- [x] **P00-12 — Review relevant theory literature.** Covered gradual/dependent type theory, higher-order/dependent logic, dynamic semantics/refinement, object calculi, effects, and relevant metatheory using scholarly metadata and abstracts. Full-text comparison remains a follow-up before novelty claims.
-- [x] **P00-13 — Review Python semantics and verification work.** Included Python: The Full Monty, executable Python SOS, Nagini, ESBMC-Python, VeriPy, and newer PyVeritas/PyFlow records. Explicitly separated bounded/static-analysis evidence from semantic correspondence and universal proof.
+- [x] **P00-12 — Review relevant theory literature.** Covered gradual/dependent type theory, higher-order/dependent logic, dynamic semantics/refinement/blame, object calculi, effects, and related metatheory across 16 records. Selected papers were checked in full text; foundational theory sources not examined in full remain explicitly labeled metadata/abstract-level. Full-text comparison remains required before novelty claims.
+- [x] **P00-13 — Review Python semantics and verification work.** Included Python: The Full Monty, executable Python SOS, Nagini, ESBMC-Python, VeriPy, PyVeritas, and PyFlow. Full-text checks of ESBMC-Python, VeriPy, and PyFlow document bounded model-checking, admitted-body/callable-scope, and static-analysis limits respectively. These are not conflated with semantic correspondence or universal proofs.
 - [x] **P00-14 — Add source notes and references.** Recorded authors, years, venues/DOIs where returned, source links, abstract-level claims, limitations, and the fact that the review is not exhaustive.
 
 ## D. Disposable feasibility pilot
@@ -45,9 +45,15 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 - [x] **P00-18 — Update the open-question register.** Closed only the Rust assurance target decision and initial concurrency-scope classification; recorded partial/in-progress baseline and pilot questions and added the integer-resource question.
 - [x] **P00-19 — Update the risk register.** Recorded baseline/build risk, unsigned source-tag metadata, independent-review risk, prototype assumption leakage, and existing mathematical/semantic risks.
 - [x] **P00-20 — Complete requirements-to-evidence traceability.** Linked requirements and open questions to Phase 00 scope, prior-art, pilot evidence, and later theorem/semantic obligations.
-- [x] **P00-21 — Prepare the Phase 00 report and decision record.** Prepared the artifact inventory, evidence classification, unresolved gates, and downstream restrictions in the Phase 00 completion report.
-- [x] **P00-22 — Perform a separate review pass.** A second pass checked the branch scope, assumptions, test evidence, and acceptance criteria. This was performed by the same agent that authored/materially shaped the work and is **not independent verification**. An eligible external reviewer remains unassigned.
+- [x] **P00-21 — Prepare the Phase 00 report and decision record.** Prepared the evidence inventory and gate report, and created [ADR-PYP-002](../decisions/ADR-PYP-002-graduality-policy.md) as a maintainer-reviewable recommendation with Pending disposition.
+- [x] **P00-22 — Perform a separate authoring-agent consistency pass.** The same agent that materially shaped the package checked the branch scope, assumptions, test evidence, and current Phase 00 criteria. This is a non-independent consistency check only, not independent verification. The current Phase Acceptance Criteria do not impose an external independent-verifier gate for Phase 00; independent reviewers remain mandatory for later gates where those criteria require them. The Project Maintainer still must assess and approve the Phase 00 report and pending decisions.
 
 ## Completion rule
+
+The Phase 00 research/documentation and pilot work package is prepared. All P00-01 through P00-22 work items have corresponding artifacts or disclosed review evidence, including the CPython 3.15.3 hosted-profile execution and its limitations. This checklist does not itself accept the phase.
+
+Formal Phase 00 acceptance remains **pending maintainer review and disposition** of (1) the proposed graduality policy in ADR-PYP-002 and (2) the proposed Python 3.15.3 / CPython 3.15.3 reference baseline, together with the Phase 00 completion report. The current Phase Acceptance Criteria do not require a separate external independent-verifier review for this requirements/research phase; this authoring-agent consistency pass is nevertheless not described as independent. The hosted interpreter was a prebuilt distribution, so source-to-binary provenance remains a follow-up limitation and no reproducible source-build claim is made.
+
+
 
 The research/documentation and pilot work package is prepared, including the CPython 3.15.3 reference-profile run. The formal Phase 00 gate is still **not Accepted** because P00-22's second-pass review was performed by the authoring agent and does not satisfy the required eligible independent review. The hosted runtime profile is recorded, but the binary's provenance relative to the pinned upstream source commit remains a disclosed limitation. Until an eligible external reviewer assesses the exact evidence, later phases may proceed only as clearly labeled exploratory work and may not treat Phase 00 as an accepted foundation.
