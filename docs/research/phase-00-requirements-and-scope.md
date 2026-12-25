@@ -79,7 +79,7 @@ The source release snapshot is pinned. The current PR #7 reference execution pro
 | Field | Captured value |
 |---|---|
 | PR merge commit checked out | ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8 |
-| Workflow run / job | PR #7 run 18 (51732651875) / 159925022016 |
+| Workflow run / job | PR #7 run 23 (51732651875) / 159925022016 |
 | CPython | 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0] |
 | Distribution asset | actions/python-versions release asset 3.15.3-48195386273, python-3.15.3-linux-24.04-x64.tar.gz |
 | Runner image | ubuntu-24.04, Ubuntu 24.04.5 LTS, image 20261129.29.1 |
