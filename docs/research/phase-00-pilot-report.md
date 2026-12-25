@@ -65,8 +65,8 @@ The certificate's TypeError effect annotation applies only within the stated mod
 - Git clone: attempted from the branch, but failed because this execution environment could not resolve github.com.
 - Reference interpreter in local tool environment: CPython 3.15.3 was not available.
 - Exact PR merge tree: reproduced by GitHub Actions on a clean checkout of merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3.
-- Initial target CI run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155 (job 156197246787).
-- Final-branch target CI rerun: https://github.com/KaiArsano/Pyproof/actions/runs/50621143201 (job 156198867045).
+- Current PR #7 target CI run: [workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257; the run checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f and passed all eight tests.
+- The current PR #7 run is the target-version evidence for this reviewed branch; it is not a source-build reproducibility or Python semantic-correspondence proof.
 
 The local 3.13.5 reconstruction remains secondary evidence. The CI run is the exact-PR-tree CPython 3.15.3 result.
 
