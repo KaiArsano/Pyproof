@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-SCOPE-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Research date | 2026-12-20 |
+| Research date | 2026-12-25 |
 | Scope | Stage I / Phase 00 only |
 | Related plan | ../plans/mathematical-work-plan.md |
 | Related acceptance criteria | ../plans/phase-acceptance-criteria.md |
@@ -74,12 +74,12 @@ Primary release records:
 
 ### 3.2 Build profile and reproduction status
 
-The source release snapshot is pinned, and an initial execution profile was captured from the successful CPython 3.15.3 GitHub Actions run for PR #6. The workflow checked out the PR merge ref and used the immutable actions/setup-python v7.1.0 action pin to install the hosted CPython distribution. The recorded run profile is:
+The source release snapshot is pinned. The current PR #7 reference execution profile was captured by [CPython 3.15.3 pilot workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), which checked out the PR merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f and installed the hosted CPython distribution using the immutable actions/setup-python v7.1.0 action pin. The recorded run profile is:
 
 | Field | Captured value |
 |---|---|
-| PR merge commits checked out | Initial run: d05094beaedd33ec66725bf35e0801e07b2e9dd3; final branch rerun: 38bece8905d32feddc486ca4161df7bd63489b0a |
-| Workflow run / job | Initial: 50620634155 / 156197246787; final branch rerun: 50621143201 / 156198867045 |
+| PR merge commit checked out | 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f |
+| Workflow run / job | PR #7 run 18 (51729521831) / 159915035257 |
 | CPython | 3.15.3 (main, Dec 9 2026, 00:30:24) [GCC 13.3.0] |
 | Distribution asset | actions/python-versions release asset 3.15.3-48195386273, python-3.15.3-linux-24.04-x64.tar.gz |
 | Runner image | ubuntu-24.04, Ubuntu 24.04.5 LTS, image 20261129.29.1 |
@@ -90,13 +90,15 @@ The source release snapshot is pinned, and an initial execution profile was capt
 | Build flags | CFLAGS: -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall |
 | Link flags | -Wl,--rpath=/opt/hostedtoolcache/Python/3.15.3/x64/lib |
 | GIL / debug / pymalloc | Py_GIL_DISABLED=0 (GIL enabled); Py_DEBUG=0; WITH_PYMALLOC=1 |
-| Platform strings | Initial run: Linux-7.0.0-1020-azure-x86_64-with-glibc2.39; final branch rerun: Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 |
+| Platform string | Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 |
 
-A later rerun on the final PR branch head (workflow run 50621143201, job 156198867045) checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a. It recorded the same CPython version string, ABI, compiler, glibc version, and sysconfig build values, while the hosted runner platform string changed from an Azure-backed kernel identifier to an AWS-backed kernel identifier. Thus the Ubuntu runner label/image and CPython distribution profile were consistent across the two runs, but the underlying hosted VM/kernel is not a fixed reproducible machine identity.
+The PR #7 run confirms the declared CPython/sysconfig profile on the current review branch. The runner image and platform string identify the hosted execution environment for this run; they do not create a fixed reproducible machine identity. The hosted interpreter is a prebuilt distribution downloaded by setup-python, not a source build performed by PyProof. The run does not independently prove that this binary was compiled from the pinned CPython Git commit.
 
 This is a recorded hosted-binary execution profile, not a source build performed by PyProof. The setup-python action and exact hosted artifact version identify what CI installed, but the run does not independently prove that this binary was compiled from the pinned CPython Git commit. A later source-build/provenance check is required before making a stronger source-to-binary reproducibility claim.
 
-The recorded profile is sufficient to identify the Phase 00 pilot execution environment. For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
+For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
+
+For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
 
 - operating system and exact version, architecture, ABI, endianness, and C library;
 - compiler name/version and relevant compiler/linker flags;
@@ -244,7 +246,7 @@ Still unresolved:
 - Universe hierarchy and admissibility policy.
 - A source-build/provenance check tying the hosted CPython distribution to the pinned upstream source revision, if a stronger source-to-binary reproducibility claim is required.
 - Long-term Python concurrency, native-extension, reflection, async, and floating-point scope.
-- Eligible external independent review of this Phase 00 evidence.
+- Optional non-gating assurance follow-up: invite an eligible external independent reviewer to assess the Phase 00 evidence if additional assurance is desired. This is not an exit condition in the current Phase 00 criteria draft; see the Phase 00 report. The authoring-agent consistency pass is not independent verification.
 
 ## 9. Related documents
 

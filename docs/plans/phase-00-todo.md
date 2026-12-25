@@ -7,7 +7,7 @@
 | Owner | Project Maintainer |
 | Scope | Stage I mathematical Phase 00: requirements, prior art, and research framing |
 | Baseline | main at branch creation |
-| Working branch | research/stage-1-mathematics-phase-00 |
+| Working branch | research/phase00-finalization-2026-12 |
 
 This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathematical-work-plan.md) and the [Phase Acceptance Criteria](phase-acceptance-criteria.md). It is a work tracker, not an acceptance decision. Checked items indicate that the corresponding documentation/research work package was completed; unchecked items are outstanding acceptance evidence.
 
@@ -36,7 +36,7 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 
 ## D. Disposable feasibility pilot
 
-- [x] **P00-15 — Reproduce the exact pilot at the reference target.** GitHub Actions ran clean PR merge checkouts on CPython 3.15.3 in two successful runs: initial run 50620634155 (job 156197246787) and final-branch rerun 50621143201 (job 156198867045). Both accepted the candidate certificate and passed all eight tests. The separate local CPython 3.13.5 reconstruction also passed; CI is the reference-target evidence. The hosted runner kernel/provider string varied between runs and is recorded in the reports.
+- [x] **P00-15 — Reproduce the exact pilot at the reference target.** PR #7's CPython 3.15.3 run [#18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831) checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, accepted the candidate certificate, and passed all eight tests. The separate local CPython 3.13.5 reconstruction is supplemental; CI is the reference-target evidence. The hosted runner identity is recorded in the pilot report and is not claimed to be a reproducible VM.
 - [x] **P00-16 — Write the pilot report.** Recorded commands, local environment, test results, global/builtins assumptions, resource conditions, supported syntax, limitations, and the explicit non-proof/non-product boundary.
 
 ## E. Traceability and Phase 00 exit dossier
@@ -46,10 +46,10 @@ This checklist operationalizes Phase 00 of the [Mathematical Work Plan](mathemat
 - [x] **P00-19 — Update the risk register.** Recorded baseline/build risk, unsigned source-tag metadata, independent-review risk, prototype assumption leakage, and existing mathematical/semantic risks.
 - [x] **P00-20 — Complete requirements-to-evidence traceability.** Linked requirements and open questions to Phase 00 scope, prior-art, pilot evidence, and later theorem/semantic obligations.
 - [x] **P00-21 — Prepare the Phase 00 report and decision record.** Prepared the evidence inventory and gate report, and created [ADR-PYP-002](../decisions/ADR-PYP-002-graduality-policy.md) as a maintainer-reviewable recommendation with Pending disposition.
-- [x] **P00-22 — Perform a separate authoring-agent consistency pass.** The same agent that materially shaped the package checked the branch scope, assumptions, test evidence, and current Phase 00 criteria. This is a non-independent consistency check only, not independent verification. The current Phase Acceptance Criteria do not impose an external independent-verifier gate for Phase 00; independent reviewers remain mandatory for later gates where those criteria require them. The Project Maintainer still must assess and approve the Phase 00 report and pending decisions.
+- [x] **P00-22 — Perform a separate authoring-agent consistency pass.** The same agent that materially shaped the package checked the branch scope, assumptions, test evidence, and criteria. This is a non-independent consistency check only. An eligible external independent review is retained as an optional non-gating assurance follow-up for Phase 00; it is not an exit requirement under the current criteria draft. Independent reviewers remain mandatory for later gates where the approved criteria require them. The Project Maintainer must still approve the governing plan/criteria, decide the open ADR and Python baseline, and disposition the Phase 00 report.
 
 ## Completion rule
 
 The Phase 00 research/documentation and pilot work package is prepared. All P00-01 through P00-22 work items have corresponding artifacts or disclosed review evidence, including the CPython 3.15.3 hosted-profile execution and its limitations. This checklist does not itself accept the phase.
 
-Formal Phase 00 acceptance remains **pending maintainer review and disposition** of (1) the proposed graduality policy in ADR-PYP-002 and (2) the proposed Python 3.15.3 / CPython 3.15.3 reference baseline, together with the Phase 00 completion report. The current Phase Acceptance Criteria do not require a separate external independent-verifier review for this requirements/research phase; this authoring-agent consistency pass is nevertheless not described as independent. The hosted interpreter was a prebuilt distribution, so source-to-binary provenance remains a follow-up limitation and no reproducible source-build claim is made.
+Formal Phase 00 acceptance remains **pending maintainer review and disposition** of (1) the proposed graduality policy in ADR-PYP-002, (2) the proposed Python 3.15.3 / CPython 3.15.3 reference baseline, (3) approval or rejection of the In Review Mathematical Work Plan and Phase Acceptance Criteria revisions, and (4) the Phase 00 completion report. External independent review is an optional, non-gating assurance follow-up under the current criteria draft; the authoring-agent consistency pass is not independent verification. The hosted interpreter was a prebuilt distribution, so source-to-binary provenance remains a follow-up limitation and no reproducible source-build claim is made.

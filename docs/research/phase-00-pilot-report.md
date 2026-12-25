@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-PILOT-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-20 |
@@ -14,7 +14,7 @@
 
 The pilot is a disposable feasibility spike for one ordinary Python function. It exercises parsing, syntactic subset rejection, a candidate derivation record, a separate structural checker, and finite runtime behavior tests.
 
-**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The PR's first GitHub Actions run checked out merge commit d05094beaedd33ec66725bf35e0801e07b2e9dd3, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A final rerun on the updated branch checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a and also passed all eight tests (workflow run 50621143201, job 156198867045). A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the CI run.
+**Pilot result: Pass for the declared narrow experiment on the CPython 3.15.3 hosted reference profile.** The current PR #7 GitHub Actions run [#18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831) checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, installed CPython 3.15.3, recorded the runtime/build profile, generated and accepted the candidate certificate, and passed all eight tests. A separate local reproduction on manually reconstructed source files also passed all eight tests on CPython 3.13.5. The 3.13.5 run is supplemental only; the target-version result is the PR #7 CPython 3.15.3 CI run.
 
 The CPython 3.15.3 run closes the Phase 00 pilot execution obligation (OPEN-PYP-009). The full runtime profile is recorded in Phase 00 Requirements and Scope. The hosted interpreter was installed as a prebuilt actions/python-versions artifact; CI did not compile it from the pinned upstream CPython source commit, so this report does not claim independent source-to-binary provenance or a reproducible source build.
 
@@ -161,7 +161,7 @@ All pilot files remain disposable research code. They must not be copied into th
 1. Independently assess the provenance of the hosted CPython distribution relative to the pinned upstream source release before making a source-to-binary reproducibility claim.
 2. Extend CPython comparison evidence beyond the finite pilot examples before making broader feature-level semantic correspondence claims.
 3. Keep the environmental assumptions visible and ensure later formal semantics either enforce them, model them, or state them as explicit contracts.
-4. Obtain eligible independent review of the pilot claim and its boundary. The author or agent that produced the pilot cannot independently verify it.
+4. Optional non-gating assurance follow-up: an eligible external reviewer may independently assess the pilot claim and its boundary for additional assurance. This is not a Phase 00 exit condition in the current criteria draft. The author or agent that produced the pilot cannot independently verify it.
 
 ## 7. Related documents
 

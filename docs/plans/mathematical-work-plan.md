@@ -3,18 +3,20 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-MATH-001 |
-| Version | 0.2.0 |
-| Status | Draft |
+| Version | 0.3.0 |
+| Status | In Review |
 | Owner | Project Maintainer |
 | Contributors | Theory, semantics, kernel, and Python integration contributors |
 | Approver | Project Maintainer |
 | Scope | Mathematical research and validation programme for USDT and PyProof |
 | Created | 2026-12-12 |
-| Updated | 2026-12-20 |
+| Updated | 2026-12-25 |
 
 ## 1. Purpose
 
 This plan defines the mathematical work required to create USDT and the later verification foundations of PyProof. It specifies what each phase must establish, what it must not assume or do prematurely, its outputs, and its dependencies.
+
+**Governance status:** This revision is In Review, not Approved. The Project Maintainer must approve or reject this plan revision before it is treated as formally approved project governance.
 
 ## 2. Foundational project direction
 
