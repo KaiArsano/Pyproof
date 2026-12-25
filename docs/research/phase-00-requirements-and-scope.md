@@ -98,8 +98,6 @@ This is a recorded hosted-binary execution profile, not a source build performed
 
 For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
 
-For any broader CPython-specific correspondence claim or source-build provenance claim, later work must additionally record and review all configuration dimensions relevant to that claim, including:
-
 - operating system and exact version, architecture, ABI, endianness, and C library;
 - compiler name/version and relevant compiler/linker flags;
 - configure arguments, generated configuration headers, and build mode;

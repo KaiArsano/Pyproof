@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-REPORT-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-25 |
@@ -18,7 +18,7 @@ The Phase 00 research/documentation package and disposable feasibility pilot hav
 
 **Formal Phase 00 acceptance: PENDING MAINTAINER DISPOSITION.**
 
-The current main-branch Phase Acceptance Criteria do not impose an eligible external independent-verifier gate on Phase 00. The authoring-agent consistency pass described below is not independent verification and is not presented as such. Two Phase 00 decisions still require the Project Maintainer's disposition: (1) the graduality recommendation in ADR-PYP-002 and (2) approval or rejection of the proposed Python 3.15.3 / CPython 3.15.3 reference baseline. The hosted CPython binary was installed as a prebuilt distribution rather than built from the pinned upstream source commit; this remains a provenance limitation, not a basis for claiming source-build reproducibility.
+The Phase Acceptance Criteria revision in this PR is **In Review and not yet approved**. Its Phase 00 row does not make external independent review a separate mandatory exit condition; an eligible external review is retained as a non-gating assurance follow-up for additional confidence. The authoring-agent consistency pass described below is not independent verification. The Project Maintainer must still (1) accept or reject the graduality recommendation in ADR-PYP-002, (2) approve or reject the proposed Python 3.15.3 / CPython 3.15.3 reference baseline, (3) approve or reject the revised Mathematical Work Plan and Phase Acceptance Criteria as governing documents, and (4) accept, conditionally accept, or reject this Phase 00 report. The hosted CPython binary was installed as a prebuilt distribution rather than built from the pinned upstream source commit; this remains a provenance limitation, not a basis for claiming source-build reproducibility.
 
 Until the maintainer records those decisions and accepts the gate report, Phase 00 remains In Review and Phase 01 cannot treat it as an accepted foundation. Later independent-review gates remain applicable to foundational theorem, kernel, and Python-correspondence work as specified by the repository criteria.
 
@@ -58,7 +58,7 @@ Primary release records:
 - https://github.com/python/cpython/tree/v3.15.3
 - https://github.com/python/cpython/commit/3c3c05ec04b647b404a16fc93ec6ab8bd2e1e2d3
 
-The initial hosted execution profile is now recorded from PR #6 workflow runs 50620634155 and 50621143201, including Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. The CPython/sysconfig profile remained the same, while the hosted runner platform string varied from an Azure-backed to an AWS-backed host. OPEN-PYP-006 is closed for this declared hosted pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
+The current PR #7 hosted execution profile is recorded from [CPython 3.15.3 pilot run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257. It checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f and recorded Ubuntu 24.04.5, image 20261129.29.1, x86_64, glibc 2.39, GCC 13.3.0, ABI fields, configure/build flags, and GIL/debug/pymalloc settings. The hosted platform string was Linux-7.0.0-1020-azure-x86_64-with-glibc2.39. OPEN-PYP-006 remains closed only for this declared hosted pilot profile. The hosted binary was not built by the project from the pinned upstream source commit; source-to-binary provenance remains a disclosed follow-up and no stronger source-build reproducibility claim is made.
 
 ### 2.3 Prior art
 
@@ -78,7 +78,7 @@ The source notes state what was reviewed and the limitations. Much of the review
 
 The [Phase 00 Pilot Report](phase-00-pilot-report.md) records the local reproduction boundary and the experiment's limits.
 
-On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. More importantly, PR #6's CPython 3.15.3 workflow passed on both the initial and final branch revisions. The final-branch run checked out merge commit 38bece8905d32feddc486ca4161df7bd63489b0a, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. The final target-version run is recorded at https://github.com/KaiArsano/Pyproof/actions/runs/50621143201 (job 156198867045); the earlier successful run is 50620634155 (job 156197246787). This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
+On local CPython 3.13.5, a manually reconstructed copy of the retrieved pilot files emitted and checked the candidate certificate and passed all eight tests. The current PR #7 [CPython 3.15.3 workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257, checked out merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f, recorded the hosted interpreter/build profile, accepted the candidate certificate, and passed all eight tests. This closes OPEN-PYP-009 for the declared pilot subset. These are finite experiment results, not a semantic correspondence theorem.
 
 The pilot's assumptions were clarified in the source and README. In particular, the names type, int, and TypeError must resolve to the standard builtins; the builtins namespace must remain unchanged; and integer addition must complete without resource exhaustion or external interruption. The checker remains a structural prototype, not an interpreter, a general type checker, a mathematical proof checker, or an independent verifier.
 
@@ -87,8 +87,8 @@ The pilot's assumptions were clarified in the source and README. In particular, 
 The branch updates these existing records:
 
 - README: links the Stage I Phase 00 evidence package.
-- Mathematical Work Plan: links the exact scope, prior-art, pilot, and checklist deliverables; updates the Python source baseline and Phase 00 dependency evidence.
-- Phase Acceptance Criteria: makes Phase 00 evidence requirements explicit without adding an external independent-verifier gate not present in the current main-branch criteria.
+- Mathematical Work Plan: updates the Phase 00 evidence/plan crosswalk and is marked In Review pending maintainer governance approval.
+- Phase Acceptance Criteria: records a non-gating external-review follow-up for Phase 00 and is marked In Review pending maintainer approval.
 - Glossary: distinguishes pilot-supported, contracted, unmodeled, source snapshot, build profile, and runtime type/refinement terminology.
 - Open-Question Register: records the pinned source snapshot, unresolved build/pilot reproduction, graduality/STT/universe questions, closed initial concurrency classification, and CPython integer-resource question.
 - Risk Register: records source-tag authenticity, hosted binary/source provenance, independent-review conflict, and pilot-precondition risks.
@@ -119,11 +119,13 @@ Findings recorded or corrected in this pass:
 5. **The test suite had no explicit demonstration of global-name shadowing.** A test now demonstrates that a shadowed global type name violates the intended environment precondition.
 6. **Pilot evidence could be mistaken for proof.** The checker is described as structural and untrusted; the report separates finite tests, a candidate certificate, CPython correspondence, USDT proof, and independent review.
 7. **The prior-art index was too narrow for the stated research scope.** It now points to the 16-record initial review and discloses which full-text checks were performed.
-8. **The former checklist overstated the Phase 00 review gate.** Current main-branch Phase Acceptance Criteria require an independent verifier only where specified; this Phase 00 requirements/research gate does not add that external-verifier requirement. The maintainer decision remains pending instead.
+8. **The former checklist overstated the Phase 00 review gate.** The revised Phase Acceptance Criteria now identify external independent review as an optional, non-gating Phase 00 assurance follow-up; the authoring-agent check remains explicitly non-independent.
+9. **The independent literature review found five bibliographic corrections.** Henglein's venue is *Science of Computer Programming* 22(3), pp. 197–230; “Python: The Full Monty” lists Mae Milano; ESBMC-Python's ISSTA '24 proceedings citation and DOI are included; VeriPy's arXiv acceptance note for NeurIPS 2026 VeriCodeGen is recorded; and PyFlow's author order and v2 date are corrected to the current arXiv record.
+10. **The governing documents' review state was previously unclear.** The Mathematical Work Plan and Phase Acceptance Criteria are now marked In Review, not Approved; maintainer approval is an explicit open obligation.
 
 ### Review-role disclosure
 
-This consistency pass was performed by the same AI agent that materially authored and modified the work. It is **not independent verification**. The distinction is recorded to prevent self-review being overstated. Under the current Phase Acceptance Criteria, an eligible independent verifier is not a separate Phase 00 exit requirement; later theorem, kernel, and Python-correspondence gates retain their applicable independent-review requirements.
+This consistency pass was performed by the same AI agent that materially authored and modified the work. It is **not independent verification**. A separate read-only independent review of PR #7 revision 801d9830a832ae5a6c0469fb8a490275fbeec58e was subsequently supplied to the Project Maintainer; this revision records the requested corrections. The Phase Acceptance Criteria revision in this PR treats external independent review for Phase 00 as a non-gating assurance follow-up. Later theorem, kernel, and Python-correspondence gates retain their applicable independent-review requirements.
 
 ## 5. Open acceptance obligations
 
@@ -131,6 +133,7 @@ This consistency pass was performed by the same AI agent that materially authore
 |---|---|---|---|
 | GATE-P00-01 | Maintainer disposition of ADR-PYP-002 | The Project Maintainer records Accepted or Rejected, approver identity, date, and rationale for the recommended optional-extension policy. | No gradual casts, precision relation, or gradual guarantees are treated as mandatory base-calculus rules until the decision is approved. |
 | GATE-P00-02 | Python reference-baseline approval | The Project Maintainer approves or rejects the proposed Python Language Reference 3.15 / CPython 3.15.3 snapshot and its recorded build profile for the declared initial pilot. | The 3.15.3 record remains a proposed research baseline, not an approved project target, until disposition. |
+| GATE-P00-03 | Governing plan and acceptance-criteria approval | The Project Maintainer approves or rejects the In Review revisions of the Mathematical Work Plan and Phase Acceptance Criteria, recording approver, date, and approved versions or rejection rationale. | Until approved, the revised plan and criteria are proposals under review and must not be described as approved governance. |
 | Follow-up / OPEN-PYP-006 provenance caveat | Hosted binary source provenance | Tie the hosted CPython 3.15.3 binary to the pinned upstream source commit or perform a reproducible source build before making a source-to-binary reproducibility claim. | This remains a disclosed follow-up; the existing evidence supports only the recorded hosted-binary execution profile. |
 
 The prior-art review also requires deeper full-text and current-implementation examination before any novelty claim. This is a research follow-up, not a mandatory theorem result.
@@ -139,20 +142,20 @@ The prior-art review also requires deeper full-text and current-implementation e
 
 **Decision recommendation: remain In Review pending maintainer disposition; do not mark Phase 00 Accepted yet.**
 
-The documentation, prior-art, and pilot deliverables are prepared for maintainer review. The declared CPython 3.15.3 runtime profile and target-version pilot execution are recorded; the historic PR #6 workflow evidence reports all eight pilot tests passing. The remaining Phase 00 gate items are the Project Maintainer's decisions on ADR-PYP-002 and the proposed Python reference baseline, followed by acceptance or rejection of this report. A separate external independent-verifier review is not a Phase 00 requirement in the current main-branch criteria. No theorem, soundness, Python semantic correspondence, or implementation-correctness claim is made.
+The documentation, prior-art, and pilot deliverables are prepared for maintainer review. The current PR #7 pilot run #18 reports CPython 3.15.3, candidate-certificate acceptance by the structural prototype, and all eight tests passing. The remaining formal actions are the Project Maintainer's disposition of ADR-PYP-002, approval or rejection of the Python reference baseline, approval or rejection of the two revised governing documents, and acceptance, conditional acceptance, or rejection of this report. An external independent review remains a non-gating assurance follow-up for Phase 00 under the criteria revision proposed here. No theorem, soundness, Python semantic correspondence, or implementation-correctness claim is made.
 
-Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundation until the Phase 00 gate is approved. Other later-phase exploration may occur only provisionally and subject to the explicit dependencies in the work plan. The hosted-binary source-provenance limitation remains disclosed; it does not justify a source-build reproducibility claim.
+Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundation until the Phase 00 gate is approved. The revised plan and phase criteria also remain proposals until maintainer approval. Other later-phase exploration may occur only provisionally and subject to the explicit dependencies in the work plan. The hosted-binary source-provenance limitation remains disclosed; it does not justify a source-build reproducibility claim.
 
 ## 7. Handover
 
 - Branch: research/phase00-finalization-2026-12
 - Base: main at 42e3323369252209edfdf8ebbc1d22e3601af6ff
 - Review PR: https://github.com/KaiArsano/Pyproof/pull/7
-- CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
-- TODO: docs/plans/phase-00-todo.md
-- Evidence records: the four Phase 00 research reports linked above
-- CI evidence on the PR #7 head at commit `7867e8ebfc28ee9e43dbbbc78bf5a1e5f132c44f`: [Documentation validation run #48](https://github.com/KaiArsano/Pyproof/actions/runs/51729276972) passed and checked 42 required files, 32 unique controlled document IDs, and local links. [CPython 3.15.3 pilot run #17](https://github.com/KaiArsano/Pyproof/actions/runs/51729253389) passed: the hosted interpreter check succeeded, the candidate structural certificate was accepted, and all eight unit tests passed. [PR inventory/evidence audit run #42](https://github.com/KaiArsano/Pyproof/actions/runs/51729276964) completed successfully. Its non-blocking prompts about the unchanged proof register and changed validation/workflow files were reviewed: no theorem/proof object or theorem status changed, and the scripts/workflow were inspected for required-file coverage, failure behavior, read-only permissions, event scope, immutable action pins, secret exposure, and non-suppressing triggers. Run #42 also reported missing standard headings in the PR description; those headings and the change/traceability/verification/risk/checklist records were added to the PR description before the follow-up audit. Workflow checks are documentation, inventory, and finite-test evidence only—not mathematical acceptance or Python semantic correspondence.
-- Requested maintainer action: review ADR-PYP-002 and the proposed Python reference baseline; record both dispositions and then accept, conditionally accept, or reject the Phase 00 report. A separate external independent-verifier review is not a Phase 00 exit requirement under the current criteria.
+- CPython 3.15.3 pilot: [PR #7 workflow run #18](https://github.com/KaiArsano/Pyproof/actions/runs/51729521831), job 159915035257; all eight tests passed on merge commit 65bdb2f2f7299ef30a42f9c9f4a28bbadc49977f.
+- Documentation validation: [run #51](https://github.com/KaiArsano/Pyproof/actions/runs/51729661193), job 159915484227; 42 required files, 32 unique controlled-document IDs, and local links checked.
+- PR inventory/evidence audit: [run #45](https://github.com/KaiArsano/Pyproof/actions/runs/51729661054), job 159915483563; completed successfully with non-blocking prompts about the intentionally unchanged proof register and changed CI validator/workflow. The proof register was not changed because this PR adds no formal theorem or proof artifact and changes no theorem status. The validator and workflow were manually checked for required-file coverage, failure behavior, read-only permissions, event/path scope, immutable action pins, and secret exposure.
+- The three runs above are the evidence on the independently audited PR #7 head `801d9830a832ae5a6c0469fb8a490275fbeec58e`. They demonstrate documentation integrity, finite target-version tests, and change inventory; they do not establish mathematical acceptance, USDT soundness, or Python semantic correspondence.
+- Requested maintainer action: decide ADR-PYP-002 and the Python baseline; approve or reject the In Review Mathematical Work Plan and Phase Acceptance Criteria; and then record acceptance, conditional acceptance, or rejection of this Phase 00 report. External independent review remains an optional, non-gating assurance follow-up for Phase 00.
 
 ## 8. Related documents
 
