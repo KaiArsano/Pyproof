@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE00-PRIORART-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Research date | 2026-12-20 |
+| Research date | 2026-12-25 |
 | Scope | Initial prior-art review for Stage I / Phase 00 |
 | Related register | prior-art.md |
 | Related plan | ../plans/mathematical-work-plan.md |
@@ -85,9 +85,9 @@ Each item records the exact bibliographic record returned by the scholarly index
 
 ### 3.2 Dynamic typing and refinement
 
-5. **Fritz Henglein (1994), “Dynamic typing: syntax and proof theory,” European Symposium on Programming, DOI 10.1016/0167-6423(94)00004-2.**  
-   Source: https://scispace.com/papers/dynamic-typing-syntax-and-proof-theory-37lolml74p  
-   Reviewed: metadata and abstract. Used claim: dynamically typed A-calculus models runtime type tagging and check/untag coercions, with results about safe/minimal completions under stated conditions. Limitation: the calculus predates modern Python semantics and does not settle USDT's dependent or object-state interactions.
+5. **Fritz Henglein (1994), “Dynamic Typing: Syntax and Proof Theory,” *Science of Computer Programming* 22(3), 197–230 (June 1994), DOI 10.1016/0167-6423(94)00004-2.**
+   Primary records: [ScienceDirect](https://www.sciencedirect.com/science/article/pii/0167642394000042); [University of Copenhagen research profile](https://researchprofiles.ku.dk/en/publications/dynamic-typing-syntax-and-proof-theory/).
+   Reviewed: bibliographic metadata and abstract. Used claim: Henglein's dynamically typed lambda-calculus models run-time type tagging and explicit check/untag coercions, and studies safe and minimal completions under stated conditions. Limitation: the calculus predates modern Python semantics and does not settle USDT's dependent or object-state interactions.
 
 6. **Ravi Chugh, Patrick M. Rondon, and Ranjit Jhala (2012), “Nested refinements: a logic for duck typing,” Symposium on Principles of Programming Languages, DOI 10.1145/2103621.2103686.**  
    Source: https://scispace.com/papers/nested-refinements-a-logic-for-duck-typing-qu5istfk4v  
@@ -101,9 +101,9 @@ Each item records the exact bibliographic record returned by the scholarly index
 
 ### 3.4 Python language and implementation semantics
 
-8. **Joe Gibbs Politz, Alejandro Martinez, Matthew Milano, Sumner Warren, Daniel Patterson, Junsong Li, Anand Chitipothu, and Shriram Krishnamurthi (2013), “Python: The Full Monty,” OOPSLA, DOI 10.1145/2509136.2509536.**  
-   Source: https://scispace.com/papers/python-the-full-monty-2xvj2b7zot  
-   Reviewed: metadata and abstract. Used claim: the paper presents a small-step core semantics and a source-to-core translation, and reports conformance testing of the composition against the primary Python implementation. Limitation: the reported testing supports confidence for the paper's covered version/features; it is not a theorem of full Python equivalence and does not establish conformance to CPython 3.15.3.
+8. **Joe Gibbs Politz, Alejandro Martinez, Mae Milano, Sumner Warren, Daniel Patterson, Junsong Li, Anand Chitipothu, and Shriram Krishnamurthi (2013), “Python: The Full Monty,” Proceedings of the 2013 ACM SIGPLAN International Conference on Object-Oriented Programming Systems, Languages, and Applications (OOPSLA '13), DOI 10.1145/2509136.2509536.**
+   Primary author record: [Mae Milano's publication page](https://www.cs.princeton.edu/~mpmilano/publication/python/).
+   Reviewed: bibliographic metadata and abstract. Used claim: the paper presents a small-step core semantics and a source-to-core translation, and reports conformance testing of the composition against the primary Python implementation. Limitation: the reported testing supports confidence for the paper's covered version/features; it is not a theorem of full Python equivalence and does not establish conformance to CPython 3.15.3.
 
 9. **Maximilian A. Köhl (2021), “An Executable Structural Operational Formal Semantics for Python,” arXiv preprint.**  
    Source: https://scispace.com/papers/an-executable-structural-operational-formal-semantics-for-38js4wa0ch  
@@ -115,21 +115,21 @@ Each item records the exact bibliographic record returned by the scholarly index
    Source: https://scispace.com/papers/nagini-a-static-verifier-for-python-58odq0rizu  
    Reviewed: metadata and abstract. Used claim: Nagini verifies specified properties of statically typed concurrent Python 3 using Viper. Limitation: paper-level claims are scoped to Nagini's supported language/specification and backend; this is not unrestricted dynamic Python coverage.
 
-11. **Bruno Farias, Rafael Menezes, Eddie B. de Lima Filho, Youcheng Sun, and Lucas C. Cordeiro (2024), “ESBMC-Python: A Bounded Model Checker for Python Programs,” arXiv:2407.03472.**  
-    Source: https://arxiv.org/abs/2407.03472  
-    Reviewed: full text. Used claim: the front end transforms Python ASTs, enriches type information, lowers statements to ESBMC's intermediate representation, and sends bounded verification conditions to SMT solvers. The paper's example explicitly bounds recursive exploration with an unwind limit. Limitation: a successful bounded run establishes a property only for the modeled inputs/paths and configured bounds under the tool's translation assumptions; it is not an unbounded proof of all Python executions or a theorem about unrestricted dynamic Python.
+11. **Bruno Farias, Rafael Menezes, Eddie B. de Lima Filho, Youcheng Sun, and Lucas C. Cordeiro (2024), “ESBMC-Python: A Bounded Model Checker for Python Programs,” *Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '24)*, 1836–1840, DOI 10.1145/3650212.3685304; preprint arXiv:2407.03472.**
+   Primary publication records: [ACM DOI](https://doi.org/10.1145/3650212.3685304); [ISSTA 2024 tool-demonstration page](https://2024.issta.org/details/issta-ecoop-2024-tool-demonstrations/6/ESBMC-Python-A-Bounded-Model-Checker-for-Python-Programs); [arXiv preprint](https://arxiv.org/abs/2407.03472).
+   Reviewed: full text. Used claim: the front end transforms Python ASTs, enriches type information, lowers statements to ESBMC's intermediate representation, and sends bounded verification conditions to SMT solvers. The paper's example explicitly bounds recursive exploration with an unwind limit. Limitation: a successful bounded run establishes a property only for the modeled inputs/paths and configured bounds under the tool's translation assumptions; it is not an unbounded proof of all Python executions or a theorem about unrestricted dynamic Python.
 
-12. **Naing Oo Lwin (2026), “VeriPy: Source-Preserving Verification and Compatibility Checking for Python Components,” arXiv:2610.02814.**  
-    Source: https://arxiv.org/abs/2610.02814  
-    Reviewed: full text. Used claim: the workflow places specifications/proof hooks in source comments and generates Dafny/Lean artifacts while executable function bodies may remain admitted and dependencies are modeled. Its backwards-compatibility product compares a declared callable boundary: old admitted inputs must also be admitted by the new version, and returned values or modeled exception tags must agree. Limitation: the paper explicitly excludes messages, tracebacks, object identity, resource use, and concurrent interference from its observation relation; mutable-buffer products are not admitted by the evaluated implementation. It is a 2026 preprint, and the result is scoped to accepted functions and declared models rather than whole-program Python equivalence.
+12. **Naing Oo Lwin (2026), “VeriPy: Source-Preserving Verification and Compatibility Checking for Python Components,” arXiv:2610.02814v1 (submitted 2 October 2026; arXiv comments state “Accepted to NeurIPS 2026 VeriCodeGen”).**
+   Primary record: [official arXiv entry](https://arxiv.org/abs/2610.02814).
+   Reviewed: full text and current arXiv metadata. Used claim: the workflow places specifications/proof hooks in source comments and generates Dafny/Lean artifacts while executable function bodies may remain admitted and dependencies are modeled. Its backwards-compatibility product compares a declared callable boundary: old admitted inputs must also be admitted by the new version, and returned values or modeled exception tags must agree. Limitation: the paper explicitly excludes messages, tracebacks, object identity, resource use, and concurrent interference from its observation relation; mutable-buffer products are not admitted by the evaluated implementation. The acceptance note is recorded as an arXiv comment; this entry does not imply acceptance to the main NeurIPS research track or a whole-program Python equivalence result.
 
 13. **Pedro Orvalho and Marta Kwiatkowska (2025), “PyVeritas: On Verifying Python via LLM-Based Transpilation and Bounded Model Checking for C,” DOI 10.48550/arXiv.2508.08171.**  
     Source: https://scispace.com/papers/pyveritas-on-verifying-python-via-llm-based-transpilation-h9cf345v7qwn  
     Reviewed: metadata and abstract. Used claim: the proposal uses LLM-assisted Python-to-C translation followed by bounded model checking and empirical evaluation on two Python benchmarks. Limitation: benchmark translation accuracy does not prove semantic equivalence for arbitrary programs; the translation boundary is a central assurance obligation.
 
-14. **Zinan Gu, Haoxiang Yan, and Peisen Yao (2026), “PyFlow: An Inter-procedural Static Analysis Framework for Python,” arXiv:2608.07026.**  
-    Source: https://arxiv.org/abs/2608.07026  
-    Reviewed: full text. Used claim: PyFlow provides a generic IFDS-based interprocedural static-analysis framework and demonstrates it with a taint-analysis implementation. Limitation: static dataflow analysis is not a proof assistant, type theory, semantic correspondence proof, or trusted proof kernel; its precision and soundness are limited by its abstract domains and modeling choices.
+14. **Peisen Yao, Zinan Gu, and Haoxiang Yan (2026), “PyFlow: An Inter-procedural Static Analysis Framework for Python,” arXiv:2608.07026v2 (revised 3 December 2026).**
+   Primary record: [official arXiv v2 entry](https://arxiv.org/abs/2608.07026v2).
+   Reviewed: full text, version 2. Used claim: PyFlow provides a generic IFDS-based interprocedural static-analysis framework and demonstrates it with a taint-analysis implementation. Limitation: static dataflow analysis is not a proof assistant, type theory, semantic correspondence proof, or trusted proof kernel; its precision and soundness are limited by its abstract domains and modeling choices.
 
 ### 3.6 Object calculi and effects
 

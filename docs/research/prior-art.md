@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PRIORART-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Prior-art research relevant to unified type theory, dynamic/dependent typing, Python semantics, and Python verification |
 | Created | 2026-12-14 |
-| Updated | 2026-12-20 |
+| Updated | 2026-12-25 |
 
 ## 1. Purpose and limits
 
@@ -26,16 +26,16 @@ The project objective remains one unified calculus incorporating STT, DTT, and f
 | [A reasonably gradual type theory (GRIP)](https://scispace.com/papers/a-reasonably-gradual-type-theory-1pyqnpqr) | Restricted gradual dependent type theory | Its normalizing/conservative fragment, internal precision, and the limits of its graduality result. |
 | [Approximate Normalization for Gradual Dependent Types](https://scispace.com/papers/approximate-normalization-for-gradual-dependent-types-6uakkwrfuvw7) | Gradual dependent programming | Separation of compile-time normalization from failing/diverging runtime execution. |
 | [Dependently-Typed Higher-Order Logic](https://scispace.com/papers/dependently-typed-higher-order-logic-jgpamvnhlsf9) | HOL/DTT integration | Exact source fragment, translation to HOL, preservation result, and relationship to a native unified calculus. |
-| [Dynamic typing: syntax and proof theory](https://scispace.com/papers/dynamic-typing-syntax-and-proof-theory-37lolml74p) | Dynamic type calculus | Runtime tagging, check/untag coercions, and safety assumptions. |
+| [Dynamic Typing: Syntax and Proof Theory](https://doi.org/10.1016/0167-6423(94)00004-2) | Dynamic type calculus | *Science of Computer Programming* 22(3), 197–230; runtime tagging, check/untag coercions, and safety assumptions. |
 | [Nested refinements: a logic for duck typing](https://scispace.com/papers/nested-refinements-a-logic-for-duck-typing-qu5istfk4v) | Dynamic-language refinement typing | Runtime tests, higher-order/dictionary reasoning, refinement logic, and soundness boundary. |
 | [λdB: Blame tracking at higher fidelity](https://scispace.com/papers/ldb-blame-tracking-at-higher-fidelity-3xks1lig6e) | Dependent types with dynamic values and blame | Dependent functions, refinements at arbitrary types, dynamic values, and the scope of blame-safety results. |
-| [Python: The Full Monty](https://scispace.com/papers/python-the-full-monty-2xvj2b7zot) | Python operational semantics | Source-to-core translation and conformance testing against a reference implementation. |
+| [Python: The Full Monty](https://www.cs.princeton.edu/~mpmilano/publication/python/) | Python operational semantics | Correct author list includes Mae Milano; OOPSLA '13, DOI 10.1145/2509136.2509536; source-to-core translation and conformance testing. |
 | [An Executable Structural Operational Formal Semantics for Python](https://scispace.com/papers/an-executable-structural-operational-formal-semantics-for-38js4wa0ch) | Python executable formal semantics | Operational semantics, environment interactions, concurrency intentions, and version scope. |
 | [Nagini: A Static Verifier for Python](https://scispace.com/papers/nagini-a-static-verifier-for-python-58odq0rizu) | Static verification of Python | Statically typed/concurrent subset, Viper trust boundary, and property guarantees. |
-| [ESBMC-Python](https://scispace.com/papers/esbmc-python-a-bounded-model-checker-for-python-programs-50haz7ktzp) | Bounded model checking | Front-end translation, inferred types, bounds, SMT encoding, and limits of universal claims. |
-| [VeriPy](https://scispace.com/papers/veripy-source-preserving-verification-and-compatibility-xrtkqgapmys4) | Source-preserving verification | Proof hooks, generated artifacts, admitted executable bodies, dependency models, and review status. |
+| [ESBMC-Python](https://doi.org/10.1145/3650212.3685304) | Bounded model checking | ISSTA '24 proceedings, pp. 1836–1840; preprint arXiv:2407.03472; front-end translation, inferred types, bounds, SMT encoding, and limits of universal claims. |
+| [VeriPy](https://arxiv.org/abs/2610.02814) | Source-preserving verification | NeurIPS 2026 VeriCodeGen acceptance is stated in the arXiv comments; proof hooks, generated artifacts, admitted executable bodies, and dependency models. |
 | [PyVeritas](https://scispace.com/papers/pyveritas-on-verifying-python-via-llm-based-transpilation-h9cf345v7qwn) | LLM-assisted verification pipeline | Translation accuracy, C/CBMC boundary, benchmark scope, and limits of bounded verification. |
-| [PyFlow](https://scispace.com/papers/pyflow-an-inter-procedural-static-analysis-framework-for-imlwuszde3kp) | Inter-procedural Python static analysis | Dynamic dispatch, metaprogramming, descriptors, exceptions, and distinction between analysis and proof. |
+| [PyFlow](https://arxiv.org/abs/2608.07026v2) | Inter-procedural Python static analysis | Current v2 author order: Peisen Yao, Zinan Gu, Haoxiang Yan; dynamic dispatch, descriptors, exceptions, and distinction between analysis and proof. |
 | [MJ: An Imperative Core Calculus for Java and Java with Effects](https://scispace.com/papers/mj-an-imperative-core-calculus-for-java-and-java-with-3b20fxy17f) | Imperative object calculus | Object identity, mutation, operational semantics, and type-safety method; not a Python substitute. |
 | [An Effectful Object Calculus](https://scispace.com/papers/an-effectful-object-calculus-8vs9pcbcsxkn) | Object and effect systems | Effect semantics/handlers and soundness method; language-specific differences from Python. |
 
