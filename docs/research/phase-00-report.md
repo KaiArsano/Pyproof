@@ -10,7 +10,7 @@
 | Phase | Stage I / Phase 00 — Requirements, prior art, and mathematical research framing |
 | Base commit | 42e3323369252209edfdf8ebbc1d22e3601af6ff |
 | Working branch | research/phase00-finalization-2026-12 |
-| Review PR | Pending creation of the Phase 00 finalization PR |
+| Review PR | [#7 — Stage I Phase 00 finalization](https://github.com/KaiArsano/Pyproof/pull/7) |
 
 ## 1. Executive disposition
 
@@ -147,7 +147,7 @@ Downstream restriction: Phase 01 may not treat Phase 00 as an accepted foundatio
 
 - Branch: research/phase00-finalization-2026-12
 - Base: main at 42e3323369252209edfdf8ebbc1d22e3601af6ff
-- Review PR: pending; this report is included in the new Phase 00 finalization PR.
+- Review PR: https://github.com/KaiArsano/Pyproof/pull/7
 - CPython 3.15.3 pilot run: https://github.com/KaiArsano/Pyproof/actions/runs/50620634155
 - TODO: docs/plans/phase-00-todo.md
 - Evidence records: the four Phase 00 research reports linked above
