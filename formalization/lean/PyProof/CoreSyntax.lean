@@ -9,7 +9,7 @@ for universes, propositions, dynamic operations, evaluation, or conversion.
 Those rules are allocated to later mathematical phases.
 
 Lean is a research checker for this artifact. It is not the PyProof product
-kernel. No axiom, sorry, admit, or oracle is used in this module.
+kernel. The module introduces no new trusted axioms or proof placeholders.
 -/
 
 namespace PyProof.CoreSyntax
