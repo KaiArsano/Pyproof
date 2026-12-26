@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE01-001 |
-| Version | 0.2.0 |
+| Version | 0.2.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Shared syntax, contexts, declarations, judgment interfaces, structural formation rules, and Phase 01 proof obligations |
@@ -15,7 +15,7 @@
 
 Phase 01 specifies one syntax and one judgment vocabulary for USDT. The same syntax, local contexts, global declaration environment, and ordinary typing relation must host simple-type-theoretic, dependent-type-theoretic, propositional, and dynamic constructs. A construct is not a separate kernel merely because its formation or operational rules are supplied in a later phase.
 
-This specification supersedes the provisional Phase 01 draft prepared on the closed, unmerged PR #5 branch. That draft represented an AST and judgment tags, but did not formalize context-indexed well-formedness, declaration formation, or global-environment extension. This revision adds those structural definitions and a pinned Lean research artifact.
+This specification supersedes the provisional Phase 01 draft prepared on the closed, unmerged PR #5 branch. This revision includes context-indexed well-formedness, declaration formation and environment extension, explicit namespace-sensitive global declaration lookup, and a pinned Lean research artifact with a syntactic-value boundary.
 
 **Disposition: unified syntax and structural judgment interface prepared; maintainer acceptance pending.** The judgment predicates in this phase are interfaces. Their complete inference rules are allocated to the phases identified in the rule inventory. This document does not claim those later rules have already been defined or proved.
 
@@ -29,7 +29,7 @@ Phase 01 does not select a universe hierarchy, settle the exact STT/HOL fragment
 4. Propositions and proof terms use the same syntax and ordinary typing framework. A proof term is an expression whose type is recognized by the proposition judgment; Phase 03 fixes the logical interpretation.
 5. Dynamic values, descriptors, tests, casts, and evidence are present in the grammar from the start. Their semantic and typing rules are not inferred from their syntax.
 6. Local variables use de Bruijn indices in the formal representation. Binder names are source/debugging hints only and do not determine binding.
-7. Global type names and global term names occupy explicit namespaces and are introduced by declarations in a checked environment.
+7. Global type names and global term names occupy explicit namespaces, are resolved by distinct lookup relations, and are introduced by declarations in a checked environment.
 8. Definitional equality, propositional identity/equality, logical equivalence, dynamic compatibility, runtime refinement, and logical consistency are distinct notions.
 9. An observation or descriptor is not a proof term. Refined typing may consume only separately validated runtime evidence.
 10. Python source correspondence is recorded at the binding/lowering boundary. The initial source subset does not imply that mutation, aliasing, descriptors, reflection, native extensions, generators, async, or concurrency are modelled.
@@ -94,7 +94,7 @@ t,u ::= {}&
 - \(x_i\) is a local variable indexed by a finite de Bruijn index; \(c\) is a declared global term name.
 - \(k\in\mathbb Z\) is a mathematical integer literal. Correspondence to finite-resource CPython execution remains conditional on the Phase 00 resource contract and later Python semantics work.
 - \(\tau\) is an exact built-in descriptor tag. An exact integer guard must not silently treat Python's Boolean subtype as an exact integer.
-- \(\mathsf{J}\) reserves the identity eliminator. Its motive lives under binders \(x:A\), \(y:A\), and \(p:\operatorname{Id}_A(x,y)\); its reflexivity branch lives under \(x:A\). Phase 02 supplies and normalizes its typing and computation rules.
+- \(\mathsf{J}_{A}\) reserves the identity eliminator. Its motive lives under binders \(x:A\), \(y:A\), and \(p:\operatorname{Id}_A(x,y)\); its reflexivity branch lives under \(x:A\). The carrier \(A\) is an implicit typing annotation, not a separate core-term argument: the Phase 02 typing rule infers it from the witness type \(\operatorname{Id}_{A}(a,b)\) and checks both endpoints against it. A source-level annotation may be supplied to guide elaboration but is erased from the core AST. The Lean constructor therefore stores the motive, reflexivity branch, endpoints, and witness, but not a redundant carrier field.
 
 All expressions can serve as proof terms only when ordinary typing assigns them a proposition recognized by the proposition judgment. There is no separate proof engine or disconnected HOL expression language.
 
@@ -147,6 +147,23 @@ A parameter is an explicitly sourced abstract symbol. An assumption is an explic
 
 The formal declaration rules require a non-empty provenance identifier for parameters and a non-empty assumption-register identifier for assumptions. The project's assumption register remains authoritative for the meaning and consequences of an assumption.
 
+### Global declaration lookup
+
+The environment is stored newest-first: extending \(\Delta\) by \(d\) produces \(d::\Delta\). Lookup is namespace-sensitive and searches from the head. A lookup may skip a head declaration only when its tagged global name differs from the requested tagged name. Thus a type name and a term name with the same spelling remain distinct, while an older declaration cannot shadow a newer declaration in the same namespace.
+
+\[
+\mathsf{TypeNameLookup}(\Delta,X,s)
+\]
+holds when \(X\) is declared by a type parameter or type definition at sort \(s\). It returns the declared sort, not merely a Boolean membership result.
+
+\[
+\mathsf{TermNameLookup}(\Delta,c,A)
+\]
+holds when \(c\) is declared by a term parameter, definition, assumption, or theorem with closed declared type \(A\). For theorem declarations, \(A\) is the proposition being proved.
+
+The Lean relations are TypeNameLookup and TermNameLookup. From EnvironmentWellFormed, the formalization derives that a type-name lookup returns a well-formed declared sort and that a term-name lookup returns a type formed in the environment preceding that declaration. The mandatory JudgmentFamily.globalTypeFormation and JudgmentFamily.globalTermTyping fields connect those lookups directly to the shared type-formation and typing judgments. Thus a concrete JudgmentFamily instance cannot omit global declaration lookup rules. In a non-empty local context, term-name typing carries formation of the weakened closed declared type as an explicit premise; deriving that premise uniformly is part of USDT-M017, which remains open.
+
+
 ## 7. Unified judgment catalogue
 
 Fix a global environment \(\Delta\), a local context \(\Gamma\), and the shared syntax above.
@@ -155,6 +172,8 @@ Fix a global environment \(\Delta\), a local context \(\Gamma\), and the shared 
 |---|---|---|
 | \(\Gamma\ \mathsf{wf}\) | Local context is well formed | Every extension is typed in its preceding context |
 | \(\Delta\ \mathsf{envwf}\) | Global declaration environment is well formed | Fresh names; declarations checked against the preceding environment |
+| \(\mathsf{TypeNameLookup}(\Delta,X,s)\) | Type-name declaration lookup | Returns the sort of a type parameter/definition in the checked environment |
+| \(\mathsf{TermNameLookup}(\Delta,c,A)\) | Term-name declaration lookup | Returns the closed declared type of a parameter/definition/assumption/theorem |
 | \(\Delta;\Gamma\vdash A:s\) | Type formation | One relation for all type constructors |
 | \(\Delta;\Gamma\vdash t:A\) | Ordinary typing | One relation for STT, DTT, propositions, and dynamic terms |
 | \(\Delta;\Gamma\vdash P\ \mathsf{prop}\) | Proposition recognition | Does not assume propositions are proof-irrelevant |
@@ -237,6 +256,36 @@ The declaration-formation inventory is:
 
 The formal relation DeclarationWellFormed gives these six cases. EnvironmentWellFormed adds freshness and the preceding-environment requirement. These are structural declaration rules; they do not prove a universe policy, a type-checker algorithm, or logical consistency.
 
+### 8.3 Global name rules
+
+The lookup relations feed the same formation and typing judgments, not separate global namespaces or typing systems:
+
+\[
+\frac{
+  \Delta\ \mathsf{envwf}
+  \qquad \mathsf{TypeNameLookup}(\Delta,X,s)
+  \qquad s\ \mathsf{wf}
+}{
+  \Delta;\Gamma\vdash X:s
+}
+\quad(\mathrm{G\text{-}Type})
+\]
+
+\[
+\frac{
+  \Delta\ \mathsf{envwf}
+  \qquad \Gamma\ \mathsf{wf}
+  \qquad \mathsf{TermNameLookup}(\Delta,c,A)
+  \qquad \Delta;\Gamma\vdash \uparrow_{\Gamma}A:s
+}{
+  \Delta;\Gamma\vdash c:\uparrow_{\Gamma}A
+}
+\quad(\mathrm{G\text{-}Term})
+\]
+
+Here \(\uparrow_{\Gamma}A\) denotes the closed declaration type \(A\) renamed into the local context \(\Gamma\). The formation premise in G-Term is deliberate: declaration well-formedness establishes formation at the empty context, while the general weakening theorem needed to transfer that formation into an arbitrary context is USDT-M017. The Lean JudgmentFamily requires globalTypeFormation and globalTermTyping fields, so these lookup rules are part of the unified judgment interface rather than an optional companion structure. The term field does not claim M017 has already been proved.
+
+
 ## 9. Non-structural rule families and phase allocation
 
 Phase 01 records the signatures and dependencies of all judgment families without prematurely fixing their later semantics.
@@ -244,7 +293,7 @@ Phase 01 records the signatures and dependencies of all judgment families withou
 | Rule family | Shared interface | Defining phase |
 |---|---|---|
 | Sort/type formation | \(\Delta;\Gamma\vdash A:s\) | Phase 02 for universes and dependent constructors; Phase 03 for selected logic |
-| Variables/global constants | Shared context lookup and declaration lookup used by ordinary typing | Phase 01 structural interface; detailed typing rules completed with Phases 02/03 |
+| Variables/global constants | ContextLookup, TypeNameLookup, and TermNameLookup; JudgmentFamily.globalTypeFormation and JudgmentFamily.globalTermTyping connect global lookup to shared formation/typing | Phase 01 structural lookup interfaces; complete calculus rules and context transport are completed with Phases 02/03 and M017 |
 | \(\Pi\) introduction/elimination | Lambda/application at a dependent function type | Phase 02 |
 | \(\Sigma\) introduction/elimination | Pair and dependent projections | Phase 02 |
 | Identity introduction/elimination | Reflexivity and J | Phase 02 |
@@ -269,6 +318,21 @@ r ::= \mathsf{value}(v)
 \]
 
 A finite evaluation judgment relates a term to one of these results. An exception or dynamic failure is not silently reclassified as a value. Resource failure is retained because the Python reference environment is finite even though mathematical integer syntax is unbounded.
+
+The value parameter \(v\) is restricted to the syntactic value grammar:
+
+\[
+\begin{aligned}
+v ::= {}& \lambda(x:A).t \mid \mathsf{true}\mid\mathsf{false}
+\mid \underline{k} \mid \langle v_1,v_2\rangle\\
+&\mid \mathsf{refl}(v)\mid\mathsf{packDyn}(A,v)
+\mid \mathsf{descriptorOf}(v)
+\mid \mathsf{evidenceToken}(v,A,d),
+\end{aligned}
+\]
+
+where \(d\) is also a syntactic value. The Lean predicate SyntacticValue describes precisely these terminal expression forms, and Value n pairs an expression with a proof that it satisfies that predicate. Consequently RuntimeResult.value cannot contain an arbitrary unevaluated expression. The operational semantics in Phase 05 must still establish that evaluation returns such a value when it returns normally.
+
 
 Divergence is **not** a finite runtime-result constructor. It is an infinite execution sequence. The pure-step judgment is not a heap semantics; Phase 05 must add a store, object identity, mutation, aliasing, and effects before stateful Python behaviour is claimed.
 
@@ -295,7 +359,7 @@ This is a correspondence requirement, not a proof of Python semantics. The exact
 
 | ID | Required result | Evidence in this submission | Limitation / status |
 |---|---|---|---|
-| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar | Mutually indexed Lean syntax; finite de Bruijn variables; typed context and lookup; explicit declaration forms; unified judgment signatures; well-formed judgment packaging and structural theorems | Structural specification is provided. The judgment-family fields are interfaces; rule-specific formation and typing are completed by later phases. Review pending |
+| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar | Mutually indexed Lean syntax; finite de Bruijn variables; typed context and lookup; type/term namespace-sensitive global lookup; JudgmentFamily.globalTypeFormation and JudgmentFamily.globalTermTyping; explicit declaration forms; syntactic Value; unified judgment signatures; well-formed judgment packaging | Structural lookup and rule interfaces are formalized. Full calculus rules and the general term-type weakening premise remain phase-specific; independent review pending |
 | USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by core judgments | Lean theorems for context extension, lookup weakening, declaration formation from explicit premises, and fresh environment extension | Structural conditional theorems; they do not prove their formation/typing premises. Review pending |
 
 The Lean artifact defines renaming, weakening, substitution, and top substitution on scoped syntax. It does not prove substitution preservation. USDT-M017 and USDT-M018 remain separate Phase 02/07 obligations and are not discharged by defining these functions.
@@ -329,3 +393,4 @@ The research formalization is pinned to Lean 4.37.0 with no Mathlib dependency. 
 |---|---|---|
 | 0.1.0 | 2026-12-16 | Provisional grammar and judgment catalogue; AST only |
 | 0.2.0 | 2026-12-26 | Recast against current plan/criteria; added scoped syntax, declarations, judgment interfaces, structural rules, source boundary, and explicit proof limits |
+| 0.2.1 | 2026-12-26 | Added namespace-sensitive global declaration lookup and its shared-judgment rule interface; clarified inferred identity carrier; restricted runtime results to syntactic values |

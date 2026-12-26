@@ -1,7 +1,7 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.3  
+**Version:** 0.2.5  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
@@ -30,7 +30,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 
 | ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
 |---|---|---:|---|---|---|---|
-| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal definitions and formation proof | Lean 4.37.0; commit 89f42a336aa361131e59fb0990c2967e32a0bf2d; run #51907425438; independent reviewer pending | Mechanized metatheory |
+| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal syntax, declaration lookup, mandatory judgment interfaces, and formation evidence | Lean 4.37.0; commit 81c3fe70cab0c504935b59e7f6b0f82872012f06; run #51919560958; second reviewer pending | Mechanized metatheory |
 | USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
 | USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
 | USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
@@ -53,7 +53,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
 | USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
 | USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
-| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Lean 4.37.0; commit 89f42a336aa361131e59fb0990c2967e32a0bf2d; run #51907425438; conditional structural scope; independent reviewer pending | Mechanized metatheory |
+| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Lean 4.37.0; commit 81c3fe70cab0c504935b59e7f6b0f82872012f06; run #51919560958; conditional structural scope; second reviewer pending | Mechanized metatheory |
 
 Rows M017–M024 are separate theorem-level obligations, not optional restatements. Additional lemmas discovered from the inference-rule inventory must receive new IDs.
 
@@ -124,4 +124,4 @@ A new claim receives a stable ID. Existing IDs are not reused. Corrections to st
 
 ## 10. Phase 01 register update (2026-12-26)
 
-The Phase 01 formalization for the shared scoped syntax, judgment interfaces, context/declaration/environment well-formedness, and conditional structural lemmas for USDT-M001 and USDT-M024 compiled successfully under Lean 4.37.0 on commit `89f42a336aa361131e59fb0990c2967e32a0bf2d` (run [#51907425438](https://github.com/KaiArsano/Pyproof/actions/runs/51907425438)). Documentation validation ([#51907425443](https://github.com/KaiArsano/Pyproof/actions/runs/51907425443)) and PR audit ([#51907425416](https://github.com/KaiArsano/Pyproof/actions/runs/51907425416)) also passed. Accordingly, M001 and M024 are recorded as **Mechanized metatheory** only at the declared Phase 01 structural scope; neither is marked independently reviewed or accepted. The Lean axiom report is recorded in `formalization/lean/README.md` and the Phase 01 gate report: several results depend on Lean's built-in `propext`, `Classical.choice`, and `Quot.sound`; the context-extension theorem reports no axiom dependency and the lookup-weakening theorem reports `propext`. No project-specific axioms or proof placeholders are declared. Independent mathematical review, maintainer acceptance, and reconciliation of the Phase 00 gate record remain pending. The formalization does not discharge USDT-M017 or USDT-M018; defining renaming/substitution functions is not a preservation proof.
+The independent review report identified a global declaration-lookup gap, an identity-eliminator carrier discrepancy, and an unrestricted RuntimeResult.value payload. The corrected PR head `81c3fe70cab0c504935b59e7f6b0f82872012f06` adds namespace-sensitive TypeNameLookup/TermNameLookup, tracks the declaration's preceding environment, requires globalTypeFormation/globalTermTyping fields in JudgmentFamily, clarifies the identity carrier as an inferred typing annotation, and makes RuntimeResult.value carry a proof-restricted Value. Exact-head CI passed: Lean [#51919560958](https://github.com/KaiArsano/Pyproof/actions/runs/51919560958), documentation [#51919560964](https://github.com/KaiArsano/Pyproof/actions/runs/51919560964), and PR audit [#51919560966](https://github.com/KaiArsano/Pyproof/actions/runs/51919560966). The expanded axiom audit includes `typeNameLookupSortWellFormed` and `termNameLookupTypeWellFormed`; both report Lean built-in `propext`, `Classical.choice`, and `Quot.sound`. Existing M001/M024 results also compile; M024 context extension and lookup weakening report `propext`, while the declaration/environment formation results report `propext`, `Classical.choice`, and `Quot.sound`. No project-specific axioms or unfinished proof placeholders are declared. M001 and M024 are recorded as **Mechanized metatheory** only at this structural scope; second independent review, maintainer acceptance, and Phase 00 disposition remain pending. M017/M018 and the general weakening/substitution preservation theorems remain open.

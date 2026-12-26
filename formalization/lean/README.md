@@ -4,53 +4,61 @@
 
 ## Pinned toolchain
 
-- Lean 4.37.0 in lean-toolchain
+- Lean 4.37.0 in \`lean-toolchain\`
 - Lean core/Std only; no Mathlib dependency
-- Reproduction: lake build, then lake env lean PyProof.lean
+- Reproduction:
+
+      cd formalization/lean
+      lean --version
+      lake build
+      lake env lean PyProof.lean
 
 ## Modules
 
 | Module | Scope | Claim boundary |
 |---|---|---|
-| PyProof/CoreSyntax.lean | Mutually indexed type/term syntax; de Bruijn renaming and substitution; typed contexts and lookup; declaration forms; judgment-family signatures; structural well-formedness; M001/M024 theorems | Structural syntax and formation interfaces only; later calculus inference rules are not implemented here |
-| PyProof.lean | Reports axiom dependencies for each named Phase 01 structural theorem | Axiom report only; not an independent mathematical review |
+| \`PyProof/CoreSyntax.lean\` | Mutually indexed type/term syntax; de Bruijn renaming and substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by \`JudgmentFamily\`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
+| \`PyProof.lean\` | Axiom-dependency report for the named lookup and M001/M024 theorems | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
 
-The AST context indices ensure local variable references are drawn from the current finite context depth. Context well-formedness requires each extension type to be formed in the preceding context. Global declaration well-formedness requires names to be fresh and declarations to be checked against the preceding environment. The definition and theorem cases require their body/proof typing premises.
+The AST context indices ensure that local variable references are drawn from the current finite context depth. Context extension stores a declaration type in its preceding context, and local variable lookup weakens that type into the extended context.
+
+Global environments are newest-first. \`TypeNameLookup\` and \`TermNameLookup\` are separate, namespace-sensitive relations. Their skip rules can cross a declaration only when its tagged global name differs from the requested tagged name, preventing a matching older declaration from being selected over a newer one. \`TermNameLookup\` records the environment preceding the declaration because the declaration's type must be checked in that prior environment.
+
+Two Lean theorems extract formation information from a well-formed global environment:
+- \`typeNameLookupSortWellFormed\` establishes that a looked-up type name has a well-formed declared sort.
+- \`termNameLookupTypeWellFormed\` establishes that a looked-up term name has a declared type formed in the environment preceding that declaration.
+
+The unified \`JudgmentFamily\` requires both \`globalTypeFormation\` and \`globalTermTyping\` fields. These fields connect namespace-sensitive global lookup to the same common type-formation and typing relations used for local terms. A term-global typing instance must provide formation of the closed declared type after it has been renamed into the target context. This is an explicit premise: the formalization does **not** assume the still-open general weakening theorem USDT-M017.
+
+The identity eliminator's carrier is an inferred typing annotation, not a separately stored core-term argument. Its type is inferred from the witness's identity type, while the motive and endpoints are checked against the same carrier.
+
+\`RuntimeResult.value\` now carries \`Value n\`, which pairs an expression with a proof of \`SyntacticValue\`. The value predicate admits lambda abstractions, Boolean and integer literals, pairs of values, reflexivity proofs over values, dynamic packages of values, descriptors of values, and evidence tokens whose subject and descriptor are values. Arbitrary unevaluated expressions cannot inhabit the value result constructor.
 
 The functions for renaming and substitution are definitions. They are not proofs of identity, composition, weakening preservation, or substitution preservation. USDT-M017 and USDT-M018 remain open.
 
-The JudgmentFamily structure gives shared signatures for type formation, typing, proposition recognition, both definitional equalities, pure reduction, evaluation, dynamic compatibility, runtime refinement, evidence validity, and evidence-indexed typing. It intentionally contains no axioms or constructors for those semantic relations. The corresponding rule families are allocated in the Phase 01 specification.
-
-No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed.
-
-Lean is a research checker for this Phase 01 artifact only. It is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
-
+No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed. Lean is a research checker for this Phase 01 artifact only; it is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
 
 ## Exact-head verification and axiom dependencies
 
-The Phase 01 formalization compiled on commit \`89f42a336aa361131e59fb0990c2967e32a0bf2d\` using Lean 4.37.0 (Lean core/Std only; no Mathlib). The exact-head workflow also ran the unfinished-proof-placeholder guard and printed the axiom report.
+The corrected source compiled on commit \`81c3fe70cab0c504935b59e7f6b0f82872012f06\` using Lean 4.37.0. The exact-head workflow passed the pinned toolchain check, unfinished-proof-placeholder guard, \`lake build\`, and \`lake env lean PyProof.lean\`.
 
 | Theorem | Lean-reported dependencies |
 |---|---|
+| \`typeNameLookupSortWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`termNameLookupTypeWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
 | \`usdtM001_typingJudgmentIsWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
 | \`usdtM001_proofJudgmentIsWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_contextExtensionPreservesWF\` | None reported |
+| \`usdtM024_contextExtensionPreservesWF\` | \`propext\` |
 | \`usdtM024_contextLookupWeakening\` | \`propext\` |
-| \`usdtM024_typeParameterFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_typeDefinitionFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_termParameterFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_definitionDeclarationFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_assumptionFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_theoremDeclarationFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
-| \`usdtM024_environmentExtensionPreservesWF\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| M024 declaration/environment formation theorems | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
 
-The source declares no project-specific axioms or proof placeholders. The built-in dependencies printed by Lean are not suppressed and must be included in any trust analysis. In particular, this is not an axiom-free result.
+No project-specific axioms or unfinished proof placeholders are declared. Lean's built-in dependencies remain part of the trust record; these theorems are not described as axiom-free.
 
-The final CI runs were:
-- Lean formalization: [run #51907425438](https://github.com/KaiArsano/Pyproof/actions/runs/51907425438) — success.
-- Documentation validation: [run #51907425443](https://github.com/KaiArsano/Pyproof/actions/runs/51907425443) — success.
-- PR audit: [run #51907425416](https://github.com/KaiArsano/Pyproof/actions/runs/51907425416) — success.
+The final exact-head CI runs were:
+- Lean formalization: [run #51919560958](https://github.com/KaiArsano/Pyproof/actions/runs/51919560958) — success.
+- Documentation validation: [run #51919560964](https://github.com/KaiArsano/Pyproof/actions/runs/51919560964) — success.
+- PR inventory and evidence audit: [run #51919560966](https://github.com/KaiArsano/Pyproof/actions/runs/51919560966) — success.
 
-These results validate compilation and repository checks, not independent mathematical review, full calculus soundness, or maintainer acceptance.
+These results verify compilation and repository checks. They do not constitute the second independent mathematical review, full calculus soundness, or maintainer acceptance.
