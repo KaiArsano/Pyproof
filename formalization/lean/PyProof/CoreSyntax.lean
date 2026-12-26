@@ -469,36 +469,36 @@ Lookup for global term names. Its result is the closed type recorded in the
 declaration; theorem declarations are term names whose declared type is their
 proposition.
 -/
-inductive TermNameLookup : GlobalEnv → Name → TypeExpr 0 → Prop where
+inductive TermNameLookup : GlobalEnv → Name → TypeExpr 0 → GlobalEnv → Prop where
   | termParameterHead {environment : GlobalEnv} {name : Name}
       {type : TypeExpr 0} {sourceRef : String} :
       TermNameLookup
         (Declaration.termParameter name type sourceRef :: environment)
-        name type
+        name type environment
   | definitionHead {environment : GlobalEnv} {name : Name}
       {type : TypeExpr 0} {value : Expr 0} :
       TermNameLookup
         (Declaration.definition name type value :: environment)
-        name type
+        name type environment
   | assumptionHead {environment : GlobalEnv} {name : Name}
       {type : TypeExpr 0} {assumptionId : String} :
       TermNameLookup
         (Declaration.assumption name type assumptionId :: environment)
-        name type
+        name type environment
   | theoremHead {environment : GlobalEnv} {name : Name}
       {proposition : TypeExpr 0} {proof : Expr 0} :
       TermNameLookup
         (Declaration.theorem name proposition proof :: environment)
-        name proposition
-  | skipHead {environment : GlobalEnv} {name : Name}
+        name proposition environment
+  | skipHead {environment declaredIn : GlobalEnv} {name : Name}
       {type : TypeExpr 0} (head : Declaration) :
       head.globalName ≠ GlobalName.termName name →
-      TermNameLookup environment name type →
-      TermNameLookup (head :: environment) name type
+      TermNameLookup environment name type declaredIn →
+      TermNameLookup (head :: environment) name type declaredIn
 
 /-- A closed declaration type is weakened into any local context by renaming. -/
 def weakenClosedType {n : Nat} (type : TypeExpr 0) : TypeExpr n :=
-  renameType (fun index => nomatch index) type
+  renameType Fin.elim0 type
 
 /--
 All judgment families share the same syntax, global environment, and local
@@ -599,7 +599,7 @@ theorem typeNameLookupSortWellFormed
     (hEnvironment : EnvironmentWellFormed J environment)
     (hLookup : TypeNameLookup environment name sort) :
     J.sortWellFormed sort := by
-  induction hLookup generalizing hEnvironment with
+  induction hLookup with
   | typeParameterHead =>
       cases hEnvironment with
       | extend _ _ hDeclaration =>
@@ -614,15 +614,15 @@ theorem typeNameLookupSortWellFormed
       cases hEnvironment with
       | extend hPrior _ _ => exact ih hPrior
 
-/-- A term-name lookup in a well-formed environment returns a well-formed closed declaration type. -/
+/-- A term-name lookup returns a type formed in the environment preceding its declaration. -/
 theorem termNameLookupTypeWellFormed
-    (J : JudgmentFamily) {environment : GlobalEnv} {name : Name}
+    (J : JudgmentFamily) {environment declaredIn : GlobalEnv} {name : Name}
     {type : TypeExpr 0}
     (hEnvironment : EnvironmentWellFormed J environment)
-    (hLookup : TermNameLookup environment name type) :
+    (hLookup : TermNameLookup environment name type declaredIn) :
     ∃ sort, J.sortWellFormed sort ∧
-      J.typeFormation environment Context.empty type sort := by
-  induction hLookup generalizing hEnvironment with
+      J.typeFormation declaredIn Context.empty type sort := by
+  induction hLookup with
   | termParameterHead =>
       cases hEnvironment with
       | extend _ _ hDeclaration =>
@@ -642,7 +642,7 @@ theorem termNameLookupTypeWellFormed
       cases hEnvironment with
       | extend _ _ hDeclaration =>
           cases hDeclaration with
-          | theorem hType _ _ => exact hType
+          | «theorem» hType _ _ => exact hType
   | skipHead _ _ _ ih =>
       cases hEnvironment with
       | extend hPrior _ _ => exact ih hPrior
@@ -664,18 +664,18 @@ structure GlobalLookupRules (J : JudgmentFamily) where
         J.typeFormation environment context (TypeExpr.global name) sort
   termNameTypeFormation :
     ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
-      (name : Name) (type : TypeExpr 0),
+      (name : Name) (type : TypeExpr 0) (declaredIn : GlobalEnv),
       EnvironmentWellFormed J environment →
       ContextWellFormed J environment context →
-      TermNameLookup environment name type →
+      TermNameLookup environment name type declaredIn →
       ∃ sort, J.sortWellFormed sort ∧
         J.typeFormation environment context (weakenClosedType type) sort
   termNameTyping :
     ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
-      (name : Name) (type : TypeExpr 0),
+      (name : Name) (type : TypeExpr 0) (declaredIn : GlobalEnv),
       EnvironmentWellFormed J environment →
       ContextWellFormed J environment context →
-      TermNameLookup environment name type →
+      TermNameLookup environment name type declaredIn →
       (∃ sort, J.sortWellFormed sort ∧
         J.typeFormation environment context (weakenClosedType type) sort) →
       J.typing environment context (Expr.global name) (weakenClosedType type)
