@@ -120,108 +120,108 @@ mutual
     | raise {n : Nat} (exception : Expr n) : Expr n
 end
 
-/-- Lift a variable renaming under one binder. -/
-def liftRenaming {n m : Nat} (renaming : Fin n → Fin m) :
+/-- Lift a variable rho under one binder. -/
+def liftRenaming {n m : Nat} (rho : Fin n → Fin m) :
     Fin (n + 1) → Fin (m + 1)
   | ⟨0, _⟩ => 0
   | ⟨Nat.succ k, hk⟩ =>
-      Fin.succ (renaming ⟨k, Nat.lt_of_succ_lt_succ hk⟩)
+      Fin.succ (rho ⟨k, Nat.lt_of_succ_lt_succ hk⟩)
 
 mutual
   /-- Rename every free local variable in a type expression. -/
-  def renameType {n m : Nat} (renaming : Fin n → Fin m) :
+  def renameType {n m : Nat} (rho : Fin n → Fin m) :
       TypeExpr n → TypeExpr m
     | .global name => .global name
     | .sort sort => .sort sort
-    | .term value => .term (renameExpr renaming value)
+    | .term value => .term (renameExpr rho value)
     | .pi domain codomain =>
-        .pi (renameType renaming domain)
-          (renameType (liftRenaming renaming) codomain)
+        .pi (renameType rho domain)
+          (renameType (liftRenaming rho) codomain)
     | .sigma domain codomain =>
-        .sigma (renameType renaming domain)
-          (renameType (liftRenaming renaming) codomain)
+        .sigma (renameType rho domain)
+          (renameType (liftRenaming rho) codomain)
     | .identity carrier left right =>
-        .identity (renameType renaming carrier)
-          (renameExpr renaming left) (renameExpr renaming right)
+        .identity (renameType rho carrier)
+          (renameExpr rho left) (renameExpr rho right)
     | .emptyType => .emptyType
     | .unitType => .unitType
     | .boolType => .boolType
     | .integerType => .integerType
     | .naturalType => .naturalType
-    | .listType element => .listType (renameType renaming element)
+    | .listType element => .listType (renameType rho element)
     | .vectorType element length =>
-        .vectorType (renameType renaming element) (renameExpr renaming length)
+        .vectorType (renameType rho element) (renameExpr rho length)
     | .truth => .truth
     | .falsity => .falsity
     | .conjunction left right =>
-        .conjunction (renameType renaming left) (renameType renaming right)
+        .conjunction (renameType rho left) (renameType rho right)
     | .disjunction left right =>
-        .disjunction (renameType renaming left) (renameType renaming right)
+        .disjunction (renameType rho left) (renameType rho right)
     | .implication premise conclusion =>
-        .implication (renameType renaming premise)
-          (renameType renaming conclusion)
+        .implication (renameType rho premise)
+          (renameType rho conclusion)
     | .equivalence left right =>
-        .equivalence (renameType renaming left) (renameType renaming right)
+        .equivalence (renameType rho left) (renameType rho right)
     | .universal domain body =>
-        .universal (renameType renaming domain)
-          (renameType (liftRenaming renaming) body)
+        .universal (renameType rho domain)
+          (renameType (liftRenaming rho) body)
     | .existential domain body =>
-        .existential (renameType renaming domain)
-          (renameType (liftRenaming renaming) body)
+        .existential (renameType rho domain)
+          (renameType (liftRenaming rho) body)
     | .propositionalEquality carrier left right =>
-        .propositionalEquality (renameType renaming carrier)
-          (renameExpr renaming left) (renameExpr renaming right)
+        .propositionalEquality (renameType rho carrier)
+          (renameExpr rho left) (renameExpr rho right)
     | .dynamicType => .dynamicType
     | .descriptorType => .descriptorType
     | .evidenceType subject target =>
-        .evidenceType (renameExpr renaming subject) (renameType renaming target)
+        .evidenceType (renameExpr rho subject) (renameType rho target)
 
   /-- Rename every free local variable in a term expression. -/
-  def renameExpr {n m : Nat} (renaming : Fin n → Fin m) :
+  def renameExpr {n m : Nat} (rho : Fin n → Fin m) :
       Expr n → Expr m
-    | .variable index => .variable (renaming index)
+    | .variable index => .variable (rho index)
     | .global name => .global name
     | .lambda hint domain body =>
-        .lambda hint (renameType renaming domain)
-          (renameExpr (liftRenaming renaming) body)
+        .lambda hint (renameType rho domain)
+          (renameExpr (liftRenaming rho) body)
     | .application function argument =>
-        .application (renameExpr renaming function) (renameExpr renaming argument)
+        .application (renameExpr rho function) (renameExpr rho argument)
     | .letIn hint value body =>
-        .letIn hint (renameExpr renaming value)
-          (renameExpr (liftRenaming renaming) body)
+        .letIn hint (renameExpr rho value)
+          (renameExpr (liftRenaming rho) body)
     | .pair first second =>
-        .pair (renameExpr renaming first) (renameExpr renaming second)
-    | .firstProjection pair => .firstProjection (renameExpr renaming pair)
-    | .secondProjection pair => .secondProjection (renameExpr renaming pair)
-    | .reflexivity value => .reflexivity (renameExpr renaming value)
+        .pair (renameExpr rho first) (renameExpr rho second)
+    | .firstProjection pair => .firstProjection (renameExpr rho pair)
+    | .secondProjection pair => .secondProjection (renameExpr rho pair)
+    | .reflexivity value => .reflexivity (renameExpr rho value)
     | .identityElim motive base left right witness =>
         .identityElim
           (renameType
-            (liftRenaming (liftRenaming (liftRenaming renaming))) motive)
-          (renameExpr (liftRenaming renaming) base)
-          (renameExpr renaming left) (renameExpr renaming right)
-          (renameExpr renaming witness)
+            (liftRenaming (liftRenaming (liftRenaming rho))) motive)
+          (renameExpr (liftRenaming rho) base)
+          (renameExpr rho left) (renameExpr rho right)
+          (renameExpr rho witness)
     | .trueLiteral => .trueLiteral
     | .falseLiteral => .falseLiteral
     | .conditional condition yesBranch noBranch =>
-        .conditional (renameExpr renaming condition)
-          (renameExpr renaming yesBranch) (renameExpr renaming noBranch)
+        .conditional (renameExpr rho condition)
+          (renameExpr rho yesBranch) (renameExpr rho noBranch)
     | .integerLiteral value => .integerLiteral value
     | .integerAddition left right =>
-        .integerAddition (renameExpr renaming left) (renameExpr renaming right)
+        .integerAddition (renameExpr rho left) (renameExpr rho right)
     | .dynamicPack declaredType value =>
-        .dynamicPack (renameType renaming declaredType) (renameExpr renaming value)
-    | .descriptorOf value => .descriptorOf (renameExpr renaming value)
+        .dynamicPack (renameType rho declaredType) (renameExpr rho value)
+    | .descriptorOf value => .descriptorOf (renameExpr rho value)
     | .dynamicTypeTest value target =>
-        .dynamicTypeTest (renameExpr renaming value) (renameType renaming target)
+        .dynamicTypeTest (renameExpr rho value) (renameType rho target)
     | .exactBuiltinTypeTest value target =>
-        .exactBuiltinTypeTest (renameExpr renaming value) target
+        .exactBuiltinTypeTest (renameExpr rho value) target
     | .dynamicCast value target =>
-        .dynamicCast (renameExpr renaming value) (renameType renaming target)
+        .dynamicCast (renameExpr rho value) (renameType rho target)
     | .evidenceToken subject target descriptor =>
-        .evidenceToken (renameExpr renaming subject)
-          (renameType renaming target) (renameExpr renaming descriptor)
-    | .raise exception => .raise (renameExpr renaming exception)
+        .evidenceToken (renameExpr rho subject)
+          (renameType rho target) (renameExpr rho descriptor)
+    | .raise exception => .raise (renameExpr rho exception)
 end
 
 /-- Lift a term substitution under one binder. -/
@@ -341,11 +341,11 @@ mutual
     | .raise exception => .raise (substituteExpr substitution exception)
 end
 
-/-- Standard weakening renaming from depth n to depth n+1. -/
+/-- Standard weakening rho from depth n to depth n+1. -/
 def weakenType {n : Nat} (type : TypeExpr n) : TypeExpr (n + 1) :=
   renameType (fun index => Fin.succ index) type
 
-/-- Standard weakening renaming from depth n to depth n+1. -/
+/-- Standard weakening rho from depth n to depth n+1. -/
 def weakenExpr {n : Nat} (term : Expr n) : Expr (n + 1) :=
   renameExpr (fun index => Fin.succ index) term
 
