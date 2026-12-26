@@ -1,7 +1,7 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  

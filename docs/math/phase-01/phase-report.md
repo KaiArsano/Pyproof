@@ -10,13 +10,13 @@
 | Phase | Stage I / Phase 01 — Unified syntax and judgments |
 | Base commit | f4169d5b2416815ba300151916c67b67a80d2563 |
 | Working branch | research/phase01-unified-judgments-2026-12 |
-| Review PR | Assigned after branch publication |
+| Review PR | [#8 — Stage I Phase 01: unified syntax and structural judgments](https://github.com/KaiArsano/Pyproof/pull/8) |
 
 ## 1. Executive disposition
 
 The Phase 01 deliverables have been prepared for review: one mutually scoped syntax for type expressions and terms; typed local contexts and de Bruijn lookup; declaration and global-environment formation; a common judgment catalogue for typing, conversion, propositions, evaluation, dynamic compatibility, runtime refinement, evidence validity, and refined typing; structural inference rules; Python source-lowering requirements; and a pinned Lean 4.37.0 research formalization.
 
-**Disposition: Phase 01 specification and structural proof artifacts prepared; formal phase acceptance is pending.** This report does not claim independent verification or maintainer approval. The Lean kernel build is evidence that the declarations and listed structural theorems type-check under the pinned toolchain, not evidence that later-phase inference rules are sound.
+**Disposition: Phase 01 specification and structural proof artifacts prepared; formal phase acceptance is pending.** This report does not claim independent verification or maintainer approval. A successful Lean kernel build will be evidence that the declarations and listed structural theorems type-check under the pinned toolchain, not evidence that later-phase inference rules are sound.
 
 ## 2. Baseline and Phase 00 dependency
 
@@ -39,7 +39,7 @@ The hosted CPython 3.15.3 pilot and its finite test evidence remain limited to t
 
 ### USDT-M001 — Syntax, contexts, declarations, and judgments are well formed
 
-**Assessment: achieved at the Phase 01 structural/specification boundary; review pending.**
+**Assessment: formal definitions and structural formation statements supplied; compiler verification pending.**
 
 The syntax is indexed by context depth, and each local variable occurrence is a finite index into that depth. Binder bodies and dependent motives have explicit scope indices. The formalization provides one context type, one declaration language, and one common judgment-family interface. Well-formed typing and proof judgments package a well-formed global environment, a well-formed local context, result-type formation, and the relevant typing premises.
 
@@ -47,13 +47,13 @@ Boundary: JudgmentFamily predicates are interfaces. Their complete calculus infe
 
 ### USDT-M024 — Context extension, declaration formation, and environment well-formedness are preserved
 
-**Assessment: conditional structural lemmas provided; review pending.**
+**Assessment: conditional structural lemmas supplied; compiler verification and review pending.**
 
-The Lean artifact proves:
-- context extension preserves ContextWellFormed when the new type is formed in the preceding context and its sort is well formed;
-- lookup of an existing variable is weakened when a binder is appended;
+The Lean source contains theorem declarations for:
+- context extension preserving ContextWellFormed when the new type is formed in the preceding context and its sort is well formed;
+- lookup of an existing variable being weakened when a binder is appended;
 - definition and theorem declarations are well formed from their type-formation and body/proof-typing premises;
-- extending a well-formed global environment with a fresh, well-formed declaration preserves environment well-formedness.
+- extending a well-formed global environment with a fresh, well-formed declaration preserving environment well-formedness.
 
 Boundary: these are conditional structural theorems. They do not prove the type-formation or typing premises, substitution preservation, or semantic soundness of later rule families.
 
@@ -68,7 +68,7 @@ Reproduce locally with:
 
 The pinned workflow rejects sorry/admit tokens in the Lean source and reports axiom dependencies for the named Phase 01 theorems.
 
-At report creation time, remote CI for this pull request has not yet run. A successful future CI run will establish compilation under Lean 4.37.0 only. It will not independently review the mathematics, establish the correctness of the intended USDT calculus, or satisfy maintainer acceptance.
+Initial exact-head CI run #51907122835 failed before Lean installation because the pinned elan bootstrap URL returned HTTP 503. This was a download/infrastructure failure, not a Lean diagnostic. The workflow now retries transient download failures. Compilation of the formalization remains unverified until the updated exact-head workflow succeeds. Even a successful build will not independently review the mathematics, establish the correctness of the intended USDT calculus, or satisfy maintainer acceptance.
 
 The authoring agent performed an internal consistency pass against the current plan, Phase Acceptance Criteria, proof register, open questions, Phase 00 scope, root agent instructions, and the USDT Theory/Formal Proof agent profiles. This is **not independent verification** because the authoring agent produced the formalization.
 
