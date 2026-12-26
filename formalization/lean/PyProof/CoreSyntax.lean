@@ -526,6 +526,21 @@ structure JudgmentFamily where
     Expr n → Expr n → TypeExpr n → Prop
   refinedTyping : ∀ {n : Nat}, GlobalEnv → Context n →
     Expr n → Expr n → TypeExpr n → Prop
+  /-- Global type names are formed by lookup in the shared declaration environment. -/
+  globalTypeFormation :
+    ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
+      (name : Name) (sort : UniverseSort),
+      TypeNameLookup environment name sort →
+      sortWellFormed sort ∧
+        typeFormation environment context (TypeExpr.global name) sort
+  /-- A global term has the closed type recorded by term-name lookup. -/
+  globalTermTyping :
+    ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
+      (name : Name) (type : TypeExpr 0) (declaredIn : GlobalEnv),
+      TermNameLookup environment name type declaredIn →
+      (∃ sort, sortWellFormed sort ∧
+        typeFormation environment context (weakenClosedType type) sort) →
+      typing environment context (Expr.global name) (weakenClosedType type)
 
 /-- A proof is an ordinarily typed term whose type is recognized as a proposition. -/
 def ProofJudgment (J : JudgmentFamily) (environment : GlobalEnv)
@@ -648,38 +663,12 @@ theorem termNameLookupTypeWellFormed
       | extend hPrior _ _ => exact ih hPrior
 
 /--
-The global lookup rule bundle connects declaration lookup to the shared
-formation and typing judgments. For a non-empty local context, term-name
-typing requires formation of the weakened closed declaration type; deriving
-that premise uniformly is part of the later weakening obligation.
+Global-name formation and typing are mandatory fields of JudgmentFamily above.
+They therefore cannot be omitted from a concrete instance of the unified
+judgment interface. The term rule explicitly retains formation of the weakened
+closed declared type as a premise; M017 remains necessary to derive that premise
+uniformly for arbitrary contexts.
 -/
-structure GlobalLookupRules (J : JudgmentFamily) where
-  typeNameFormation :
-    ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
-      (name : Name) (sort : UniverseSort),
-      EnvironmentWellFormed J environment →
-      ContextWellFormed J environment context →
-      TypeNameLookup environment name sort →
-      J.sortWellFormed sort ∧
-        J.typeFormation environment context (TypeExpr.global name) sort
-  termNameTypeFormation :
-    ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
-      (name : Name) (type : TypeExpr 0) (declaredIn : GlobalEnv),
-      EnvironmentWellFormed J environment →
-      ContextWellFormed J environment context →
-      TermNameLookup environment name type declaredIn →
-      ∃ sort, J.sortWellFormed sort ∧
-        J.typeFormation environment context (weakenClosedType type) sort
-  termNameTyping :
-    ∀ {n : Nat} (environment : GlobalEnv) (context : Context n)
-      (name : Name) (type : TypeExpr 0) (declaredIn : GlobalEnv),
-      EnvironmentWellFormed J environment →
-      ContextWellFormed J environment context →
-      TermNameLookup environment name type declaredIn →
-      (∃ sort, J.sortWellFormed sort ∧
-        J.typeFormation environment context (weakenClosedType type) sort) →
-      J.typing environment context (Expr.global name) (weakenClosedType type)
-
 /-- A type-formation judgment carries checked environment and context premises. -/
 def WellFormedTypeFormationJudgment (J : JudgmentFamily) (environment : GlobalEnv)
     {n : Nat} (context : Context n) (type : TypeExpr n) : Prop :=
