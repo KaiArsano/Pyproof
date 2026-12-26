@@ -1,0 +1,54 @@
+name: Phase 01 formalization
+
+on:
+  pull_request:
+    paths:
+      - "docs/math/**"
+      - "docs/plans/phase-01-todo.md"
+      - "formalization/lean/**"
+      - ".github/workflows/phase01-formalization.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4.37.0 structural formalization
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: formalization/lean
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pinned elan bootstrap
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSLo "$RUNNER_TEMP/elan-init.sh" \
+            "https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify pinned toolchain
+        run: |
+          lean --version
+          lake --version
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.37.0"
+
+      - name: Reject unfinished proof placeholders
+        run: |
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' PyProof; then
+            echo "Unfinished proof placeholder found."
+            exit 1
+          fi
+
+      - name: Build the formalization
+        run: lake build
+
+      - name: Print axiom dependencies
+        run: lake env lean PyProof.lean

@@ -1,12 +1,12 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
 **Created:** 2026-12-12  
-**Updated:** 2026-12-14
+**Updated:** 2026-12-26
 
 ## 1. Purpose
 
@@ -30,7 +30,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 
 | ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
 |---|---|---:|---|---|---|---|
-| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal definitions and formation proof | TBD | Not started |
+| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal definitions and formation proof | Phase 01 structural formalization on research/phase01-unified-judgments-2026-12; reviewer pending | In progress |
 | USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
 | USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
 | USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
@@ -53,7 +53,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
 | USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
 | USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
-| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | TBD | Not started |
+| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Phase 01 structural formalization on research/phase01-unified-judgments-2026-12; reviewer pending | In progress |
 
 Rows M017–M024 are separate theorem-level obligations, not optional restatements. Additional lemmas discovered from the inference-rule inventory must receive new IDs.
 
@@ -120,3 +120,8 @@ Every axiom, postulate, trusted external theorem, native contract, runtime oracl
 ## 9. Register change control
 
 A new claim receives a stable ID. Existing IDs are not reused. Corrections to statements or dependencies must be recorded with rationale. A superseded claim remains traceable to its replacement. A phase cannot be accepted while a mandatory row is omitted from its gate or silently grouped under a vague summary.
+
+
+## 10. Phase 01 register update (2026-12-26)
+
+The Phase 01 branch adds a Lean 4.37.0 research formalization for the shared scoped syntax, judgment interfaces, context/declaration/environment well-formedness, and conditional structural lemmas for USDT-M001 and USDT-M024. These rows remain **In progress** pending exact-head CI reproduction and mathematical review. This update does not mark M001 or M024 as accepted or independently reviewed. The proof artifact does not discharge USDT-M017 or USDT-M018; defining renaming/substitution functions is not a preservation proof.

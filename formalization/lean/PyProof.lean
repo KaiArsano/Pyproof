@@ -1,0 +1,13 @@
+import PyProof.CoreSyntax
+
+#print axioms PyProof.CoreSyntax.usdtM001_typingJudgmentIsWellFormed
+#print axioms PyProof.CoreSyntax.usdtM001_proofJudgmentIsWellFormed
+#print axioms PyProof.CoreSyntax.usdtM024_contextExtensionPreservesWF
+#print axioms PyProof.CoreSyntax.usdtM024_contextLookupWeakening
+#print axioms PyProof.CoreSyntax.usdtM024_typeParameterFormation
+#print axioms PyProof.CoreSyntax.usdtM024_typeDefinitionFormation
+#print axioms PyProof.CoreSyntax.usdtM024_termParameterFormation
+#print axioms PyProof.CoreSyntax.usdtM024_definitionDeclarationFormation
+#print axioms PyProof.CoreSyntax.usdtM024_assumptionFormation
+#print axioms PyProof.CoreSyntax.usdtM024_theoremDeclarationFormation
+#print axioms PyProof.CoreSyntax.usdtM024_environmentExtensionPreservesWF
