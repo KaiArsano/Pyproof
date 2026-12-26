@@ -662,7 +662,7 @@ theorem termNameLookupTypeWellFormed
       cases hEnvironment with
       | extend hPrior _ _ => exact ih hPrior
 
-/--
+/-
 Global-name formation and typing are mandatory fields of JudgmentFamily above.
 They therefore cannot be omitted from a concrete instance of the unified
 judgment interface. The term rule explicitly retains formation of the weakened

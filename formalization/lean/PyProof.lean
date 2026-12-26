@@ -1,5 +1,8 @@
 import PyProof.CoreSyntax
 
+#print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
+#print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
+
 #print axioms PyProof.CoreSyntax.usdtM001_typingJudgmentIsWellFormed
 #print axioms PyProof.CoreSyntax.usdtM001_proofJudgmentIsWellFormed
 #print axioms PyProof.CoreSyntax.usdtM024_contextExtensionPreservesWF
