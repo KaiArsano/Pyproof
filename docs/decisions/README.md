@@ -24,6 +24,11 @@ The document lifecycle follows the GFS: Draft → In Review → Approved → Sup
 
 An ADR records a decision; it does not replace the detailed specification that governs the resulting behavior. A Draft ADR with Pending disposition is a proposal, not an approved decision.
 
-## 4. Template
+## 4. Current decisions and proposals
+
+- [ADR-PYP-001 — Kernel assurance target](ADR-PYP-001-kernel-assurance.md)
+- [ADR-PYP-002 — Gradual typing policy](ADR-PYP-002-graduality-policy.md) — In Review; decision disposition Pending.
+
+## 5. Template
 
 Use [ADR Template](ADR-template.md).

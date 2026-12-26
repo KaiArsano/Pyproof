@@ -1,17 +1,19 @@
 # PyProof Phase Acceptance Criteria
 
 **Document ID:** PLAN-PYP-ACCEPT-001  
-**Version:** 0.2.0  
-**Status:** Draft  
+**Version:** 0.3.0  
+**Status:** In Review  
 **Owner:** Project Maintainer  
 **Approver:** Project Maintainer  
 **Scope:** Entry, exit, evidence, and approval criteria for the PyProof mathematical and engineering phases  
 **Created:** 2026-12-12  
-**Updated:** 2026-12-14
+**Updated:** 2026-12-25
 
 ## 1. Purpose
 
 This document makes phase completion auditable. A phase is not complete because its planned files exist or CI is green. Its required results, evidence, dependencies, independent review, and open obligations must be examined.
+
+**Governance status:** This revision is In Review, not Approved. The Project Maintainer must approve or reject this criteria revision before it is treated as formally approved project governance.
 
 ## 2. Common acceptance rules
 
@@ -32,7 +34,7 @@ A conditional acceptance must list each open obligation, an accountable owner, t
 
 | Phase | Required accepted entry foundation | Required exit evidence |
 |---|---|---|
-| 00 Requirements and prior art | Project direction recorded; no prior phase required | Requirements; glossary; Python 3.15 / CPython 3.15.3 baseline proposal and initial subset; coverage matrix including concurrency/free-threading exclusions; prior-art review; risk/open-question registers; graduality trade-off analysis; first disposable pilot report |
+| 00 Requirements and prior art | Project direction recorded; no prior phase required | Phase 00 scope/requirements; Python Language Reference 3.15.3 and CPython 3.15.3 source snapshot pinned to a tag/commit/checksum; exact reference build tuple and target-version pilot run; initial source subset and complete coverage matrix; graduality/dependent-universe trade-off analysis and a maintainer-reviewable decision record for material Phase 00 choices; abstract-level prior-art review with full-text limitations disclosed; glossary, risk/open-question registers, traceability, pilot report, and Phase 00 completion report. An eligible external independent review may be sought as a **non-gating assurance follow-up**, but is not an additional Phase 00 exit condition under this draft. |
 | 01 Syntax and judgments | Phase 00 reviewed | Complete grammar, unified judgments, binding/context rules, and theorem/proof-artifact plan; no incompatible STT/DTT/dynamic subsystems |
 | 02 DTT foundation | Phase 01 accepted | Π, Σ, identity, universe hierarchy, universe formation/cumulativity/impredicativity policy, inductives, formation/computation rules, and required universe/admissibility results |
 | 03 STT integration | Phases 01–02 accepted | Exact STT/HOL source fragment; Boolean/proposition relationship; quantifiers/connectives/equality/extensionality/classical policy; embedding; typing/derivation preservation; conservativity proof or explicit limitation/counter-result |

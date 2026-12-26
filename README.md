@@ -30,6 +30,12 @@ Project documentation follows the Software Development Specification Framework (
 - [Team Coordination Specification](docs/team-coordination-specification/README.md)
 - [Mathematical Work Plan](docs/plans/mathematical-work-plan.md)
 - [Phase Acceptance Criteria](docs/plans/phase-acceptance-criteria.md)
+- [Stage I Phase 00 TODO](docs/plans/phase-00-todo.md)
+- [Phase 00 Requirements and Python Scope](docs/research/phase-00-requirements-and-scope.md)
+- [Phase 00 Prior-Art Review](docs/research/phase-00-prior-art-review.md)
+- [Phase 00 Pilot Report](docs/research/phase-00-pilot-report.md)
+- [Phase 00 Completion Report](docs/research/phase-00-report.md)
+- [ADR-PYP-002 — Gradual Typing Policy (Pending)](docs/decisions/ADR-PYP-002-graduality-policy.md)
 - [Traceability and Integration](docs/governance/traceability-and-integration.md)
 
 ## Governing principles

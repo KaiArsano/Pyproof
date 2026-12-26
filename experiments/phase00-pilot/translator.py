@@ -10,6 +10,11 @@ from pathlib import Path
 from typing import Any
 
 FORMAT = "pyproof-phase00-certificate-v1"
+ASSUMPTIONS = [
+    "x : Dyn",
+    "the names type, int, and TypeError resolve through function-global/builtins lookup to the standard builtins; none is shadowed",
+    "the builtins namespace is unmodified, and integer addition completes without resource exhaustion or external interruption",
+]
 
 
 class UnsupportedSubset(ValueError):
@@ -93,18 +98,15 @@ def validate_subset(source: str) -> None:
 
 
 def translate(source: str) -> dict[str, Any]:
-    """Emit a candidate derivation record. This is not a formal proof."""
+    """Emit a conditional candidate derivation record, not a formal proof."""
     validate_subset(source)
     digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
     return {
         "format": FORMAT,
         "source_sha256": digest,
         "function": "increment",
-        "assumptions": [
-            "x : Dyn",
-            "the builtins type, int, and TypeError are the standard unmodified builtins",
-        ],
-        "conclusion": "increment : Dyn -> Int ! TypeError",
+        "assumptions": ASSUMPTIONS,
+        "conclusion": "increment : Dyn -> Int ! TypeError (under the stated environment and resource assumptions)",
         "steps": [
             {
                 "rule": "DYN-EXACT-INT-TEST",
@@ -127,7 +129,7 @@ def translate(source: str) -> dict[str, Any]:
                 "conclusion": "raises TypeError",
             },
         ],
-        "scope_note": "candidate derivation for the Phase 00 pilot subset only; not a USDT proof object",
+        "scope_note": "conditional candidate derivation for the Phase 00 pilot subset only; not a USDT proof object",
     }
 
 

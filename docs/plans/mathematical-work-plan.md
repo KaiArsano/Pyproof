@@ -3,18 +3,20 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-MATH-001 |
-| Version | 0.1.0 |
-| Status | Draft |
+| Version | 0.3.0 |
+| Status | In Review |
 | Owner | Project Maintainer |
 | Contributors | Theory, semantics, kernel, and Python integration contributors |
 | Approver | Project Maintainer |
 | Scope | Mathematical research and validation programme for USDT and PyProof |
 | Created | 2026-12-12 |
-| Updated | 2026-12-12 |
+| Updated | 2026-12-25 |
 
 ## 1. Purpose
 
 This plan defines the mathematical work required to create USDT and the later verification foundations of PyProof. It specifies what each phase must establish, what it must not assume or do prematurely, its outputs, and its dependencies.
+
+**Governance status:** This revision is In Review, not Approved. The Project Maintainer must approve or reject this plan revision before it is treated as formally approved project governance.
 
 ## 2. Foundational project direction
 
@@ -72,13 +74,13 @@ Python requirements constrain Stage I even though the Python frontend and packag
 - Exact intended meaning and scope of STT, DTT, and first-class dynamic typing.
 - A clear distinction between dynamic typing and gradual typing. Dynamic typing is mandatory; gradual typing is not presumed mandatory until an explicit research decision is recorded.
 - A trade-off analysis for the interaction among dependent products/universes, normalization, decidability, and any proposed gradual guarantees. The analysis must identify which property is required, restricted, optional, or left open; incompatible properties must not all be promised without a theorem.
-- Initial Python semantic target: Python Language Reference 3.15 and CPython 3.15.3 as the reference implementation snapshot, subject to approval at the Phase 00 gate. See [Python documentation by version](https://www.python.org/doc/versions/) and [Python 3.15.3 release](https://www.python.org/downloads/release/python-3153/). Record the build configuration and patch-update policy.
+- Initial Python semantic target: Python Language Reference 3.15.3 and CPython 3.15.3. Pin the release tag, peeled source commit, and official source archive checksum; record the exact reference build tuple, GIL mode, and patch-update policy. The pinned source and the still-open build/reproduction obligations are recorded in [Phase 00 Requirements and Scope](../research/phase-00-requirements-and-scope.md).
 - Initial Python subset for the first feasibility slice: plain function definitions; local bindings; integer literals; exact built-in integer type guards; integer addition; conditional branches; returns; and an explicitly modeled exception outcome.
-- An explicit initial coverage matrix. Mutation, aliasing, descriptors, reflective/metaprogramming behavior, custom operator dispatch, native extensions, generators, asynchronous execution, OS-thread interleavings, and free-threaded execution must each be marked supported, contracted, or unmodeled. They are not silently included by naming Python 3.15 as the target.
-- A prior-art review covering gradual/dependent type theory, higher-order logic with dependent types, dynamic semantics, object calculi, effects, Python formal semantics, and Python verifiers such as Nagini, ESBMC-Python, and VeriPy. Use the [Prior-Art Scope](../research/prior-art.md) as the initial index.
+- A versioned initial coverage matrix classifying the narrow pilot constructs and each named exclusion as pilot-supported, contracted, or unmodeled. Mutation, aliasing, descriptors, reflection/metaprogramming, custom operator dispatch, native extensions, generators, async, OS-thread interleavings, GIL-enabled threaded programs, and free-threaded execution must not be silently included. See [Phase 00 Requirements and Scope](../research/phase-00-requirements-and-scope.md).
+- An initial prior-art and literature review covering gradual/dependent type theory, HOL/DTT integration, dynamic typing and refinement, object/effect calculi, formal Python semantics, and Python verification systems including Nagini, ESBMC-Python, VeriPy, PyVeritas, and PyFlow. The review must disclose abstract-only source review and is not a novelty claim. See [Phase 00 Prior-Art Review](../research/phase-00-prior-art-review.md) and the [Prior-Art Scope](../research/prior-art.md).
 - Research deliverables for the exact STT source fragment, proposition/Boolean distinction, quantifiers, equality, extensionality, classical principles, universe hierarchy, cumulativity, and impredicativity. Final embeddings must wait for these choices.
-- The disposable end-to-end feasibility pilot in [Initial Milestones](milestones.md). It is experimental and must not become product kernel code by default.
-- A [Glossary](../research/glossary.md), [Open-Question Register](../research/open-questions.md), [Risk Register](../research/risk-register.md), [Prior-Art Scope](../research/prior-art.md), requirements-to-evidence map, and literature review method.
+- The disposable end-to-end feasibility pilot in [Initial Milestones](milestones.md), including its source/environment assumptions, reproduced commands, result record, and explicit product/TCB exclusion. See [Phase 00 Pilot Report](../research/phase-00-pilot-report.md). It is experimental and must not become product kernel code by default.
+- A [Glossary](../research/glossary.md), [Open-Question Register](../research/open-questions.md), [Risk Register](../research/risk-register.md), [Prior-Art Scope](../research/prior-art.md), [requirements-to-evidence map](../research/phase-00-requirements-and-scope.md), and literature review method.
 
 ### Must not
 
@@ -92,7 +94,7 @@ Python requirements constrain Stage I even though the Python frontend and packag
 
 ### Outputs
 
-USDT requirements, the Python semantic target and coverage matrix, terminology, prior-art review, open questions, assumptions, risks, pilot report, and Phase 00 decision.
+USDT requirements and mathematical framing; Python 3.15.3 / CPython 3.15.3 source snapshot and build/reproduction record; initial coverage matrix; terminology; prior-art review; open questions; assumptions; risks; pilot evidence report; requirement-to-evidence map; and a Phase 00 completion report and decision. The authoritative work tracker is [Phase 00 TODO](phase-00-todo.md).
 
 ## 6. Phase 01 — Unified syntax and judgments
 
@@ -303,7 +305,7 @@ USDT metatheory, theorem-by-theorem dependency map, proof artifacts checked unde
 
 ### Must establish
 
-- Initial semantic baseline from Phase 00: Python Language Reference 3.15 and CPython 3.15.3 reference snapshot, with the exact build/configuration and update policy recorded.
+- Initial semantic baseline from Phase 00: Python Language Reference 3.15.3 and CPython 3.15.3 source snapshot, with the reference build tuple, GIL mode, and patch-update policy recorded in [Phase 00 Requirements and Scope](../research/phase-00-requirements-and-scope.md).
 - A coverage catalogue distinguishing language-defined behaviour, CPython-specific behaviour, platform/build behaviour, and native-extension contracts.
 - For every claimed supported behaviour: source syntax and evaluation rules; name binding and identity; runtime types; attributes/descriptors and dynamic lookup; classes, inheritance, and method resolution; operator dispatch; state and aliasing; exceptions and control flow; generators and async computation where included; reflection; native/third-party boundaries.
 - Explicit classification of concurrency, thread scheduling, GIL-enabled shared state, and free-threaded execution. The initial slice excludes concurrent interleavings and free-threaded execution; later support requires a separate semantic model and proofs.
@@ -486,7 +488,7 @@ The phase numbers remain 00–13. The following gates govern which work may be t
 
 | Phase | Required accepted foundation before final acceptance |
 |---|---|
-| 00 | Requirements, Python baseline, coverage classification, initial prior-art scope, open questions, risks, glossary, and pilot report |
+| 00 | Phase 00 requirements and scope; proposed Python Language Reference 3.15 / CPython 3.15.3 source snapshot pinned by tag, commit, and archive checksum; recorded hosted reference build profile and target-version pilot evidence; versioned coverage matrix; graduality/dependent-universe trade-off analysis and a maintainer-reviewable decision record; prior-art review with evidence limits; open questions, assumptions, risks, glossary, requirements-to-evidence traceability, pilot report, and Phase 00 completion report |
 | 01 | Phase 00 |
 | 02 | Phase 01; universe design questions resolved sufficiently for the declared fragment |
 | 03 | Phases 01–02; exact STT/HOL source fragment and logical policy specified |
