@@ -11,6 +11,7 @@
 | Base commit | f4169d5b2416815ba300151916c67b67a80d2563 |
 | Working branch | research/phase01-unified-judgments-2026-12 |
 | Formalization commit | 81c3fe70cab0c504935b59e7f6b0f82872012f06 |
+| Final PR head | 2676fe39fb598af1d66083bcdd13a779ec6bcc1d |
 | Review PR | [#8 — Stage I Phase 01: unified syntax and structural judgments](https://github.com/KaiArsano/Pyproof/pull/8) |
 
 ## 1. Executive disposition
@@ -69,13 +70,13 @@ Reproduce locally with:
     lake build
     lake env lean PyProof.lean
 
-The corrected formalization passed the exact-head checks on commit `81c3fe70cab0c504935b59e7f6b0f82872012f06`:
+The corrected Lean source compiled on formalization commit `81c3fe70cab0c504935b59e7f6b0f82872012f06`. After synchronizing the specification and gate documents, all checks passed again on the final PR head `2676fe39fb598af1d66083bcdd13a779ec6bcc1d`:
 
 | Check | Result | Run |
 |---|---|---|
-| Lean 4.37.0 structural formalization (`lake build` and `lake env lean PyProof.lean`) | Success | [#51919560958](https://github.com/KaiArsano/Pyproof/actions/runs/51919560958) |
-| Documentation validation | Success | [#51919560964](https://github.com/KaiArsano/Pyproof/actions/runs/51919560964) |
-| PR inventory and evidence audit | Success | [#51919560966](https://github.com/KaiArsano/Pyproof/actions/runs/51919560966) |
+| Lean 4.37.0 structural formalization (`lake build` and `lake env lean PyProof.lean`) | Success | [#51919878998](https://github.com/KaiArsano/Pyproof/actions/runs/51919878998) |
+| Documentation validation | Success | [#51919879092](https://github.com/KaiArsano/Pyproof/actions/runs/51919879092) |
+| PR inventory and evidence audit | Success | [#51919879056](https://github.com/KaiArsano/Pyproof/actions/runs/51919879056) |
 
 The Lean job used Lean 4.37.0 with Lean core/Std only and no Mathlib dependency. The axiom report for the named theorems was:
 

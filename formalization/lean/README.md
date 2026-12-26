@@ -56,9 +56,9 @@ The corrected source compiled on commit \`81c3fe70cab0c504935b59e7f6b0f82872012f
 
 No project-specific axioms or unfinished proof placeholders are declared. Lean's built-in dependencies remain part of the trust record; these theorems are not described as axiom-free.
 
-The final exact-head CI runs were:
-- Lean formalization: [run #51919560958](https://github.com/KaiArsano/Pyproof/actions/runs/51919560958) — success.
-- Documentation validation: [run #51919560964](https://github.com/KaiArsano/Pyproof/actions/runs/51919560964) — success.
-- PR inventory and evidence audit: [run #51919560966](https://github.com/KaiArsano/Pyproof/actions/runs/51919560966) — success.
+The final PR-head CI runs were:
+- Lean formalization: [run #51919878998](https://github.com/KaiArsano/Pyproof/actions/runs/51919878998) — success.
+- Documentation validation: [run #51919879092](https://github.com/KaiArsano/Pyproof/actions/runs/51919879092) — success.
+- PR inventory and evidence audit: [run #51919879056](https://github.com/KaiArsano/Pyproof/actions/runs/51919879056) — success.
 
 These results verify compilation and repository checks. They do not constitute the second independent mathematical review, full calculus soundness, or maintainer acceptance.

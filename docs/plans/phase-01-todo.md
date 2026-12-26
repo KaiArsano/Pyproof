@@ -26,7 +26,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Restrict RuntimeResult.value to a proof-carrying Value with a SyntacticValue witness.
 - [x] Add Phase 01 theorem and gate report with explicit claim boundaries.
 - [x] Add pinned Lean 4.37.0 research formalization and pull-request validation workflow.
-- [x] Run the corrected Phase 01 workflow on the exact pull-request head; Lean 4.37.0 build, expanded axiom report, documentation validation, and PR audit all passed on commit `81c3fe70cab0c504935b59e7f6b0f82872012f06`.
+- [x] Run the corrected Phase 01 workflow on the exact pull-request head; Lean 4.37.0 build, expanded axiom report, documentation validation, and PR audit all passed on final PR head `2676fe39fb598af1d66083bcdd13a779ec6bcc1d` (Lean run #51919878998; docs run #51919879092; PR audit #51919879056).
 - [ ] Obtain a second independent mathematical review of the corrected exact PR head; the supplied review applies to the earlier commit.
 - [ ] Reconcile the Phase 00 disposition currently recorded as pending in the repository.
 - [ ] Record maintainer approval/rejection of applicable plan/criteria revisions and the Phase 01 gate report.
