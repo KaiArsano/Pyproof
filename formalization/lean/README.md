@@ -26,3 +26,31 @@ The JudgmentFamily structure gives shared signatures for type formation, typing,
 No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed.
 
 Lean is a research checker for this Phase 01 artifact only. It is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
+
+
+## Exact-head verification and axiom dependencies
+
+The Phase 01 formalization compiled on commit \`89f42a336aa361131e59fb0990c2967e32a0bf2d\` using Lean 4.37.0 (Lean core/Std only; no Mathlib). The exact-head workflow also ran the unfinished-proof-placeholder guard and printed the axiom report.
+
+| Theorem | Lean-reported dependencies |
+|---|---|
+| \`usdtM001_typingJudgmentIsWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM001_proofJudgmentIsWellFormed\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_contextExtensionPreservesWF\` | None reported |
+| \`usdtM024_contextLookupWeakening\` | \`propext\` |
+| \`usdtM024_typeParameterFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_typeDefinitionFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_termParameterFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_definitionDeclarationFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_assumptionFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_theoremDeclarationFormation\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+| \`usdtM024_environmentExtensionPreservesWF\` | \`propext\`, \`Classical.choice\`, \`Quot.sound\` |
+
+The source declares no project-specific axioms or proof placeholders. The built-in dependencies printed by Lean are not suppressed and must be included in any trust analysis. In particular, this is not an axiom-free result.
+
+The final CI runs were:
+- Lean formalization: [run #51907425438](https://github.com/KaiArsano/Pyproof/actions/runs/51907425438) — success.
+- Documentation validation: [run #51907425443](https://github.com/KaiArsano/Pyproof/actions/runs/51907425443) — success.
+- PR audit: [run #51907425416](https://github.com/KaiArsano/Pyproof/actions/runs/51907425416) — success.
+
+These results validate compilation and repository checks, not independent mathematical review, full calculus soundness, or maintainer acceptance.

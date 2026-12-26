@@ -24,7 +24,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Record the initial Python source-lowering boundary and exclusions.
 - [x] Add Phase 01 theorem and gate report with explicit claim boundaries.
 - [x] Add pinned Lean 4.37.0 research formalization and pull-request validation workflow.
-- [ ] Run the Phase 01 workflow on the exact pull-request head and resolve all failures.
+- [x] Run the Phase 01 workflow on the exact pull-request head; Lean 4.37.0 build/axiom report, documentation validation, and PR audit all passed on commit `89f42a336aa361131e59fb0990c2967e32a0bf2d`.
 - [ ] Obtain mathematical review by someone who did not author or materially generate the work.
 - [ ] Reconcile the Phase 00 disposition currently recorded as pending in the repository.
 - [ ] Record maintainer approval/rejection of applicable plan/criteria revisions and the Phase 01 gate report.
