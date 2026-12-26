@@ -1,12 +1,12 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.0  
+**Version:** 0.2.5  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
 **Created:** 2026-12-12  
-**Updated:** 2026-12-14
+**Updated:** 2026-12-26
 
 ## 1. Purpose
 
@@ -30,7 +30,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 
 | ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
 |---|---|---:|---|---|---|---|
-| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal definitions and formation proof | TBD | Not started |
+| USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Formal syntax, declaration lookup, mandatory judgment interfaces, and formation evidence | Lean 4.37.0; formalization commit 81c3fe70cab0c504935b59e7f6b0f82872012f06; final PR-head run #51919878998; second reviewer pending | Mechanized metatheory |
 | USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
 | USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
 | USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
@@ -53,7 +53,7 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
 | USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
 | USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
-| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | TBD | Not started |
+| USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Lean 4.37.0; commit 81c3fe70cab0c504935b59e7f6b0f82872012f06; run #51919560958; conditional structural scope; second reviewer pending | Mechanized metatheory |
 
 Rows M017–M024 are separate theorem-level obligations, not optional restatements. Additional lemmas discovered from the inference-rule inventory must receive new IDs.
 
@@ -120,3 +120,8 @@ Every axiom, postulate, trusted external theorem, native contract, runtime oracl
 ## 9. Register change control
 
 A new claim receives a stable ID. Existing IDs are not reused. Corrections to statements or dependencies must be recorded with rationale. A superseded claim remains traceable to its replacement. A phase cannot be accepted while a mandatory row is omitted from its gate or silently grouped under a vague summary.
+
+
+## 10. Phase 01 register update (2026-12-26)
+
+The independent review report identified a global declaration-lookup gap, an identity-eliminator carrier discrepancy, and an unrestricted RuntimeResult.value payload. The corrected PR head `81c3fe70cab0c504935b59e7f6b0f82872012f06` adds namespace-sensitive TypeNameLookup/TermNameLookup, tracks the declaration's preceding environment, requires globalTypeFormation/globalTermTyping fields in JudgmentFamily, clarifies the identity carrier as an inferred typing annotation, and makes RuntimeResult.value carry a proof-restricted Value. Exact-head CI passed on final PR head `2676fe39fb598af1d66083bcdd13a779ec6bcc1d`: Lean [#51919878998](https://github.com/KaiArsano/Pyproof/actions/runs/51919878998), documentation [#51919879092](https://github.com/KaiArsano/Pyproof/actions/runs/51919879092), and PR audit [#51919879056](https://github.com/KaiArsano/Pyproof/actions/runs/51919879056). The expanded axiom audit includes `typeNameLookupSortWellFormed` and `termNameLookupTypeWellFormed`; both report Lean built-in `propext`, `Classical.choice`, and `Quot.sound`. Existing M001/M024 results also compile; M024 context extension and lookup weakening report `propext`, while the declaration/environment formation results report `propext`, `Classical.choice`, and `Quot.sound`. No project-specific axioms or unfinished proof placeholders are declared. M001 and M024 are recorded as **Mechanized metatheory** only at this structural scope; second independent review, maintainer acceptance, and Phase 00 disposition remain pending. M017/M018 and the general weakening/substitution preservation theorems remain open.
