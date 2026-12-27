@@ -312,7 +312,7 @@ For a motive P under one Unit binder and a branch d:P[star/u]:
 
 \[
 \frac{
-  \Gamma,u:\mathsf{Unit}\vdash P:\mathsf{Type}_j
+  \Gamma,u:\mathsf{Unit}\vdash P:s_P
   \qquad
   \Gamma\vdash d:P[\star/u]
   \qquad
@@ -345,7 +345,7 @@ The dependent motive lives under one binder n:Nat. The successor branch lives un
 \[
 \frac{
 \begin{array}{c}
-\Gamma,n:\mathsf{Nat}\vdash P:\mathsf{Type}_j\\
+\Gamma,n:\mathsf{Nat}\vdash P:s_P\\
 \Gamma\vdash z:P[0_N/n]\\
 \Gamma,n:\mathsf{Nat},ih:P[n]\vdash s:P[\mathsf{succ}(n)/n]\\
 \Gamma\vdash k:\mathsf{Nat}
@@ -399,7 +399,7 @@ The motive binds one list. The cons branch binds, in order, head:A, tail:List A,
 \[
 \frac{
 \begin{array}{c}
-\Gamma,xs:\mathsf{List}(A)\vdash P:\mathsf{Type}_j\\
+\Gamma,xs:\mathsf{List}(A)\vdash P:s_P\\
 \Gamma\vdash z:P[\mathsf{nil}_A/xs]\\
 \Gamma,a:A,xs:\mathsf{List}(A),ih:P[xs]\vdash
 c:P[\mathsf{cons}_A(a,xs)/xs]\\
@@ -454,7 +454,7 @@ The motive binds n:Nat and then v:Vec A n; the newest motive variable is the vec
 \frac{
 \begin{array}{c}
 \Gamma,n:\mathsf{Nat},v:\mathsf{Vec}(A,n)\vdash
-P:\mathsf{Type}_j\\
+P:s_P\\
 \Gamma\vdash z:P[0_N,\mathsf{vnil}_A]\\
 \Gamma,n:\mathsf{Nat},a:A,xs:\mathsf{Vec}(A,n),
 ih:P[n,xs]\vdash
