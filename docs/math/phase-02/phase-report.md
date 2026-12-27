@@ -11,7 +11,7 @@
 | Baseline commit | 360c2cfc1eb1c6a93c38cf144d05645afcc09219 |
 | Working branch | research/phase02-dependent-foundation-2026-12 |
 | Formalization source | formalization/lean/PyProof/DependentCore.lean; Lean 4.37.0 |
-| Review PR | To be linked after creation |
+| Review PR | [#9 — Stage I Phase 02](https://github.com/KaiArsano/Pyproof/pull/9) |
 
 ## 1. Executive disposition
 
@@ -104,7 +104,25 @@ The module's claim boundaries are:
 - `TerminationCertificate`: well-foundedness evidence interface, not a general object-language recursion mechanism or normalization proof.
 - `weakenVariable`, `substituteNewestVariable`, and `substituteOlderVariable`: syntax equations, not weakening/substitution preservation for typing judgments.
 
-**Workflow status at report creation:** pending execution on the pull-request head. The final report revision must record the exact PR head, Lean workflow result, documentation validation, PR audit, and axiom output after those checks have run. A green build will establish reproducibility of these Lean declarations only, not mathematical acceptance.
+**Verified exact PR head:** `2134b18a5d359f0f6de997277b4d6604a27f9f60`.
+
+| Check | Run | Result |
+|---|---:|---|
+| Phase 02 Lean 4.37.0 research formalization | [#52088690965](https://github.com/KaiArsano/Pyproof/actions/runs/52088690965) | **Success** |
+| Phase 01 structural formalization regression | [#52088690968](https://github.com/KaiArsano/Pyproof/actions/runs/52088690968) | **Success** |
+| Controlled documentation validation | [#52088691099](https://github.com/KaiArsano/Pyproof/actions/runs/52088691099) | **Success** |
+| PR inventory and evidence audit | [#52088690997](https://github.com/KaiArsano/Pyproof/actions/runs/52088690997) | **Success** |
+
+The Lean job verified Lean 4.37.0, passed the unfinished-proof-placeholder guard, completed `lake build`, and ran `lake env lean PyProof.lean`. The expanded axiom report found:
+
+- No Lean-reported axiom dependencies for the named sort-formation/successor/Π-closure lemmas; the Type-valued identity formation lemmas; the Π β, Σ projection β, identity transport/J β, strict-positivity exclusion, and well-foundedness-certificate theorems.
+- `propext` and `Classical.choice` on the three Sigma closure/no-Prop closure theorems and the Type cumulativity/Prop-exclusion theorems.
+- `propext` on the indexed-vector map identity/composition lemmas and syntax-level weakening/substitution equations.
+- The Phase 01 lookup/M001/M024 theorem outputs continue to report Lean built-ins `propext`, `Classical.choice`, and `Quot.sound` as listed in the earlier Phase 01 report.
+
+The placeholder scan found no `sorry` or `admit` in the `PyProof` formalization directory. The output is a tool-generated axiom dependency report, not a proof of the mathematical soundness of the candidate USDT rules. All listed dependencies are Lean's built-in axioms; this submission adds no project-declared axioms. The exact named theorem dependencies are preserved in the workflow log linked above.
+
+A successful build establishes reproducibility and type-checking of these Lean declarations only. It does not prove the outstanding USDT-M002/M003/M004/M017/M018/M021 obligations and is not independent mathematical review or phase acceptance.
 
 ## 6. Dependencies, assumptions, and exclusions
 
