@@ -1,4 +1,5 @@
 import PyProof.CoreSyntax
+import PyProof.DependentCore
 
 #print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
 #print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
@@ -14,3 +15,15 @@ import PyProof.CoreSyntax
 #print axioms PyProof.CoreSyntax.usdtM024_assumptionFormation
 #print axioms PyProof.CoreSyntax.usdtM024_theoremDeclarationFormation
 #print axioms PyProof.CoreSyntax.usdtM024_environmentExtensionPreservesWF
+
+#print axioms PyProof.DependentCore.piBeta
+#print axioms PyProof.DependentCore.sigmaFirstProjectionBeta
+#print axioms PyProof.DependentCore.sigmaSecondProjectionBeta
+#print axioms PyProof.DependentCore.identityTransportRefl
+#print axioms PyProof.DependentCore.identityJBeta
+#print axioms PyProof.DependentCore.recursionFreeExcludesOccurrence
+#print axioms PyProof.DependentCore.recursiveFunctionDomainIsRejected
+#print axioms PyProof.DependentCore.terminationCertificateIsWellFounded
+#print axioms PyProof.DependentCore.weakenVariable
+#print axioms PyProof.DependentCore.substituteNewestVariable
+#print axioms PyProof.DependentCore.substituteOlderVariable
