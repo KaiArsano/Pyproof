@@ -19,9 +19,9 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Specify a candidate universe hierarchy with Prop/Type formation, Type cumulativity, Π closure, restricted Σ closure, and Type-valued identity.
 - [x] Record the universe proposal in ADR-PYP-003 without pretending the maintainer has accepted it.
 - [x] Specify Π introduction/elimination and β computation.
-- [x] Specify Σ introduction/projections and projection computation.
+- [x] Specify Σ introduction/projections, derived dependent elimination through existing projections/substitution, projection computation, and candidate η conversion.
 - [x] Specify identity introduction, J elimination, carrier inference, and reflexivity computation.
-- [x] Specify the initial Empty, Unit, Nat, List, and indexed Vec constructors, eliminators, and computation rules; record Bool/Int primitive boundaries.
+- [x] Specify the initial Type-valued Empty, Unit, Nat, List, and indexed Vec constructors, eliminators, and computation rules; distinguish Type-valued Empty from proposition-valued Falsity and record Bool/Int primitive boundaries.
 - [x] State a restricted strict-positivity discipline, indexed-family formation conditions, and a structural termination policy.
 - [x] Add the bounded Lean 4.37.0 reference formalization for sort algebra, host Π/Σ/identity calculations, vector examples, positivity certificates, well-foundedness certificates, and syntax-level substitution/weakening equations.
 - [x] Extend the Lean axiom-dependency report for the named Phase 02 reference results.
