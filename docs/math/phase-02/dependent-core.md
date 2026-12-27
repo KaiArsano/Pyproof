@@ -170,7 +170,48 @@ The initial Type₀ data types are:
 \mathsf{Int},\ \mathsf{Nat} : \mathsf{Type}_0.
 \]
 
-Bool and Int are primitive computational base types at this phase. The existing conditional term is the non-dependent Boolean eliminator; the Phase 02 proposal does not claim a dependent Bool motive because Phase 01 has no such AST constructor. A future demand for dependent Boolean pattern matching must add syntax and reopen the relevant Phase 01 grammar item instead of pretending the current conditional supplies it.
+The primitive Boolean and integer literals have these typing rules:
+
+\[
+\frac{}{\Gamma\vdash \mathsf{true}:\mathsf{Bool}}
+\qquad
+\frac{}{\Gamma\vdash \mathsf{false}:\mathsf{Bool}}
+\qquad
+\frac{}{\Gamma\vdash \underline{k}:\mathsf{Int}}
+\quad(k\in\mathbb Z).
+\]
+
+Integer addition is typed by:
+
+\[
+\frac{\Gamma\vdash m:\mathsf{Int}\qquad
+      \Gamma\vdash n:\mathsf{Int}}
+     {\Gamma\vdash\mathsf{intAdd}(m,n):\mathsf{Int}}.
+\]
+
+The existing \`conditional\` term is a non-dependent Boolean eliminator:
+
+\[
+\frac{
+  \Gamma\vdash c:\mathsf{Bool}\qquad
+  \Gamma\vdash t:A\qquad
+  \Gamma\vdash f:A
+}{
+  \Gamma\vdash \mathsf{if}\ c\ \mathsf{then}\ t\ \mathsf{else}\ f:A
+}.
+\]
+
+Its computation rules are:
+
+\[
+\mathsf{if}\ \mathsf{true}\ \mathsf{then}\ t\ \mathsf{else}\ f
+\longrightarrow t,
+\qquad
+\mathsf{if}\ \mathsf{false}\ \mathsf{then}\ t\ \mathsf{else}\ f
+\longrightarrow f.
+\]
+
+The Phase 01 AST has no dependent Boolean motive, so this phase does not claim dependent Bool elimination. A future demand for dependent Boolean pattern matching must add syntax and reopen the relevant Phase 01 grammar item instead of pretending the current conditional supplies it. Integer arithmetic's runtime reduction and resource behavior belong to later operational-semantics work; this typing rule does not establish Python integer correspondence.
 
 ### 4.2 Π introduction and elimination
 
@@ -308,7 +349,7 @@ The target may be a well-formed proposition or Type. The rule does not create an
 \quad(\textsc{Unit-Intro})
 \]
 
-For a motive P under one Unit binder and a branch d:P[star/u]:
+For a motive P under one Unit binder, formed at any permitted sort s_P, and a branch d:P[star/u]:
 
 \[
 \frac{
@@ -340,7 +381,7 @@ The one-case motive and branch binder depths match the Phase 01 unitElim AST.
 \quad(\textsc{Nat-Succ})
 \]
 
-The dependent motive lives under one binder n:Nat. The successor branch lives under n:Nat followed by ih:P[n], so the newest variable is the induction hypothesis.
+The dependent motive lives under one binder n:Nat and is formed at any permitted sort s_P. The successor branch lives under n:Nat followed by ih:P[n], so the newest variable is the induction hypothesis.
 
 \[
 \frac{
@@ -394,7 +435,7 @@ If Γ⊢A:Typeᵢ, then:
 \quad(\textsc{List-Cons})
 \]
 
-The motive binds one list. The cons branch binds, in order, head:A, tail:List A, and ih:P(tail):
+The motive binds one list and is formed at any permitted sort s_P. The cons branch binds, in order, head:A, tail:List A, and ih:P(tail):
 
 \[
 \frac{
@@ -448,7 +489,7 @@ For Γ⊢A:Typeᵢ and n:Nat:
 \quad(\textsc{Vec-Cons})
 \]
 
-The motive binds n:Nat and then v:Vec A n; the newest motive variable is the vector. The cons branch binds, in order, predecessor length, head, tail, and induction hypothesis:
+The motive binds n:Nat and then v:Vec A n, is formed at any permitted sort s_P, and has the vector as its newest variable. The cons branch binds, in order, predecessor length, head, tail, and induction hypothesis:
 
 \[
 \frac{
@@ -545,9 +586,9 @@ The host Lean declarations in DependentCore.lean check representative Π/Σ/iden
 
 ### 7.4 Elimination
 
-For the Type-valued initial families, the motive must be formed in the declared result sort and every branch must inhabit the motive instantiated at the corresponding constructor. This makes the eliminator's dependent result explicit rather than treating pattern matching as untyped control flow.
+The proposed Type-valued initial families (Empty, Unit, Nat, List, Vec, and the Type-valued identity family) have large elimination: their dependent motive may be formed in \`Prop\` or any \`Type_j\`, subject to the formation policy and the positivity/admissibility proof. Each constructor branch must inhabit the motive instantiated at that constructor. This policy is explicit; it is not inferred merely from host Lean examples.
 
-Propositional inductive families and large elimination from Prop are outside Phase 02. They must be specified in Phase 03 alongside the chosen STT/HOL interpretation, classical policy, and propositional extensionality decisions.
+This is not permission to eliminate an arbitrary proof of a proposition into arbitrary data. The allowed elimination rules for inductive declarations whose result sort is \`Prop\`, including the Phase 01 Truth/Falsity/disjunction syntax, are allocated to Phase 03. Phase 03 must specify the exact Prop-elimination restriction and its interaction with the STT/HOL fragment, proof-irrelevance choices, and consistency obligations.
 
 ## 8. Termination of type-level recursive definitions
 
