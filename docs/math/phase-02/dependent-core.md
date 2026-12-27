@@ -288,13 +288,23 @@ The projection computation rules are:
 
 The first projection's type is the domain. The second projection's type depends on the first projection; it is not simply the uninstantiated codomain.
 
-The existing pair/projection syntax also supports the dependent Σ eliminator as a derived term. Given a motive C in the context extended by p:Σ(x:A).B, a branch d in the context extended by x:A and y:B[x], and a scrutinee p, the term
+The existing pair/projection syntax supports a dependent Σ eliminator as a derived rule:
 
 \[
-d[\pi_1(p)/x,\pi_2(p)/y]
+\frac{
+\begin{array}{c}
+\Gamma,p:\Sigma(x:A).B\vdash C:s_P\\
+\Gamma,x:A,y:B[x]\vdash d:C[\langle x,y\rangle/p]\\
+\Gamma\vdash q:\Sigma(x:A).B
+\end{array}
+}{
+\Gamma\vdash
+d[\pi_1(q)/x,\pi_2(q)/y]:C[q]
+}
+\quad(\textsc{Sigma-Elim-Derived})
 \]
 
-has type C[⟨π₁(p),π₂(p)⟩/p]. Under the Σ-η equation in Section 6 this converts to C[p]. Thus the dependent eliminator is represented using the Phase 01 pair, projection, and substitution operations; no extra AST constructor is silently assumed. The η premise is part of the candidate conversion policy and remains a Phase 06 proof/decidability obligation.
+The displayed substitution is simultaneous and capture-avoiding. Before conversion, its type is \(C[\langle\pi_1(q),\pi_2(q)\rangle/p]\). The Σ-η equation in Section 6 converts this to \(C[q]\). Thus no extra AST constructor is silently assumed: the eliminator is expressed using the Phase 01 pair, projection, and substitution operations. The η premise is part of the candidate conversion policy and remains a Phase 06 proof/decidability obligation.
 
 ### 4.4 Identity introduction and J elimination
 
