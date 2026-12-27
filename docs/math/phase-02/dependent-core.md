@@ -288,6 +288,14 @@ The projection computation rules are:
 
 The first projection's type is the domain. The second projection's type depends on the first projection; it is not simply the uninstantiated codomain.
 
+The existing pair/projection syntax also supports the dependent Σ eliminator as a derived term. Given a motive C in the context extended by p:Σ(x:A).B, a branch d in the context extended by x:A and y:B[x], and a scrutinee p, the term
+
+\[
+d[\pi_1(p)/x,\pi_2(p)/y]
+\]
+
+has type C[⟨π₁(p),π₂(p)⟩/p]. Under the Σ-η equation in Section 6 this converts to C[p]. Thus the dependent eliminator is represented using the Phase 01 pair, projection, and substitution operations; no extra AST constructor is silently assumed. The η premise is part of the candidate conversion policy and remains a Phase 06 proof/decidability obligation.
+
 ### 4.4 Identity introduction and J elimination
 
 \[
@@ -337,7 +345,9 @@ In the eliminator rules below, s_P ranges over Prop or Type_j, as allowed by the
 
 ### 5.1 Empty
 
-There is no introduction rule for Empty. Elimination is:
+Here Empty denotes the Type-valued `TypeExpr.emptyType` constructor, formed in Type₀. It is distinct from the proposition-valued Falsity constructor `TypeExpr.falsity` : Prop. Phase 02 specifies elimination for Type-valued Empty. The use of the shared `emptyElim` term with a Falsity proof is part of the Phase 03 proposition rules and is not covered by this Phase 02 rule.
+
+There is no introduction rule for Type-valued Empty. Elimination is:
 
 \[
 \frac{
@@ -537,7 +547,7 @@ The Phase 02 computation inventory is:
 | Family | Computation |
 |---|---|
 | Π | β: application of a lambda substitutes the argument into the body |
-| Σ | first/second projections of a pair reduce to the corresponding component |
+| Σ | first/second projections of a pair reduce to the corresponding component; the η conversion ⟨π₁(p),π₂(p)⟩ ≡ p supports the derived dependent eliminator |
 | Identity | J on reflexivity reduces to its reflexivity branch |
 | Unit | the unique constructor reduces the dependent eliminator to its branch |
 | Nat | zero reduces to the zero branch; successor reduces to the step with predecessor and recursive result |
@@ -545,7 +555,7 @@ The Phase 02 computation inventory is:
 | Vec | vnil reduces to the nil branch; vcons reduces to the step with predecessor index, head, tail, recursive result |
 | Bool | if true and if false reduce to the selected branch |
 
-These are computation rules for the named constructs. They are not a complete definition of the Phase 06 definitional-equality algorithm. The exact closure under reduction, δ/ζ/η policy, confluence argument, normalization theorem, and decision procedure remain Phase 06 obligations. Type-level computation is total; arbitrary Python execution, mutation, I/O, exceptions, or runtime side effects are not conversion steps.
+These are computation/conversion rules for the named constructs. In particular, Σ-η is a candidate definitional equality used to derive dependent pair elimination from the existing AST. These rules are not a complete definition of the Phase 06 definitional-equality algorithm. The exact closure under reduction, the remaining δ/ζ/η policy, confluence argument, normalization theorem, and decision procedure remain Phase 06 obligations. Type-level computation is total; arbitrary Python execution, mutation, I/O, exceptions, or runtime side effects are not conversion steps.
 
 ## 7. Inductive admissibility and positivity
 
