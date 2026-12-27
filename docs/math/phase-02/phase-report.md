@@ -53,7 +53,7 @@ These are candidate design decisions, not accepted project governance. OPEN-PYP-
 
 ### 3.2 Dependent core and inductive fragment
 
-The specification gives Π introduction/application and β; Σ introduction/projections and projection computation; identity reflexivity/J and the J computation rule; and constructor, dependent-eliminator, and computation rules for Empty, Unit, Nat, List, and indexed Vec. It also supplies the formation/typing boundary for primitive Bool and Int terms, including the existing non-dependent Boolean conditional.
+The specification gives Π introduction/application and β; Σ introduction/projections, a derived dependent Σ eliminator using the existing projection/substitution syntax, projection computation, and a candidate Σ-η conversion; identity reflexivity/J and the J computation rule; and constructor, dependent-eliminator, and computation rules for Type-valued Empty, Unit, Nat, List, and indexed Vec. The Type-valued `Empty` constructor is explicitly distinguished from proposition-valued `Falsity`, whose elimination is Phase 03 work. It also supplies the formation/typing boundary for primitive Bool and Int terms, including the existing non-dependent Boolean conditional.
 
 The rule inventory uses the Phase 01 context-indexed AST and records the binder depths of each dependent motive and recursive branch. It does not introduce a separate DTT syntax or kernel. Proposition-valued inductives and their elimination restrictions remain Phase 03 work.
 
@@ -71,7 +71,7 @@ The distinction in this table is deliberate: “specified” means a candidate r
 |---|---|---|
 | Universe hierarchy and universe formation rules | Explicit candidate Prop/Type hierarchy and formation policy; Lean sort algebra checks the encoded successor/closure functions | **Partially.** Candidate rules are specified and small algebraic consequences checked; object-level universe admissibility/consistency is not proved. |
 | Dependent Π types | Formation/intro/application rules and β equation; host-level Lean Π example and β lemma | **Partially.** Specification and host example exist; no complete object-level derivation system or soundness proof. |
-| Dependent Σ types | Predicative formation, introduction, projections and computation; host-level Lean Σ examples/projection lemmas | **Partially.** Specification and host example exist; no complete object-level derivation system or metatheory. |
+| Dependent Σ types | Predicative formation, introduction, projections, derived dependent elimination through projections/substitution, projection computation, and candidate Σ-η; host-level Lean Σ examples/projection lemmas | **Partially.** Candidate rules are specified and host projections checked; Σ-η/conversion and object-level derivation/metatheory are unproved. |
 | Identity types and eliminator | Type-valued identity formation, reflexivity, J, motive binder order and β equation; host-level transport/J examples | **Partially.** Host construction checks; object-level typing/derivation and interaction with Phase 03 equality are not proved. |
 | Inductive types and indexed families | Candidate rules for Empty, Unit, Nat, List and Vec; a host-level indexed Vec example | **Partially.** The finite family specification exists; a general object-level inductive declaration checker and indexed-family admissibility theorem do not. |
 | Introduction, elimination and computation rules | Candidate rules for the listed Phase 02 constructors/eliminators; β/projection/J/iota equations | **Specified, not fully mechanized.** Rules are not implemented as a complete derivation relation and not proved sound. |
@@ -99,7 +99,7 @@ The Phase 02 research module imports `PyProof.CoreSyntax` and uses the repositor
 The module's claim boundaries are:
 
 - `SortFormation`, `piResultSort`, `sigmaResultSort`, `identityResultSort`, and `CumulativeSort`: bounded formalization of the proposed sort algebra, not a consistency theorem for object-level USDT.
-- `PiType`, `SigmaType`, `Identity`, `identityJ`, and `identityTransport`: selected host-theory dependent constructions and computation examples, not a derivation-preserving interpretation of the full USDT rules.
+- `PiType`, `SigmaType`, `Identity`, `identityJ`, and `identityTransport`: selected host-theory dependent constructions and computation examples, not a derivation-preserving interpretation of the full USDT rules. The candidate object-level Σ-η conversion and derived eliminator are not proved by these host examples.
 - `ConstructorShape`, `RecFree`, `HasRecursiveOccurrence`, and `StrictlyPositive`: a restricted certificate grammar, not a complete parser/admissibility checker.
 - `TerminationCertificate`: well-foundedness evidence interface, not a general object-language recursion mechanism or normalization proof.
 - `weakenVariable`, `substituteNewestVariable`, and `substituteOlderVariable`: syntax equations, not weakening/substitution preservation for typing judgments.
