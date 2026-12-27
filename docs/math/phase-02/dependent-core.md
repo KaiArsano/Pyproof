@@ -1,0 +1,677 @@
+# Phase 02 — Dependent type foundation
+
+| Field | Value |
+|---|---|
+| Document ID | SPEC-PYP-USDT-PHASE02-001 |
+| Version | 0.1.0 |
+| Status | In Review |
+| Owner | Project Maintainer |
+| Scope | Candidate universe hierarchy, Π/Σ/identity rules, initial inductive families, computation, admissibility, and Phase 02 proof obligations |
+| Created | 2026-12-27 |
+| Baseline commit | 360c2cfc1eb1c6a93c38cf144d05645afcc09219 |
+
+## 1. Objective and disposition
+
+Phase 02 supplies the dependent core of the single USDT syntax defined in [Phase 01](../phase-01/unified-calculus.md). It does not create a separate DTT kernel: the same TypeExpr, Expr, Context, de Bruijn discipline, global environment, and ordinary typing relation remain authoritative.
+
+**Disposition: complete candidate specification and bounded research formalization submitted for review; Phase 02 is not accepted.** The PR records a concrete universe proposal and the typing/computation rule inventory. Lean 4.37.0 checks the sort algebra, host-level Π/Σ/identity calculations, a strict-positivity certificate discipline, and syntax-level weakening/substitution equations. It does not yet mechanize the full context-indexed typing derivation system or prove the general weakening/substitution theorems. The universe hierarchy also remains subject to maintainer disposition and a full admissibility/consistency argument.
+
+The phase is being advanced provisionally because the repository's Phase 00 and Phase 01 reports remain In Review and the Phase Acceptance Criteria require Phase 01 to be accepted before Phase 02 acceptance. Their merged PRs are not silently treated as accepted mathematical gates.
+
+## 2. Design decisions proposed for review
+
+The following is the recommended base fragment, not an approved project decision.
+
+1. Prop is impredicative. A dependent product with any well-formed domain and a proposition-valued codomain is again in Prop.
+2. Type₀, Type₁, … form a predicative, cumulative hierarchy with Typeᵢ : Typeᵢ₊₁.
+3. A Type-valued dependent product is in Type_max(i,j) when its domain and codomain are in Typeᵢ and Typeⱼ.
+4. Data-valued dependent sums are predicative and require a Type-valued domain and codomain. No impredicative Σ-into-Prop rule is included.
+5. Dependent identity over a Type-valued carrier remains in that carrier's universe. UIP/K, proof irrelevance, and function extensionality are not assumed.
+6. Type-valued initial inductives may eliminate into Prop or any Typeⱼ, subject to the exact motive formation rule. Propositional inductive declarations and their elimination restrictions are allocated to Phase 03.
+7. The mandatory type-level computation fragment uses structural recursion over declared inductive arguments. General well-founded recursion is a candidate only when an effective conversion procedure and normalization result are supplied in Phase 06. Unrestricted fixpoints and non-terminating type-level computation are excluded.
+
+These choices are recorded in [ADR-PYP-003](../../decisions/ADR-PYP-003-universe-hierarchy.md). OPEN-PYP-003 remains open until the maintainer accepts or rejects the proposal.
+
+## 3. Universe hierarchy
+
+### 3.1 Sorts and formation
+
+Let the object-level sorts be:
+
+\[
+s ::= \mathsf{Prop} \mid \mathsf{Type}_i \qquad i\in\mathbb N.
+\]
+
+The sort-formation rules are:
+
+\[
+\frac{}{\Gamma\vdash \mathsf{Prop}:\mathsf{Type}_0}
+\quad(\textsc{U-Prop})
+\qquad
+\frac{}{\Gamma\vdash \mathsf{Type}_i:\mathsf{Type}_{i+1}}
+\quad(\textsc{U-Type})
+\]
+
+No rule gives Typeᵢ : Typeᵢ, and no rule gives Prop : Prop. The hierarchy is therefore not a self-containing universe. The strict successor step is part of the syntax of the formation rules, not a convention inferred from notation.
+
+### 3.2 Cumulativity
+
+Cumulativity is a separate sort inclusion, not definitional equality:
+
+\[
+\frac{\Gamma\vdash A:\mathsf{Type}_i \qquad i\le j}
+     {\Gamma\vdash A:\mathsf{Type}_j}
+\quad(\textsc{Cum-Type})
+\]
+
+The proposal does not cumulate a proposition P:Prop into Typeᵢ. Prop remains cumulative to itself. Cumulativity may be implemented as a separate admissible conversion rule, but it must never be represented as equality of universe expressions.
+
+### 3.3 Dependent products
+
+For a domain A in any formed sort s_A and a Type-valued codomain:
+
+\[
+\frac{
+  \Gamma\vdash A:s_A
+  \qquad
+  \Gamma,x:A\vdash B:\mathsf{Type}_j
+}{
+  \Gamma\vdash \Pi(x:A).B:
+  \mathsf{Type}_{\max(\ell(s_A),j)}
+}
+\quad(\textsc{Pi-Type})
+\]
+
+where \(\ell(\mathsf{Prop})=0\) and \(\ell(\mathsf{Type}_i)=i\).
+
+For a proposition-valued codomain:
+
+\[
+\frac{
+  \Gamma\vdash A:s_A
+  \qquad
+  \Gamma,x:A\vdash P:\mathsf{Prop}
+}{
+  \Gamma\vdash \Pi(x:A).P:\mathsf{Prop}
+}
+\quad(\textsc{Pi-Prop})
+\]
+
+Pi-Prop is the only proposed impredicative closure rule. It does not make Type-valued Π impredicative and does not add an impredicative data-valued Σ rule.
+
+### 3.4 Dependent sums
+
+For data-valued pairs:
+
+\[
+\frac{
+  \Gamma\vdash A:\mathsf{Type}_i
+  \qquad
+  \Gamma,x:A\vdash B:\mathsf{Type}_j
+}{
+  \Gamma\vdash \Sigma(x:A).B:\mathsf{Type}_{\max(i,j)}
+}
+\quad(\textsc{Sigma-Type})
+\]
+
+The absence of a rule for a Prop domain or Prop codomain is deliberate. Logical existential quantification is a proposition constructor and belongs to the Phase 03 logical fragment; it is not silently identified with data-valued dependent pairs.
+
+### 3.5 Identity types
+
+For a Type-valued carrier:
+
+\[
+\frac{
+  \Gamma\vdash A:\mathsf{Type}_i
+  \qquad
+  \Gamma\vdash a:A
+  \qquad
+  \Gamma\vdash b:A
+}{
+  \Gamma\vdash \operatorname{Id}_A(a,b):\mathsf{Type}_i
+}
+\quad(\textsc{Id-Form})
+\]
+
+Identity is not definitional equality. Its proof terms are governed by the explicit introduction and J-elimination rules in Section 5. UIP/K, proof irrelevance, and function extensionality are not consequences of these rules and are not assumed.
+
+### 3.6 Universe-rule consequences and limits
+
+The proposed rules imply:
+
+- Prop : Type₀, and Typeᵢ : Typeᵢ₊₁.
+- Type-valued Π uses the maximum of the domain/codomain levels.
+- Π into Prop is impredicative.
+- Type-valued Σ uses the maximum of its two Type levels and is predicative.
+- Id_A(a,b) is in the same Type universe as A.
+- Type cumulativity is monotone and transitive.
+- There is no Prop-to-Type cumulativity rule and no same-level universe formation rule.
+
+These are algebraic consequences of the proposed rules. They are **not** by themselves a consistency theorem for the integrated calculus. In particular, the consistency of the full calculus depends on its elimination rules, inductive closure, conversion relation, and any later STT/logical extensions.
+
+## 4. Type formation and term typing
+
+Fix a checked global environment Δ and a well-formed local context Γ. The common judgments are those of Phase 01:
+
+\[
+\Delta;\Gamma\vdash A:s
+\qquad
+\Delta;\Gamma\vdash t:A.
+\]
+
+The rules below are the Phase 02 rule family. They are stated over the existing syntax; notation is mathematical sugar for the corresponding TypeExpr and Expr constructors.
+
+### 4.1 Base data types
+
+The initial Type₀ data types are:
+
+\[
+\mathsf{Empty},\ \mathsf{Unit},\ \mathsf{Bool},\
+\mathsf{Int},\ \mathsf{Nat} : \mathsf{Type}_0.
+\]
+
+Bool and Int are primitive computational base types at this phase. The existing conditional term is the non-dependent Boolean eliminator; the Phase 02 proposal does not claim a dependent Bool motive because Phase 01 has no such AST constructor. A future demand for dependent Boolean pattern matching must add syntax and reopen the relevant Phase 01 grammar item instead of pretending the current conditional supplies it.
+
+### 4.2 Π introduction and elimination
+
+\[
+\frac{
+  \Gamma\vdash A:s_A
+  \qquad
+  \Gamma,x:A\vdash t:B
+  \qquad
+  \Gamma,x:A\vdash B:s_B
+}{
+  \Gamma\vdash \lambda(x:A).t:\Pi(x:A).B
+}
+\quad(\textsc{Pi-Intro})
+\]
+
+\[
+\frac{
+  \Gamma\vdash f:\Pi(x:A).B
+  \qquad
+  \Gamma\vdash a:A
+}{
+  \Gamma\vdash f\,a:B[a/x]
+}
+\quad(\textsc{Pi-Elim})
+\]
+
+The β-computation rule is:
+
+\[
+(\lambda(x:A).t)\,a \longrightarrow_\beta t[a/x].
+\]
+
+The body uses one additional context slot. Substitution is capture-avoiding and is the Phase 01 de Bruijn substitution function, not name-based textual replacement.
+
+### 4.3 Σ introduction and elimination
+
+\[
+\frac{
+  \Gamma\vdash a:A
+  \qquad
+  \Gamma\vdash b:B[a/x]
+}{
+  \Gamma\vdash \langle a,b\rangle:\Sigma(x:A).B
+}
+\quad(\textsc{Sigma-Intro})
+\]
+
+\[
+\frac{\Gamma\vdash p:\Sigma(x:A).B}
+     {\Gamma\vdash \pi_1(p):A}
+\quad(\textsc{Sigma-Fst})
+\qquad
+\frac{\Gamma\vdash p:\Sigma(x:A).B}
+     {\Gamma\vdash \pi_2(p):B[\pi_1(p)/x]}
+\quad(\textsc{Sigma-Snd})
+\]
+
+The projection computation rules are:
+
+\[
+\pi_1(\langle a,b\rangle)\longrightarrow a
+\qquad
+\pi_2(\langle a,b\rangle)\longrightarrow b.
+\]
+
+The first projection's type is the domain. The second projection's type depends on the first projection; it is not simply the uninstantiated codomain.
+
+### 4.4 Identity introduction and J elimination
+
+\[
+\frac{\Gamma\vdash a:A}
+     {\Gamma\vdash \mathsf{refl}(a):\operatorname{Id}_A(a,a)}
+\quad(\textsc{Id-Refl})
+\]
+
+For the existing identityElim constructor, the motive binder order is exactly:
+
+\[
+\Gamma,\ x:A,\ y:A,\ p:\operatorname{Id}_A(x,y).
+\]
+
+The reflexivity branch is checked in Γ,x:A. The carrier A is inferred from the witness type; it is not an additional core AST argument.
+
+\[
+\frac{
+\begin{array}{c}
+\Gamma\vdash A:\mathsf{Type}_i\\
+\Gamma,x:A,y:A,p:\operatorname{Id}_A(x,y)\vdash P:\mathsf{Type}_j\\
+\Gamma,x:A\vdash d:P[x,x,\mathsf{refl}(x)]\\
+\Gamma\vdash a:A \qquad \Gamma\vdash b:A\\
+\Gamma\vdash e:\operatorname{Id}_A(a,b)
+\end{array}
+}{
+\Gamma\vdash
+\mathsf{J}(P,d,a,b,e):P[a,b,e]
+}
+\quad(\textsc{Id-J})
+\]
+
+Its computation rule is:
+
+\[
+\mathsf{J}(P,d,a,a,\mathsf{refl}(a))
+\longrightarrow_\iota d[a/x].
+\]
+
+No rule identifies all identity proofs, and no K/UIP principle is introduced. The relation to the separate propositionalEquality constructor in Phase 01 remains a Phase 03 logical-design obligation.
+
+## 5. Initial inductive families
+
+The Phase 02 initial Type-valued fragment comprises Empty, Unit, Nat, List A, and indexed Vec A n, together with the Type-valued identity family. Bool and Int remain primitive computational base types as described above.
+
+### 5.1 Empty
+
+There is no introduction rule for Empty. Elimination is:
+
+\[
+\frac{
+  \Gamma\vdash e:\mathsf{Empty}
+  \qquad
+  \Gamma\vdash C:s
+}{
+  \Gamma\vdash \mathsf{emptyElim}(C,e):C
+}
+\quad(\textsc{Empty-Elim})
+\]
+
+The target may be a well-formed proposition or Type. The rule does not create an inhabitant of Empty.
+
+### 5.2 Unit
+
+\[
+\frac{}{\Gamma\vdash \star:\mathsf{Unit}}
+\quad(\textsc{Unit-Intro})
+\]
+
+For a motive P under one Unit binder and a branch d:P[star/u]:
+
+\[
+\frac{
+  \Gamma,u:\mathsf{Unit}\vdash P:\mathsf{Type}_j
+  \qquad
+  \Gamma\vdash d:P[\star/u]
+  \qquad
+  \Gamma\vdash u:\mathsf{Unit}
+}{
+  \Gamma\vdash \mathsf{unitElim}(P,d,u):P[u]
+}
+\quad(\textsc{Unit-Elim})
+\]
+
+\[
+\mathsf{unitElim}(P,d,\star)\longrightarrow_\iota d.
+\]
+
+The one-case motive and branch binder depths match the Phase 01 unitElim AST.
+
+### 5.3 Natural numbers
+
+\[
+\frac{}{\Gamma\vdash 0_N:\mathsf{Nat}}
+\quad(\textsc{Nat-Zero})
+\qquad
+\frac{\Gamma\vdash n:\mathsf{Nat}}
+     {\Gamma\vdash \mathsf{succ}(n):\mathsf{Nat}}
+\quad(\textsc{Nat-Succ})
+\]
+
+The dependent motive lives under one binder n:Nat. The successor branch lives under n:Nat followed by ih:P[n], so the newest variable is the induction hypothesis.
+
+\[
+\frac{
+\begin{array}{c}
+\Gamma,n:\mathsf{Nat}\vdash P:\mathsf{Type}_j\\
+\Gamma\vdash z:P[0_N/n]\\
+\Gamma,n:\mathsf{Nat},ih:P[n]\vdash s:P[\mathsf{succ}(n)/n]\\
+\Gamma\vdash k:\mathsf{Nat}
+\end{array}
+}{
+\Gamma\vdash \mathsf{natElim}(P,z,s,k):P[k]
+}
+\quad(\textsc{Nat-Elim})
+\]
+
+The computation rules are:
+
+\[
+\mathsf{natElim}(P,z,s,0_N)\longrightarrow_\iota z
+\]
+
+\[
+\mathsf{natElim}(P,z,s,\mathsf{succ}(n))
+\longrightarrow_\iota
+s[n,\mathsf{natElim}(P,z,s,n)].
+\]
+
+The latter substitution fills the two branch binders with the predecessor and recursive result in the order recorded in Phase 01.
+
+### 5.4 Lists
+
+If Γ⊢A:Typeᵢ, then:
+
+\[
+\Gamma\vdash \mathsf{List}(A):\mathsf{Type}_i.
+\]
+
+\[
+\frac{}{\Gamma\vdash \mathsf{nil}_A:\mathsf{List}(A)}
+\quad(\textsc{List-Nil})
+\]
+
+\[
+\frac{
+  \Gamma\vdash a:A
+  \qquad
+  \Gamma\vdash xs:\mathsf{List}(A)
+}{
+  \Gamma\vdash \mathsf{cons}_A(a,xs):\mathsf{List}(A)
+}
+\quad(\textsc{List-Cons})
+\]
+
+The motive binds one list. The cons branch binds, in order, head:A, tail:List A, and ih:P(tail):
+
+\[
+\frac{
+\begin{array}{c}
+\Gamma,xs:\mathsf{List}(A)\vdash P:\mathsf{Type}_j\\
+\Gamma\vdash z:P[\mathsf{nil}_A/xs]\\
+\Gamma,a:A,xs:\mathsf{List}(A),ih:P[xs]\vdash
+c:P[\mathsf{cons}_A(a,xs)/xs]\\
+\Gamma\vdash \ell:\mathsf{List}(A)
+\end{array}
+}{
+\Gamma\vdash \mathsf{listElim}_A(P,z,c,\ell):P[\ell/xs]
+}
+\quad(\textsc{List-Elim})
+\]
+
+\[
+\mathsf{listElim}_A(P,z,c,\mathsf{nil}_A)\longrightarrow_\iota z
+\]
+
+\[
+\mathsf{listElim}_A(P,z,c,\mathsf{cons}_A(a,xs))
+\longrightarrow_\iota
+c[a,xs,\mathsf{listElim}_A(P,z,c,xs)].
+\]
+
+The recursive call is on the proper tail subterm.
+
+### 5.5 Indexed vectors
+
+For Γ⊢A:Typeᵢ and n:Nat:
+
+\[
+\Gamma\vdash \mathsf{Vec}(A,n):\mathsf{Type}_i.
+\]
+
+\[
+\frac{}{\Gamma\vdash \mathsf{vnil}_A:\mathsf{Vec}(A,0_N)}
+\quad(\textsc{Vec-Nil})
+\]
+
+\[
+\frac{
+  \Gamma\vdash a:A
+  \qquad
+  \Gamma\vdash xs:\mathsf{Vec}(A,n)
+}{
+  \Gamma\vdash
+  \mathsf{vcons}_A(a,xs):\mathsf{Vec}(A,\mathsf{succ}(n))
+}
+\quad(\textsc{Vec-Cons})
+\]
+
+The motive binds n:Nat and then v:Vec A n; the newest motive variable is the vector. The cons branch binds, in order, predecessor length, head, tail, and induction hypothesis:
+
+\[
+\frac{
+\begin{array}{c}
+\Gamma,n:\mathsf{Nat},v:\mathsf{Vec}(A,n)\vdash
+P:\mathsf{Type}_j\\
+\Gamma\vdash z:P[0_N,\mathsf{vnil}_A]\\
+\Gamma,n:\mathsf{Nat},a:A,xs:\mathsf{Vec}(A,n),
+ih:P[n,xs]\vdash
+c:P[\mathsf{succ}(n),\mathsf{vcons}_A(a,xs)]\\
+\Gamma\vdash v:\mathsf{Vec}(A,k)
+\end{array}
+}{
+\Gamma\vdash \mathsf{vecElim}_A(P,z,c,v):P[k,v]
+}
+\quad(\textsc{Vec-Elim})
+\]
+
+\[
+\mathsf{vecElim}_A(P,z,c,\mathsf{vnil}_A)\longrightarrow_\iota z
+\]
+
+\[
+\mathsf{vecElim}_A(P,z,c,\mathsf{vcons}_A(a,xs))
+\longrightarrow_\iota
+c[n,a,xs,\mathsf{vecElim}_A(P,z,c,xs)].
+\]
+
+The scrutinee determines its index. No duplicate explicit length argument is permitted. The vector constructor and eliminator binder counts agree with the Phase 01 AST: two motive binders and four cons-branch binders.
+
+## 6. Computation and conversion boundary
+
+The Phase 02 computation inventory is:
+
+| Family | Computation |
+|---|---|
+| Π | β: application of a lambda substitutes the argument into the body |
+| Σ | first/second projections of a pair reduce to the corresponding component |
+| Identity | J on reflexivity reduces to its reflexivity branch |
+| Unit | the unique constructor reduces the dependent eliminator to its branch |
+| Nat | zero reduces to the zero branch; successor reduces to the step with predecessor and recursive result |
+| List | nil reduces to the nil branch; cons reduces to the cons branch with head, tail, recursive result |
+| Vec | vnil reduces to the nil branch; vcons reduces to the step with predecessor index, head, tail, recursive result |
+| Bool | if true and if false reduce to the selected branch |
+
+These are computation rules for the named constructs. They are not a complete definition of the Phase 06 definitional-equality algorithm. The exact closure under reduction, δ/ζ/η policy, confluence argument, normalization theorem, and decision procedure remain Phase 06 obligations. Type-level computation is total; arbitrary Python execution, mutation, I/O, exceptions, or runtime side effects are not conversion steps.
+
+## 7. Inductive admissibility and positivity
+
+### 7.1 Declaration shape
+
+An admissible initial declaration must record:
+
+- its name and result universe;
+- parameter arity and the scope/type of each parameter;
+- index arity and the type of each index;
+- constructor names and field types;
+- the result family and constructor result indices;
+- the generated introduction/elimination rules and their computation equations;
+- the elimination universe policy;
+- the structural recursive argument(s) used by each recursor.
+
+Parameters must be uniform across recursive constructor occurrences in the initial fragment. Indices may vary, but every constructor result index must be well formed and belong to the declared index family. A constructor may not smuggle in an unrelated result family or an ill-scoped index.
+
+### 7.2 Strict positivity
+
+The initial positivity grammar distinguishes parameter occurrences from occurrences of the family currently being defined. The admissible positive forms include the recursive family itself, parameter/base shapes, products, sums, lists, vectors, and function types whose domain is recursion-free and whose codomain is strictly positive.
+
+For a function field D→C, the recursive family may not occur in D; it may occur strictly positively in C. Thus:
+
+\[
+\frac{\operatorname{RecFree}(D)\qquad \operatorname{StrictPos}(C)}
+     {\operatorname{StrictPos}(D\to C)}
+\]
+
+A declaration with a recursive occurrence in a function domain is rejected. An occurrence under an unsupported type constructor is not presumed positive: that constructor needs an explicit variance/positivity rule and a corresponding proof.
+
+The Lean artifact defines ConstructorShape, RecFree, HasRecursiveOccurrence, and StrictlyPositive. It proves that a recursion-free domain cannot contain a recursive occurrence and that a function field with a recursive domain occurrence cannot receive a StrictlyPositive certificate. This is a syntax-directed certificate discipline for the declared shape grammar, not yet a general checker for arbitrary user-defined USDT declarations.
+
+### 7.3 Initial family admissibility
+
+The initial declarations have these shapes:
+
+| Family | Parameters / indices | Recursive occurrence | Admissibility condition |
+|---|---|---|---|
+| Empty | none | none | no constructors; elimination only |
+| Unit | none | none | one nullary constructor |
+| Nat | none | none | successor recurses on its predecessor |
+| List A | uniform parameter A | List A in the cons tail | tail is a strict subterm |
+| Vec A n | uniform A; Nat index n | Vec A n in the cons tail, result index succ n | recursive tail has predecessor index |
+| Identity A a b | Type-valued carrier and two endpoints | no recursive field | one reflexivity constructor at equal endpoints |
+
+The host Lean declarations in DependentCore.lean check representative Π/Σ/identity and indexed-vector constructions using Lean's own kernel. This does not prove the soundness of a future USDT declaration checker or the admissibility of every possible indexed family.
+
+### 7.4 Elimination
+
+For the Type-valued initial families, the motive must be formed in the declared result sort and every branch must inhabit the motive instantiated at the corresponding constructor. This makes the eliminator's dependent result explicit rather than treating pattern matching as untyped control flow.
+
+Propositional inductive families and large elimination from Prop are outside Phase 02. They must be specified in Phase 03 alongside the chosen STT/HOL interpretation, classical policy, and propositional extensionality decisions.
+
+## 8. Termination of type-level recursive definitions
+
+The mandatory base fragment permits recursive definitions only when recursive calls are structurally decreasing on a designated inductive argument. For Nat, a successor branch receives its predecessor; for List, the cons branch receives the tail; for Vec, the cons branch receives the predecessor-indexed tail. Recursive calls on the original argument, a larger argument, or an unrelated runtime value are not accepted as structural recursion.
+
+A future well-founded extension must provide a relation R and a proof that R is well founded, together with a proof that every recursive call decreases according to R. The Lean artifact records this requirement as TerminationCertificate. The record is a certificate interface; it does not add a general object-language fixpoint or prove that arbitrary well-founded definitions are compatible with a decidable conversion algorithm.
+
+No unrestricted fix, general recursion, Python evaluation, effects, or runtime divergence is admitted during type formation. Phase 06 must prove normalization/termination for the exact type-level fragment used by conversion and state any restrictions needed to retain decidable checking.
+
+## 9. Context, weakening, and substitution obligations
+
+The Phase 01 context discipline remains authoritative. An extended context stores the newest variable's type in the preceding context. All binder instantiations use the existing capture-avoiding substituteTop and substituteTypeTop operations, with the binder counts in Phase 01.
+
+### 9.1 Weakening (USDT-M017)
+
+For a well-formed context extension and a derivable judgment:
+
+\[
+\frac{
+  \Gamma\ \mathsf{wf}
+  \qquad
+  \Gamma\vdash A:s
+  \qquad
+  \Delta;\Gamma\vdash t:T
+}{
+  \Delta;\Gamma,x:A\vdash
+  \operatorname{wk}(t):\operatorname{wk}(T)
+}
+\]
+
+The corresponding type-formation weakening result is required as well. This is a theorem about all specified Phase 02 judgments, not merely the fact that the syntax-renaming function exists.
+
+### 9.2 Substitution (USDT-M018)
+
+For a well-formed context and a typed replacement:
+
+\[
+\frac{
+  \Delta;\Gamma\vdash a:A
+  \qquad
+  \Delta;\Gamma,x:A\vdash t:T
+}{
+  \Delta;\Gamma\vdash
+  t[a/x]:T[a/x]
+}
+\]
+
+The type-formation version must also be proved. The proof must cover dependent codomains, pair components, identity motives, indexed motive/branch binders, and recursive eliminators. The result is not established by testing a few substitutions or by defining the substitution function.
+
+### 9.3 Combined context/substitution property (USDT-M002)
+
+USDT-M002 is the summary obligation that the selected typing judgments satisfy their context and substitution properties. It is discharged only when the required weakening and substitution families (including the type-formation cases and all Phase 02 constructors) are proved and cross-referenced. M017 and M018 remain separately tracked obligations.
+
+The Lean source currently proves only syntax-level equations for weakening a variable and substituting the newest/older variable. It does not prove M017, M018, or M002.
+
+## 10. Formalization and evidence boundary
+
+The research formalization is in formalization/lean/PyProof/DependentCore.lean. It uses the existing Phase 01 syntax module and the pinned Lean 4.37.0 toolchain, with Lean core/Std only.
+
+| Formal component | What it checks | What it does not establish |
+|---|---|---|
+| SortFormation, piResultSort, sigmaResultSort, identityResultSort, CumulativeSort | Sort successor, proposed Π/Σ/identity level arithmetic, and explicit cumulativity relation | Consistency/admissibility of the complete object calculus |
+| PiType, SigmaType, Identity, identityJ, identityTransport | Host-level dependent constructions and β/projection/J/transport computation | A derivation-preserving interpretation of every USDT typing rule |
+| ConstructorShape, RecFree, HasRecursiveOccurrence, StrictlyPositive | The stated strict-positivity certificate grammar and exclusion of recursive occurrences in function domains | A parser/checker for arbitrary inductive declarations or general indexed-family admissibility |
+| TerminationCertificate | A well-foundedness witness is required by the candidate general-recursion interface | A general object-language fixpoint, normalization, or decidable conversion |
+| weakenVariable, substituteNewestVariable, substituteOlderVariable | Basic de Bruijn action equations | Judgment-wide weakening/substitution preservation |
+
+Reproduction:
+
+    cd formalization/lean
+    lean --version
+    lake build
+    lake env lean PyProof.lean
+
+Lean is an external research checker for this artifact only. It is not the PyProof product kernel, and this Phase 02 use does not settle the project-wide proof-assistant decision in OPEN-PYP-004.
+
+## 11. Theorem and requirement mapping
+
+| Required result | Phase 02 evidence | Assessment |
+|---|---|---|
+| Universe hierarchy and formation | Sections 2–3; SortFormation and sort-algebra lemmas | Candidate rules and bounded algebra mechanized; full consistency/admissibility proof pending |
+| Dependent Π | Sections 3.3 and 4.2; host-level PiType and β lemma | Rule specified; object-level derivation system and full metatheory pending |
+| Dependent Σ | Sections 3.4 and 4.3; host-level SigmaType and projection lemmas | Rule specified; object-level derivation system and full metatheory pending |
+| Identity and J | Sections 3.5 and 4.4; host-level identity, transport, J and β lemma | Rule specified and host computation checked; relation to Phase 03 equality remains open |
+| Inductive types and indexed families | Section 5; initial Empty/Unit/Nat/List/Vec rules | Candidate declarations/eliminators specified; a full object-level inductive declaration checker remains incomplete |
+| Introduction/elimination/computation | Sections 4–6 | Candidate rule inventory supplied; complete derivation mechanization pending |
+| Substitution and context rules | Section 9 and syntax-level Lean equations | Syntax operations checked; M017/M018 judgment-preservation proofs remain open |
+| Positivity/admissibility | Section 7 and strict-positivity Lean certificates | Positive-shape discipline checked; general indexed-inductive admissibility remains open |
+| Type-level termination | Section 8 and TerminationCertificate | Structural/well-founded conditions specified; normalization proof is Phase 06 |
+
+Mandatory proof-register rows are USDT-M002, M003, M004, M017, M018, and M021. Their statuses are updated in the Proof Register; none is promoted to Mechanized metatheory merely because the reference module builds.
+
+## 12. Assumptions, open questions, and exclusions
+
+- OPEN-PYP-003: the universe hierarchy is proposed but awaits maintainer acceptance and its full admissibility/consistency argument.
+- OPEN-PYP-004: Lean 4.37.0 is pinned only for this research artifact; the project-wide research proof-assistant decision remains open.
+- The Phase 00 and Phase 01 reports remain In Review; the Phase 02 work is provisional until those entry gates are reconciled.
+- Phase 03 owns propositional connectives, quantifiers, Boolean/proposition interpretation, STT embedding, classical principles, and the relationship between the DTT identity family and the STT equality constructor.
+- Phase 06 owns the complete conversion algorithm, normalization, confluence/correctness, and decidability boundary.
+- Phase 07 owns integrated metatheory, logical consistency, and full soundness.
+- Phase 04/05 dynamic, state, aliasing, mutation, and runtime-effect rules are not added here.
+- The initial positivity certificate grammar is not a complete user-defined inductive declaration language. Unsupported constructors are rejected or remain unmodeled; they are not assumed positive.
+
+## 13. Acceptance decision and downstream restriction
+
+**Phase 02 status: In Review; not Accepted and not Conditionally Accepted.**
+
+The candidate specification and bounded formalization can be reviewed and used as provisional research material. They cannot yet be treated as the accepted foundation for Phase 03, Phase 04, conversion, the Rust kernel, or product claims.
+
+Acceptance requires, at minimum:
+
+1. reconciliation and acceptance of the required Phase 00/Phase 01 entry foundations under the current Phase Acceptance Criteria;
+2. maintainer disposition of ADR-PYP-003 and OPEN-PYP-003;
+3. the complete object-level derivation rules and a context-indexed typing formalization;
+4. proofs of USDT-M002, USDT-M017, and USDT-M018 for all Phase 02 constructors;
+5. the universe admissibility/consistency results required by USDT-M003 and M021;
+6. a general inductive admissibility result for the declared inductive language under USDT-M004;
+7. eligible independent mathematical review of the exact PR head, source, assumptions, and axiom report;
+8. the maintainer's explicit phase decision.
+
+The current submission does not satisfy items 1, 3–7. Therefore it does not claim the required mathematical results have all been gained.
+
+## 14. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-27 | Initial Phase 02 dependent-core proposal, rule inventory, bounded Lean reference model, theorem mapping, and explicit acceptance boundary |
