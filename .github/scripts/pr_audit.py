@@ -23,7 +23,7 @@ REQUIRED_SECTIONS = (
 )
 
 AREA_RULES = (
-    ("USDT specification", ("docs/usdt/", "docs/plans/", "docs/research/")),
+    ("USDT specification", ("docs/usdt/", "docs/math/", "docs/plans/", "docs/research/")),
     ("Python semantics", ("docs/python-semantics/", "python/")),
     ("verification", ("docs/verification/", "crates/pyproof-verification/")),
     ("Rust/kernel", ("crates/",)),
