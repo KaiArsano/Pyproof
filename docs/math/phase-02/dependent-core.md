@@ -56,15 +56,7 @@ No rule gives Typeᵢ : Typeᵢ, and no rule gives Prop : Prop. The hierarchy is
 
 ### 3.2 Cumulativity
 
-Cumulativity is a separate sort inclusion, not definitional equality:
-
-\[
-\frac{\Gamma\vdash A:\mathsf{Type}_i \qquad i\le j}
-     {\Gamma\vdash A:\mathsf{Type}_j}
-\quad(\textsc{Cum-Type})
-\]
-
-The corresponding type-formation rule is:
+Cumulativity is a separate sort inclusion, not definitional equality. The corresponding type-formation rule is:
 
 \[
 \frac{\Delta;\Gamma\vdash A:\mathsf{Type}_i\qquad i\le j}
@@ -176,6 +168,14 @@ The initial Type₀ data types are:
 \[
 \mathsf{Empty},\ \mathsf{Unit},\ \mathsf{Bool},\
 \mathsf{Int},\ \mathsf{Nat} : \mathsf{Type}_0.
+\]
+
+Their constant-formation rules are included in the Phase 02 fragment:
+
+\[
+\frac{}{\Delta;\Gamma\vdash C:\mathsf{Type}_0}
+\qquad
+(C\in\{\mathsf{Empty},\mathsf{Unit},\mathsf{Bool},\mathsf{Int},\mathsf{Nat}\}).
 \]
 
 The primitive Boolean and integer literals have these typing rules:
@@ -332,6 +332,8 @@ No rule identifies all identity proofs, and no K/UIP principle is introduced. Th
 ## 5. Initial inductive families
 
 The Phase 02 initial Type-valued fragment comprises Empty, Unit, Nat, List A, and indexed Vec A n, together with the Type-valued identity family. Bool and Int remain primitive computational base types as described above.
+
+In the eliminator rules below, s_P ranges over Prop or Type_j, as allowed by the large-elimination policy in Section 7.4. The motive's sort and the branch types must be checked in their indicated extended contexts; s_P is not an implicit permission to eliminate a Prop-valued inductive into arbitrary Type.
 
 ### 5.1 Empty
 
