@@ -95,6 +95,7 @@ The policy requires, at minimum:
 
 - a formal universe-formation and cumulative-typing system;
 - admissibility of the Π/Σ closure rules;
+- a proof or precise admissibility argument for large elimination of the named Type-valued initial families into Prop and Type_j;
 - an explicit restriction for eliminating proofs from Prop into Type when Phase 03 defines propositional inductives;
 - an object-level metatheory establishing the selected universe properties under exact assumptions;
 - a clear account of the interaction with inductive closure and conversion.
