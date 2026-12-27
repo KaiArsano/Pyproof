@@ -64,7 +64,7 @@ Cumulativity is a separate sort inclusion, not definitional equality. The corres
 \quad(\textsc{Cum-Type}).
 \]
 
-The proposal does not cumulate a proposition P:Prop into Typeᵢ. Prop remains cumulative to itself. Cumulativity may be implemented as a separate admissible formation rule, but it must never be represented as definitional equality of universe expressions.
+The proposal does not cumulate a proposition P:Prop into Typeᵢ. Prop remains cumulative to itself. Cumulativity is a separate formation principle and must never be represented as definitional equality of universe expressions.
 
 ### 3.3 Dependent products
 
@@ -302,13 +302,13 @@ For the existing identityElim constructor, the motive binder order is exactly:
 \Gamma,\ x:A,\ y:A,\ p:\operatorname{Id}_A(x,y).
 \]
 
-The reflexivity branch is checked in Γ,x:A. The carrier A is inferred from the witness type; it is not an additional core AST argument.
+The reflexivity branch is checked in Γ,x:A. The motive sort s_P may be Prop or Type_j under the Phase 02 large-elimination policy. The carrier A is inferred from the witness type; it is not an additional core AST argument.
 
 \[
 \frac{
 \begin{array}{c}
 \Gamma\vdash A:\mathsf{Type}_i\\
-\Gamma,x:A,y:A,p:\operatorname{Id}_A(x,y)\vdash P:\mathsf{Type}_j\\
+\Gamma,x:A,y:A,p:\operatorname{Id}_A(x,y)\vdash P:s_P\\
 \Gamma,x:A\vdash d:P[x,x,\mathsf{refl}(x)]\\
 \Gamma\vdash a:A \qquad \Gamma\vdash b:A\\
 \Gamma\vdash e:\operatorname{Id}_A(a,b)
