@@ -3,15 +3,15 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE01-REPORT-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Report date | 2026-12-26 |
+| Report date | 2026-12-27 |
 | Phase | Stage I / Phase 01 — Unified syntax and judgments |
 | Base commit | f4169d5b2416815ba300151916c67b67a80d2563 |
 | Working branch | research/phase01-unified-judgments-2026-12 |
-| Formalization commit | 81c3fe70cab0c504935b59e7f6b0f82872012f06 |
-| Final PR head | 2676fe39fb598af1d66083bcdd13a779ec6bcc1d |
+| Formalization commit | 0a5227eb1acc22313fb1a69f871aeb8d5d238212 |
+| Verified code/specification revision | 0a5227eb1acc22313fb1a69f871aeb8d5d238212 |
 | Review PR | [#8 — Stage I Phase 01: unified syntax and structural judgments](https://github.com/KaiArsano/Pyproof/pull/8) |
 
 ## 1. Executive disposition
@@ -47,6 +47,26 @@ The syntax is indexed by context depth, and each local variable occurrence is a 
 
 Boundary: `JudgmentFamily` predicates are interfaces. Their complete calculus inference rules are deliberately allocated to Phases 02–06. The two M001 theorems package explicit well-formedness premises with already-given typing/proof premises; they do not derive typing rules, show arbitrary judgments derivable, or establish soundness of arbitrary relations supplied to the interface.
 
+### Grammar completeness — resolved at the syntax level
+
+**Assessment: complete shared syntax inventory for the Phase 01 grammar; introduction/elimination typing and computation rules remain deferred.**
+
+The review's missing-constructor examples are covered by explicit Expr constructors and mirrored in the mathematical specification:
+
+| Type/proposition | Introduction syntax | Elimination syntax |
+|---|---|---|
+| Unit | unitLiteral | unitElim |
+| Nat | naturalZero, naturalSucc | naturalElim |
+| List | listNil, listCons | listElim |
+| Vec | vectorNil, vectorCons | vectorElim |
+| Truth | truthIntro | truthElim |
+| Falsity / Empty | No introduction form | emptyElim into an explicitly supplied target type |
+| Disjunction | disjunctionLeft, disjunctionRight | disjunctionElim |
+
+The rest of the shared grammar is covered by existing common forms: Boolean literals and conditional; integer literals and addition; lambda/application for products and implications/quantification; pair/projections for dependent pairs, conjunction, and existential witnesses; and reflexivity/identity elimination for identity syntax. The mathematical specification records these encodings and the exact motive/branch binder depths for the dependent eliminators.
+
+This closes the syntax-completeness finding without claiming the calculus rules are complete. The new constructors are AST forms only: their typing, admissibility, and computation rules remain Phase 02/03 work. Renaming and substitution traverse the new forms with the declared binder lifts; the successful pinned Lean build checks that the mutual syntax and transformations are exhaustive and well typed.
+
 ### USDT-M024 — Context extension, declaration formation, and environment well-formedness are preserved
 
 **Assessment: conditional structural lemmas compile under Lean 4.37.0; independent review pending.**
@@ -70,13 +90,13 @@ Reproduce locally with:
     lake build
     lake env lean PyProof.lean
 
-The corrected Lean source compiled on formalization commit `81c3fe70cab0c504935b59e7f6b0f82872012f06`. After synchronizing the specification and gate documents, all checks passed again on the final PR head `2676fe39fb598af1d66083bcdd13a779ec6bcc1d`:
+The completed Phase 01 term grammar and Lean source compiled on exact code/specification revision `0a5227eb1acc22313fb1a69f871aeb8d5d238212`. After synchronizing the specification and gate documents, all checks passed again on the final PR head `0a5227eb1acc22313fb1a69f871aeb8d5d238212`:
 
 | Check | Result | Run |
 |---|---|---|
-| Lean 4.37.0 structural formalization (`lake build` and `lake env lean PyProof.lean`) | Success | [#51919878998](https://github.com/KaiArsano/Pyproof/actions/runs/51919878998) |
-| Documentation validation | Success | [#51919879092](https://github.com/KaiArsano/Pyproof/actions/runs/51919879092) |
-| PR inventory and evidence audit | Success | [#51919879056](https://github.com/KaiArsano/Pyproof/actions/runs/51919879056) |
+| Lean 4.37.0 structural formalization (`lake build` and `lake env lean PyProof.lean`) | Success | [#52085309358](https://github.com/KaiArsano/Pyproof/actions/runs/52085309358) |
+| Documentation validation | Success | [#52085309377](https://github.com/KaiArsano/Pyproof/actions/runs/52085309377) |
+| PR inventory and evidence audit | Success | [#52085309407](https://github.com/KaiArsano/Pyproof/actions/runs/52085309407) |
 
 The Lean job used Lean 4.37.0 with Lean core/Std only and no Mathlib dependency. The axiom report for the named theorems was:
 
@@ -104,7 +124,7 @@ The independent verification report supplied for the prior PR head identified th
 
 | Item | Evidence |
 |---|---|
-| Phase 01 plan: one grammar | unified-calculus.md, Sections 3–4; CoreSyntax.lean |
+| Phase 01 plan: complete shared grammar | unified-calculus.md, Sections 3–4; CoreSyntax.lean; introduction/elimination syntax inventory above |
 | Phase 01 plan: well-formed contexts/declarations | unified-calculus.md, Sections 5–8; ContextWellFormed, DeclarationWellFormed, EnvironmentWellFormed |
 | Phase 01 plan: global type/term declaration lookup | TypeNameLookup, TermNameLookup, typeNameLookupSortWellFormed, termNameLookupTypeWellFormed, JudgmentFamily.globalTypeFormation/globalTermTyping |
 | Phase 01 plan: unified formation/typing judgments | JudgmentFamily.typeFormation and .typing; one common context and syntax |
@@ -143,3 +163,9 @@ USDT-M017 and USDT-M018 remain Not started. The existence of renaming/substituti
 | 0.1.0 | 2026-12-26 | Initial Phase 01 completion and gate report |
 | 0.2.0 | 2026-12-26 | Recorded initial exact-head CI success and axiom dependencies |
 | 0.3.0 | 2026-12-26 | Addressed independent-review findings on global declaration lookup, identity-eliminator carrier notation, and syntactic runtime values; recorded corrected exact-head CI and lookup theorem axiom dependencies |
+| 0.4.0 | 2026-12-27 | Completed and checked missing Unit/Nat/List/Vec and logical term syntax, recorded dependent binder scopes, and synchronized evidence to the exact grammar-complete code/specification revision |
+
+
+## 10. Evidence synchronization note
+
+The exact-head checks listed in Section 5 are tied to code/specification revision 0a5227eb1acc22313fb1a69f871aeb8d5d238212. The subsequent evidence-synchronization commit changes only the report, work tracker, proof register, and research README; it does not modify CoreSyntax.lean or the authoritative grammar. Any CI checks on that documentation-only follow-up are separately visible on PR #8. This separation keeps the artifact revision and the evidence-record revision explicit rather than attributing a workflow run to a different source SHA.

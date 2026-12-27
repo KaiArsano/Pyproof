@@ -17,7 +17,7 @@
 
 | Module | Scope | Claim boundary |
 |---|---|---|
-| \`PyProof/CoreSyntax.lean\` | Mutually indexed type/term syntax; de Bruijn renaming and substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by \`JudgmentFamily\`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
+| \`PyProof/CoreSyntax.lean\` | Mutually indexed type/term syntax including Unit/Nat/List/Vec and propositional constructors with dependent eliminators; de Bruijn renaming/substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by \`JudgmentFamily\`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
 | \`PyProof.lean\` | Axiom-dependency report for the named lookup and M001/M024 theorems | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
@@ -34,7 +34,7 @@ The unified \`JudgmentFamily\` requires both \`globalTypeFormation\` and \`globa
 
 The identity eliminator's carrier is an inferred typing annotation, not a separately stored core-term argument. Its type is inferred from the witness's identity type, while the motive and endpoints are checked against the same carrier.
 
-\`RuntimeResult.value\` now carries \`Value n\`, which pairs an expression with a proof of \`SyntacticValue\`. The value predicate admits lambda abstractions, Boolean and integer literals, pairs of values, reflexivity proofs over values, dynamic packages of values, descriptors of values, and evidence tokens whose subject and descriptor are values. Arbitrary unevaluated expressions cannot inhabit the value result constructor.
+\`RuntimeResult.value\` now carries \`Value n\`, which pairs an expression with a proof of \`SyntacticValue\`. The value predicate admits lambda abstractions; Unit values; natural zero/successor values; Boolean and integer literals; recursively formed list/vector values; Truth introduction; disjunction injections containing values; pairs; reflexivity proofs; dynamic packages; descriptors; and evidence tokens with value subjects/descriptors. Eliminators, arbitrary applications, and other unevaluated expressions are not admitted merely by having an Expr constructor. Arbitrary unevaluated expressions cannot inhabit the value result constructor.
 
 The functions for renaming and substitution are definitions. They are not proofs of identity, composition, weakening preservation, or substitution preservation. USDT-M017 and USDT-M018 remain open.
 
@@ -42,7 +42,7 @@ No full calculus soundness, type safety, normalization, confluence, decidability
 
 ## Exact-head verification and axiom dependencies
 
-The corrected source compiled on commit \`81c3fe70cab0c504935b59e7f6b0f82872012f06\` using Lean 4.37.0. The exact-head workflow passed the pinned toolchain check, unfinished-proof-placeholder guard, \`lake build\`, and \`lake env lean PyProof.lean\`.
+The grammar-complete source compiled on exact code/specification revision \`0a5227eb1acc22313fb1a69f871aeb8d5d238212\` using Lean 4.37.0. The exact-head workflow passed the pinned toolchain check, unfinished-proof-placeholder guard, \`lake build\`, and \`lake env lean PyProof.lean\`.
 
 | Theorem | Lean-reported dependencies |
 |---|---|
@@ -57,8 +57,25 @@ The corrected source compiled on commit \`81c3fe70cab0c504935b59e7f6b0f82872012f
 No project-specific axioms or unfinished proof placeholders are declared. Lean's built-in dependencies remain part of the trust record; these theorems are not described as axiom-free.
 
 The final PR-head CI runs were:
-- Lean formalization: [run #51919878998](https://github.com/KaiArsano/Pyproof/actions/runs/51919878998) — success.
-- Documentation validation: [run #51919879092](https://github.com/KaiArsano/Pyproof/actions/runs/51919879092) — success.
-- PR inventory and evidence audit: [run #51919879056](https://github.com/KaiArsano/Pyproof/actions/runs/51919879056) — success.
+- Lean formalization: [run #52085309358](https://github.com/KaiArsano/Pyproof/actions/runs/52085309358) — success.
+- Documentation validation: [run #52085309377](https://github.com/KaiArsano/Pyproof/actions/runs/52085309377) — success.
+- PR inventory and evidence audit: [run #52085309407](https://github.com/KaiArsano/Pyproof/actions/runs/52085309407) — success.
 
 These results verify compilation and repository checks. They do not constitute the second independent mathematical review, full calculus soundness, or maintainer acceptance.
+
+
+## Complete Phase 01 term grammar
+
+The shared term AST includes syntax corresponding to each type/proposition constructor in the Phase 01 specification. In addition to the pre-existing lambda/application, pair/projection, identity, Boolean, integer, and dynamic forms, the grammar contains:
+
+| Family | Core syntax |
+|---|---|
+| Unit | unitLiteral, unitElim |
+| Nat | naturalZero, naturalSucc, naturalElim |
+| List | listNil, listCons, listElim |
+| Vec | vectorNil, vectorCons, vectorElim |
+| Truth | truthIntro, truthElim |
+| Falsity/Empty | emptyElim (no introduction form) |
+| Disjunction | disjunctionLeft, disjunctionRight, disjunctionElim |
+
+The vector motive binds a length and vector (two binders), and its cons branch binds predecessor length, head, tail, and induction hypothesis (four binders). The list cons branch binds head, tail, and induction hypothesis (three); the natural successor branch binds predecessor and induction hypothesis (two). Unit/Truth motives bind one value/proof; the disjunction motive and each branch bind one proof. These arities are reflected in both renaming and capture-avoiding substitution. The grammar adds no typing, positivity/admissibility, or computation rules; those remain Phase 02/03 obligations. Conjunction uses pair/projection; implication and universal quantification use lambda/application; existential uses pair/projection; equivalence is represented by a pair of implications.
