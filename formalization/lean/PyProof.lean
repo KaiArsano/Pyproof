@@ -16,11 +16,27 @@ import PyProof.DependentCore
 #print axioms PyProof.CoreSyntax.usdtM024_theoremDeclarationFormation
 #print axioms PyProof.CoreSyntax.usdtM024_environmentExtensionPreservesWF
 
+#print axioms PyProof.DependentCore.propFormsAtTypeZero
+#print axioms PyProof.DependentCore.typeFormsAtSuccessor
+#print axioms PyProof.DependentCore.typeUniverseStrictlyIncreases
+#print axioms PyProof.DependentCore.piIntoPropIsImpredicative
+#print axioms PyProof.DependentCore.piIntoTypeUsesMaximum
+#print axioms PyProof.DependentCore.sigmaTypeClosure
+#print axioms PyProof.DependentCore.sigmaDoesNotClosePropDomain
+#print axioms PyProof.DependentCore.sigmaDoesNotClosePropCodomain
+#print axioms PyProof.DependentCore.identityStaysInCarrierUniverse
+#print axioms PyProof.DependentCore.identityDoesNotUsePropCarrier
+#print axioms PyProof.DependentCore.typeCumulativity
+#print axioms PyProof.DependentCore.typeCumulativityTransitive
+#print axioms PyProof.DependentCore.propDoesNotCumulativelyEnterType
+
 #print axioms PyProof.DependentCore.piBeta
 #print axioms PyProof.DependentCore.sigmaFirstProjectionBeta
 #print axioms PyProof.DependentCore.sigmaSecondProjectionBeta
 #print axioms PyProof.DependentCore.identityTransportRefl
 #print axioms PyProof.DependentCore.identityJBeta
+#print axioms PyProof.DependentCore.Vec.mapIdentity
+#print axioms PyProof.DependentCore.Vec.mapComposition
 #print axioms PyProof.DependentCore.recursionFreeExcludesOccurrence
 #print axioms PyProof.DependentCore.recursiveFunctionDomainIsRejected
 #print axioms PyProof.DependentCore.terminationCertificateIsWellFounded
