@@ -27,7 +27,7 @@ An ADR records a decision; it does not replace the detailed specification that g
 ## 4. Current decisions and proposals
 
 - [ADR-PYP-001 — Kernel assurance target](ADR-PYP-001-kernel-assurance.md)
-- [ADR-PYP-002 — Gradual typing policy](ADR-PYP-002-graduality-policy.md) — In Review; decision disposition Pending.
+- [ADR-PYP-002 — Gradual typing policy](ADR-PYP-002-graduality-policy.md) — In Review; decision disposition Pending.\n- [ADR-PYP-003 — Proposed universe hierarchy](ADR-PYP-003-universe-hierarchy.md) — In Review; decision disposition Pending.
 
 ## 5. Template
 
