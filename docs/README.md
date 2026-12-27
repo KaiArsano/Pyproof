@@ -17,6 +17,10 @@
 ## Research and execution
 
 - [Mathematical Work Plan](plans/mathematical-work-plan.md)
+- [Stage I mathematical work index](math/README.md)
+- [Phase 01 — Unified syntax and judgments](math/phase-01/unified-calculus.md)
+- [Phase 01 completion and gate report](math/phase-01/phase-report.md)
+- [Phase 01 TODO](plans/phase-01-todo.md)
 - [Phase Acceptance Criteria](plans/phase-acceptance-criteria.md)
 - [Initial Milestones](plans/milestones.md)
 - [Proof Register](research/proof-register.md)
