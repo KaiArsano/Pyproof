@@ -1,7 +1,7 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.6  
+**Version:** 0.2.7  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
@@ -31,9 +31,9 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
 |---|---|---:|---|---|---|---|
 | USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Complete shared term grammar, formal syntax, declaration lookup, mandatory judgment interfaces, and formation evidence | Lean 4.37.0; exact code/specification revision 0a5227eb1acc22313fb1a69f871aeb8d5d238212; Lean run #52085309358; second reviewer pending | Mechanized metatheory |
-| USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
-| USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
-| USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
+| USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Complete context-indexed derivation rules and general weakening/substitution preservation for the declared Phase 02 judgments | Candidate rules and binder-scoped syntax operations in `DependentCore.lean`; no object-level typing derivation system or preservation proof; independent review pending | In progress |
+| USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules plus object-level admissibility/consistency metatheory for the integrated calculus | Candidate Prop/Type hierarchy and bounded sort-algebra lemmas in `DependentCore.lean`; no consistency theorem for USDT; ADR-PYP-003 and maintainer decision pending | In progress |
+| USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal general positivity/admissibility result for the declared inductive language and generated eliminators | Restricted `ConstructorShape`/`StrictlyPositive` certificate relation and negative function-domain lemma; no general declaration checker or indexed-family admissibility theorem | In progress |
 | USDT-M005 | The selected STT embedding preserves typing and derivations. | 03 | M001–M004, M020 | Embedding and preservation proof | TBD | Not started |
 | USDT-M006 | The selected STT fragment is conservative under the declared translation/logic, or its precise limitation/counter-result is documented. | 03 | M005, M020 | Formal proof or explicit counter-result and scope | TBD | Not started |
 | USDT-M007 | State-independent dynamic refinement is justified by valid runtime evidence. | 04 | M001–M004 | Typing and operational safety proof for the immutable/state-independent fragment | TBD | Not started |
@@ -46,11 +46,11 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | USDT-M014 | Reduction is confluent or the named alternative conversion-correctness property holds. | 07 | M010–M011 | Formal proof | TBD | Not started |
 | USDT-M015 | The selected logical foundation is consistent under explicitly stated assumptions. This is distinct from universe admissibility. | 07 | M003, M020 | Relative/absolute consistency argument with assumption register | TBD | Not started |
 | USDT-M016 | The integrated dynamic extension is sound for the exact adopted rules and semantics. | 07 | M007–M009, M022, M023 | Formal proof over integrated operational semantics | TBD | Not started |
-| USDT-M017 | Weakening is admissible for the specified judgments. | 02/07 | M001 | Separate theorem and proof | TBD | Not started |
-| USDT-M018 | Substitution preserves well-formedness and typing for the specified judgments. | 02/07 | M001, M017 | Separate theorem and proof | TBD | Not started |
+| USDT-M017 | Weakening is admissible for the specified judgments. | 02/07 | M001 | Separate theorem and proof for type formation and typing across all Phase 02 constructors | `weakenVariable` proves only a syntax-level de Bruijn equation; judgment-level type-formation/typing preservation is not proved | In progress |
+| USDT-M018 | Substitution preserves well-formedness and typing for the specified judgments. | 02/07 | M001, M017 | Separate theorem and proof for type formation and typing across all Phase 02 constructors | `substituteNewestVariable` and `substituteOlderVariable` prove only syntax-level equations; judgment-level preservation is not proved | In progress |
 | USDT-M019 | Canonical forms holds for each relevant type/value constructor and permitted runtime outcome. | 07 | M001–M004, M007, M009 | Constructor-by-constructor theorem family | TBD | Not started |
 | USDT-M020 | Classical principles and extensions preserve the declared logical properties under their explicit assumptions. | 03/07 | Selected STT/logical policy | Separate soundness/consistency result per adopted extension | TBD | Not started |
-| USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
+| USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe admissibility metatheory | Candidate sort formation/closure functions and algebraic lemmas in `DependentCore.lean`; no object-level admissibility proof for the complete hierarchy or inductive closure | In progress |
 | USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
 | USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
 | USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Lean 4.37.0; exact code/specification revision 0a5227eb1acc22313fb1a69f871aeb8d5d238212; Lean run #52085309358; conditional structural scope; second reviewer pending | Mechanized metatheory |
@@ -142,3 +142,10 @@ The second independent verification confirmed that the prior global lookup, iden
 The motive and branch contexts are indexed by their binder arities; renameExpr and substituteExpr traverse these constructors with the matching lifts. The exact code/specification revision is 0a5227eb1acc22313fb1a69f871aeb8d5d238212. Its exact-head CI passed: Lean 4.37.0 [#52085309358](https://github.com/KaiArsano/Pyproof/actions/runs/52085309358), documentation validation [#52085309377](https://github.com/KaiArsano/Pyproof/actions/runs/52085309377), and PR audit [#52085309407](https://github.com/KaiArsano/Pyproof/actions/runs/52085309407).
 
 This is a syntax-completeness correction, not a claim that the new constructors' typing, computation, or admissibility rules are complete. Those rules remain allocated to Phases 02/03. USDT-M001/M024 remain mechanized structural evidence at their stated scope; independent review, Phase 00 disposition, and maintainer approval remain pending. USDT-M017/M018 remain open.
+
+
+## 12. Phase 02 candidate reference formalization update (2026-12-27)
+
+The Phase 02 branch adds `formalization/lean/PyProof/DependentCore.lean` under Lean 4.37.0. It checks a proposed sort-algebra encoding, selected host-level Π/Σ/identity and indexed-vector examples, a restricted strict-positivity certificate language, a well-foundedness-certificate interface, and a few syntax-level de Bruijn weakening/substitution equations. `PyProof.lean` reports the axiom dependencies of the named reference results. The artifact does not encode a context-indexed USDT derivation system, a complete object-level universe calculus, or a general inductive declaration checker.
+
+Accordingly, M002/M003/M004/M017/M018/M021 are **In progress**, not Mechanized metatheory. A successful Lean build will establish only that the stated Lean declarations type-check under the pinned toolchain. It will not establish object-level USDT consistency, general positivity/admissibility, or judgment-wide weakening/substitution. The Phase 02 specification and gate report contain the claim-by-claim limitations and required closure evidence. Independent review and maintainer disposition remain pending.
