@@ -25,7 +25,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] State a restricted strict-positivity discipline, indexed-family formation conditions, and a structural termination policy.
 - [x] Add the bounded Lean 4.37.0 reference formalization for sort algebra, host Π/Σ/identity calculations, vector examples, positivity certificates, well-foundedness certificates, and syntax-level substitution/weakening equations.
 - [x] Extend the Lean axiom-dependency report for the named Phase 02 reference results.
-- [x] Add a Phase 02 requirement/theorem assessment and explicit acceptance boundary.
+- [x] Add a Phase 02 requirement/theorem assessment and explicit acceptance boundary.\n- [x] Run the amended PR-head Lean 4.37.0, Phase 01 regression, documentation-validation, and PR-audit workflows; record all four successful run IDs in the gate report.
 - [ ] Complete a context-indexed object-level derivation system for every Phase 02 formation and typing rule.
 - [ ] Prove USDT-M002, USDT-M017, and USDT-M018 for the complete Phase 02 constructor and judgment families.
 - [ ] Prove universe admissibility/consistency required by USDT-M003 and USDT-M021 for the selected integrated calculus.
