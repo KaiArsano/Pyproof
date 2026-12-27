@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-OPEN-001 |
-| Version | 0.2.2 |
+| Version | 0.2.3 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Unresolved mathematical and engineering decisions that constrain phase acceptance |
@@ -25,8 +25,8 @@ This register records unresolved questions, not approved rules. Research may pro
 | OPEN-PYP-009 | Has the minimum end-to-end prototype been reproduced at the reference target? | Yes for the declared CPython 3.15.3 hosted profile: PR #7 workflow run [#23](https://github.com/KaiArsano/Pyproof/actions/runs/51732651875), job 159925022016, checked out merge commit ad8bef15725ae69b26f04d1a6f33bfd541e3d6a8; the candidate certificate was accepted and all eight tests passed. This is finite pilot evidence, not a semantic correspondence theorem. | Project Maintainer | Phase 00/01 research gate | Closed for declared pilot subset |
 | OPEN-PYP-010 | What native-extension boundary is claimed? | Define explicit contracts, unsupported behavior, ABI assumptions, memory ownership, and per-extension conformance obligations. | Project Maintainer | Before Phase 08 acceptance | Open |
 | OPEN-PYP-011 | Which concurrency and async semantics are required in the long-term product? | Distinguish sequential semantics, cooperative async scheduling, GIL-enabled OS-thread concurrency, and free-threaded execution; specify the proof obligations for each selected scope. | Project Maintainer | Before Phase 08/09 corresponding claims | Open |
-| OPEN-PYP-013 | What is the exact supported inductive declaration language and positivity checker? | Fix the accepted grammar for parameters, indices, nested/mutual families, constructor fields, variance, positivity, eliminator generation, and structural recursion. The Phase 02 `ConstructorShape` certificate covers only its explicitly listed shape grammar and is not a general declaration checker. | Project Maintainer | Before Phase 02 acceptance | Open |
 | OPEN-PYP-012 | How are CPython integer resource failures represented in the semantic model? | Separate mathematical integer arithmetic from finite-resource CPython execution; specify the conditions for allocation failure, interruption, and the exact outcome set before making unbounded runtime claims. The pilot contracts resource exhaustion away and does not prove this question. | Project Maintainer | Before Phase 08 integer correspondence beyond the pilot contract | Open |
+| OPEN-PYP-013 | What is the exact supported inductive declaration language and positivity checker? | Fix the accepted grammar for parameters, indices, nested/mutual families, constructor fields, variance, positivity, eliminator generation, and structural recursion. The Phase 02 `ConstructorShape` certificate covers only its explicitly listed shape grammar and is not a general declaration checker. | Project Maintainer | Before Phase 02 acceptance | Open |
 
 ## Closure rule
 
