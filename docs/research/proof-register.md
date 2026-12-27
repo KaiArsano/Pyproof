@@ -1,7 +1,7 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.7  
+**Version:** 0.2.8  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
@@ -149,3 +149,6 @@ This is a syntax-completeness correction, not a claim that the new constructors'
 The Phase 02 branch adds `formalization/lean/PyProof/DependentCore.lean` under Lean 4.37.0. It checks a proposed sort-algebra encoding, selected host-level Π/Σ/identity and indexed-vector examples, a restricted strict-positivity certificate language, a well-foundedness-certificate interface, and a few syntax-level de Bruijn weakening/substitution equations. `PyProof.lean` reports the axiom dependencies of the named reference results. The artifact does not encode a context-indexed USDT derivation system, a complete object-level universe calculus, or a general inductive declaration checker.
 
 Accordingly, M002/M003/M004/M017/M018/M021 are **In progress**, not Mechanized metatheory. A successful Lean build will establish only that the stated Lean declarations type-check under the pinned toolchain. It will not establish object-level USDT consistency, general positivity/admissibility, or judgment-wide weakening/substitution. The Phase 02 specification and gate report contain the claim-by-claim limitations and required closure evidence. Independent review and maintainer disposition remain pending.
+
+
+Phase 02 exact-head check note (2026-12-27): On PR #9 head `2134b18a5d359f0f6de997277b4d6604a27f9f60`, Lean 4.37.0 workflow #52088690965 passed `lake build`, the no-`sorry`/`admit` guard, and the expanded `#print axioms` report. Documentation validation #52088691099, PR audit #52088690997, and the Phase 01 formalization regression #52088690968 also passed. The detailed Phase 02 axiom inventory is in [the Phase 02 gate report](../math/phase-02/phase-report.md). These are reproducibility checks, not independent verification or discharge of the open theorem obligations.
