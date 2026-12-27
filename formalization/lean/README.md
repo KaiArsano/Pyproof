@@ -1,4 +1,4 @@
-# PyProof Phase 01 research formalization
+# PyProof Phase 01–02 research formalization
 
 **Status:** Research-only; not the PyProof product kernel and not an approved complete USDT calculus.
 
@@ -38,7 +38,7 @@ The identity eliminator's carrier is an inferred typing annotation, not a separa
 
 The functions for renaming and substitution are definitions. They are not proofs of identity, composition, weakening preservation, or substitution preservation. USDT-M017 and USDT-M018 remain open.
 
-No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed. Lean is a research checker for this Phase 01 artifact only; it is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
+No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed.\n\n## Phase 02 formalization boundary\n\n`PyProof/DependentCore.lean` imports the existing Phase 01 syntax and checks bounded candidate rules and constructions. `SortFormation`, the `piResultSort`/`sigmaResultSort`/`identityResultSort` functions, and `CumulativeSort` formalize the proposed sort algebra. `PiType`, `SigmaType`, and the host `Identity` family provide Lean-host examples of computation and transport. The `ConstructorShape` certificate grammar excludes recursive occurrences in function domains; it is not a parser or complete positivity checker for arbitrary inductive declarations. `TerminationCertificate` contains a well-founded relation proof but does not itself define a recursive object-language term. The weakening/substitution lemmas concern syntax expressions only.\n\nThe Phase 02 report and proof register keep USDT-M002/M003/M004/M017/M018/M021 open or in progress: no object-level consistency or general typing-preservation theorem is claimed. The module remains research-only under Lean 4.37.0; it is not the product Rust kernel. Lean is a research checker for this Phase 01 artifact only; it is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
 
 ## Exact-head verification and axiom dependencies
 
