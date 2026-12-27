@@ -100,6 +100,37 @@ mutual
     | reflexivity {n : Nat} (value : Expr n) : Expr n
     | identityElim {n : Nat} (motive : TypeExpr (n + 3))
         (base : Expr (n + 1)) (left right witness : Expr n) : Expr n
+    | unitLiteral {n : Nat} : Expr n
+    | unitElim {n : Nat} (motive : TypeExpr (n + 1))
+        (unitCase : Expr n) (value : Expr n) : Expr n
+    | naturalZero {n : Nat} : Expr n
+    | naturalSucc {n : Nat} (predecessor : Expr n) : Expr n
+    | naturalElim {n : Nat} (motive : TypeExpr (n + 1))
+        (zeroCase : Expr n) (succCase : Expr (n + 2))
+        (value : Expr n) : Expr n
+    | listNil {n : Nat} (element : TypeExpr n) : Expr n
+    | listCons {n : Nat} (element : TypeExpr n)
+        (head tail : Expr n) : Expr n
+    | listElim {n : Nat} (element : TypeExpr n)
+        (motive : TypeExpr (n + 1)) (nilCase : Expr n)
+        (consCase : Expr (n + 3)) (value : Expr n) : Expr n
+    | vectorNil {n : Nat} (element : TypeExpr n) : Expr n
+    | vectorCons {n : Nat} (element : TypeExpr n)
+        (head tail : Expr n) : Expr n
+    | vectorElim {n : Nat} (element : TypeExpr n)
+        (motive : TypeExpr (n + 2)) (nilCase : Expr n)
+        (consCase : Expr (n + 4)) (value : Expr n) : Expr n
+    | truthIntro {n : Nat} : Expr n
+    | truthElim {n : Nat} (motive : TypeExpr (n + 1))
+        (truthCase : Expr n) (proof : Expr n) : Expr n
+    | emptyElim {n : Nat} (target : TypeExpr n)
+        (impossible : Expr n) : Expr n
+    | disjunctionLeft {n : Nat} (rightType : TypeExpr n)
+        (proof : Expr n) : Expr n
+    | disjunctionRight {n : Nat} (leftType : TypeExpr n)
+        (proof : Expr n) : Expr n
+    | disjunctionElim {n : Nat} (motive : TypeExpr (n + 1))
+        (leftCase rightCase : Expr (n + 1)) (proof : Expr n) : Expr n
     | trueLiteral {n : Nat} : Expr n
     | falseLiteral {n : Nat} : Expr n
     | conditional {n : Nat} (condition yesBranch noBranch : Expr n) :
@@ -125,6 +156,34 @@ inductive SyntacticValue : {n : Nat} → Expr n → Prop where
   | lambda {n : Nat} (hint : Name) (domain : TypeExpr n)
       (body : Expr (n + 1)) :
       SyntacticValue (Expr.lambda hint domain body)
+  | unitLiteral {n : Nat} : SyntacticValue (Expr.unitLiteral)
+  | naturalZero {n : Nat} : SyntacticValue (Expr.naturalZero)
+  | naturalSucc {n : Nat} {predecessor : Expr n} :
+      SyntacticValue predecessor →
+      SyntacticValue (Expr.naturalSucc predecessor)
+  | listNil {n : Nat} {element : TypeExpr n} :
+      SyntacticValue (Expr.listNil element)
+  | listCons {n : Nat} {element : TypeExpr n}
+      {head tail : Expr n} :
+      SyntacticValue head →
+      SyntacticValue tail →
+      SyntacticValue (Expr.listCons element head tail)
+  | vectorNil {n : Nat} {element : TypeExpr n} :
+      SyntacticValue (Expr.vectorNil element)
+  | vectorCons {n : Nat} {element : TypeExpr n}
+      {head tail : Expr n} :
+      SyntacticValue head →
+      SyntacticValue tail →
+      SyntacticValue (Expr.vectorCons element head tail)
+  | truthIntro {n : Nat} : SyntacticValue (Expr.truthIntro)
+  | disjunctionLeft {n : Nat} {rightType : TypeExpr n}
+      {proof : Expr n} :
+      SyntacticValue proof →
+      SyntacticValue (Expr.disjunctionLeft rightType proof)
+  | disjunctionRight {n : Nat} {leftType : TypeExpr n}
+      {proof : Expr n} :
+      SyntacticValue proof →
+      SyntacticValue (Expr.disjunctionRight leftType proof)
   | trueLiteral {n : Nat} : SyntacticValue (Expr.trueLiteral)
   | falseLiteral {n : Nat} : SyntacticValue (Expr.falseLiteral)
   | integerLiteral {n : Nat} (value : Int) :
@@ -234,6 +293,54 @@ mutual
           (renameExpr (liftRenaming rho) base)
           (renameExpr rho left) (renameExpr rho right)
           (renameExpr rho witness)
+    | .unitLiteral => .unitLiteral
+    | .unitElim motive unitCase value =>
+        .unitElim (renameType (liftRenaming rho) motive)
+          (renameExpr rho unitCase) (renameExpr rho value)
+    | .naturalZero => .naturalZero
+    | .naturalSucc predecessor => .naturalSucc (renameExpr rho predecessor)
+    | .naturalElim motive zeroCase succCase value =>
+        .naturalElim (renameType (liftRenaming rho) motive)
+          (renameExpr rho zeroCase)
+          (renameExpr (liftRenaming (liftRenaming rho)) succCase)
+          (renameExpr rho value)
+    | .listNil element => .listNil (renameType rho element)
+    | .listCons element head tail =>
+        .listCons (renameType rho element)
+          (renameExpr rho head) (renameExpr rho tail)
+    | .listElim element motive nilCase consCase value =>
+        .listElim (renameType rho element)
+          (renameType (liftRenaming rho) motive)
+          (renameExpr rho nilCase)
+          (renameExpr (liftRenaming (liftRenaming (liftRenaming rho))) consCase)
+          (renameExpr rho value)
+    | .vectorNil element => .vectorNil (renameType rho element)
+    | .vectorCons element head tail =>
+        .vectorCons (renameType rho element)
+          (renameExpr rho head) (renameExpr rho tail)
+    | .vectorElim element motive nilCase consCase value =>
+        .vectorElim (renameType rho element)
+          (renameType (liftRenaming (liftRenaming rho)) motive)
+          (renameExpr rho nilCase)
+          (renameExpr
+            (liftRenaming (liftRenaming (liftRenaming (liftRenaming rho))))
+            consCase)
+          (renameExpr rho value)
+    | .truthIntro => .truthIntro
+    | .truthElim motive truthCase proof =>
+        .truthElim (renameType (liftRenaming rho) motive)
+          (renameExpr rho truthCase) (renameExpr rho proof)
+    | .emptyElim target impossible =>
+        .emptyElim (renameType rho target) (renameExpr rho impossible)
+    | .disjunctionLeft rightType proof =>
+        .disjunctionLeft (renameType rho rightType) (renameExpr rho proof)
+    | .disjunctionRight leftType proof =>
+        .disjunctionRight (renameType rho leftType) (renameExpr rho proof)
+    | .disjunctionElim motive leftCase rightCase proof =>
+        .disjunctionElim (renameType (liftRenaming rho) motive)
+          (renameExpr (liftRenaming rho) leftCase)
+          (renameExpr (liftRenaming rho) rightCase)
+          (renameExpr rho proof)
     | .trueLiteral => .trueLiteral
     | .falseLiteral => .falseLiteral
     | .conditional condition yesBranch noBranch =>
@@ -348,6 +455,64 @@ mutual
           (substituteExpr (liftSubstitution substitution) base)
           (substituteExpr substitution left) (substituteExpr substitution right)
           (substituteExpr substitution witness)
+    | .unitLiteral => .unitLiteral
+    | .unitElim motive unitCase value =>
+        .unitElim (substituteType (liftSubstitution substitution) motive)
+          (substituteExpr substitution unitCase)
+          (substituteExpr substitution value)
+    | .naturalZero => .naturalZero
+    | .naturalSucc predecessor =>
+        .naturalSucc (substituteExpr substitution predecessor)
+    | .naturalElim motive zeroCase succCase value =>
+        .naturalElim (substituteType (liftSubstitution substitution) motive)
+          (substituteExpr substitution zeroCase)
+          (substituteExpr
+            (liftSubstitution (liftSubstitution substitution)) succCase)
+          (substituteExpr substitution value)
+    | .listNil element => .listNil (substituteType substitution element)
+    | .listCons element head tail =>
+        .listCons (substituteType substitution element)
+          (substituteExpr substitution head) (substituteExpr substitution tail)
+    | .listElim element motive nilCase consCase value =>
+        .listElim (substituteType substitution element)
+          (substituteType (liftSubstitution substitution) motive)
+          (substituteExpr substitution nilCase)
+          (substituteExpr
+            (liftSubstitution (liftSubstitution (liftSubstitution substitution)))
+            consCase)
+          (substituteExpr substitution value)
+    | .vectorNil element => .vectorNil (substituteType substitution element)
+    | .vectorCons element head tail =>
+        .vectorCons (substituteType substitution element)
+          (substituteExpr substitution head) (substituteExpr substitution tail)
+    | .vectorElim element motive nilCase consCase value =>
+        .vectorElim (substituteType substitution element)
+          (substituteType (liftSubstitution (liftSubstitution substitution)) motive)
+          (substituteExpr substitution nilCase)
+          (substituteExpr
+            (liftSubstitution (liftSubstitution (liftSubstitution
+              (liftSubstitution substitution))))
+            consCase)
+          (substituteExpr substitution value)
+    | .truthIntro => .truthIntro
+    | .truthElim motive truthCase proof =>
+        .truthElim (substituteType (liftSubstitution substitution) motive)
+          (substituteExpr substitution truthCase)
+          (substituteExpr substitution proof)
+    | .emptyElim target impossible =>
+        .emptyElim (substituteType substitution target)
+          (substituteExpr substitution impossible)
+    | .disjunctionLeft rightType proof =>
+        .disjunctionLeft (substituteType substitution rightType)
+          (substituteExpr substitution proof)
+    | .disjunctionRight leftType proof =>
+        .disjunctionRight (substituteType substitution leftType)
+          (substituteExpr substitution proof)
+    | .disjunctionElim motive leftCase rightCase proof =>
+        .disjunctionElim (substituteType (liftSubstitution substitution) motive)
+          (substituteExpr (liftSubstitution substitution) leftCase)
+          (substituteExpr (liftSubstitution substitution) rightCase)
+          (substituteExpr substitution proof)
     | .trueLiteral => .trueLiteral
     | .falseLiteral => .falseLiteral
     | .conditional condition yesBranch noBranch =>

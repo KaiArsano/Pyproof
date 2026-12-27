@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE01-001 |
-| Version | 0.2.1 |
+| Version | 0.2.2 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Shared syntax, contexts, declarations, judgment interfaces, structural formation rules, and Phase 01 proof obligations |
 | Created | 2026-12-16 |
-| Updated | 2026-12-26 |
+| Updated | 2026-12-27 |
 | Baseline commit | f4169d5b2416815ba300151916c67b67a80d2563 |
 
 ## 1. Objective and scope
@@ -82,6 +82,16 @@ t,u ::= {}&
  &\mid \mathsf{true}\mid\mathsf{false}
  \mid \mathsf{if}\ t\ \mathsf{then}\ u\ \mathsf{else}\ v\\
  &\mid \underline{k}\mid \mathsf{intAdd}(t,u)\\
+ &\mid \star_U \mid \mathsf{unitElim}(P,d,u)\\
+ &\mid 0_N\mid \mathsf{succ}(t)\mid \mathsf{natElim}(P,z,s,t)\\
+ &\mid \mathsf{nil}_A\mid \mathsf{cons}_A(t,u)
+ \mid \mathsf{listElim}_A(P,n,c,\ell)\\
+ &\mid \mathsf{vnil}_A\mid \mathsf{vcons}_A(t,u)
+ \mid \mathsf{vecElim}_A(P,n,c,v)\\
+ &\mid \top_I\mid \mathsf{truthElim}(P,d,p)
+ \mid \mathsf{emptyElim}(A,p)\\
+ &\mid \mathsf{inl}_B(p)\mid\mathsf{inr}_A(q)
+ \mid \mathsf{orElim}(P,l,r,p)\\
  &\mid \mathsf{packDyn}(A,t)\mid\mathsf{typeOf}(t)\\
  &\mid \mathsf{typeTest}(t,A)
  \mid \mathsf{exactBuiltinTest}(t,\tau)
@@ -93,6 +103,11 @@ t,u ::= {}&
 
 - \(x_i\) is a local variable indexed by a finite de Bruijn index; \(c\) is a declared global term name.
 - \(k\in\mathbb Z\) is a mathematical integer literal. Correspondence to finite-resource CPython execution remains conditional on the Phase 00 resource contract and later Python semantics work.
+- Natural numbers have a dedicated inductive term syntax: \(0_N\) and \(\mathsf{succ}(t)\). They are not encoded by reusing the integer-literal constructor.
+- \(\mathsf{nil}_A\) and \(\mathsf{cons}_A\) introduce lists. \(\mathsf{listElim}_A\) is dependent on its list scrutinee; its motive binds one list, and its cons branch binds a head, a tail, and the induction hypothesis for that tail.
+- \(\mathsf{vnil}_A\) and \(\mathsf{vcons}_A\) introduce vectors. \(\mathsf{vecElim}_A\) is indexed: its motive binds a natural length and a vector at that length; its cons branch binds the predecessor length, head, tail, and induction hypothesis. The vector scrutinee determines the index, so the core eliminator does not store a duplicate length argument.
+- \(\star_U\) is the Unit introduction form; \(\mathsf{unitElim}\) is its dependent eliminator. \(\top_I\) introduces Truth, while \(\mathsf{truthElim}\) supplies its single-case elimination form. Empty has no introduction form; \(\mathsf{emptyElim}\) eliminates an impossible term into an explicitly supplied target type.
+- \(\mathsf{inl}_B\) and \(\mathsf{inr}_A\) introduce disjunctions; \(\mathsf{orElim}\) eliminates them with one proof binder in each branch. Conjunction uses the existing pair/projection syntax. Implication and universal quantification use lambda/application; existential quantification uses pair/projection. Equivalence is represented by a pair of implications.
 - \(\tau\) is an exact built-in descriptor tag. An exact integer guard must not silently treat Python's Boolean subtype as an exact integer.
 - \(\mathsf{J}_{A}\) reserves the identity eliminator. Its motive lives under binders \(x:A\), \(y:A\), and \(p:\operatorname{Id}_A(x,y)\); its reflexivity branch lives under \(x:A\). The carrier \(A\) is an implicit typing annotation, not a separate core-term argument: the Phase 02 typing rule infers it from the witness type \(\operatorname{Id}_{A}(a,b)\) and checks both endpoints against it. A source-level annotation may be supplied to guide elaboration but is erased from the core AST. The Lean constructor therefore stores the motive, reflexivity branch, endpoints, and witness, but not a redundant carrier field.
 
@@ -119,7 +134,7 @@ The context-lookup judgment includes weakening of the stored type into the exten
 
 Here, \(\operatorname{wk}\) maps every old index \(i\) to \(i+1\). The newest declaration's type is scoped in \(\Gamma\), not in the context that contains the declaration itself.
 
-For named source notation, \(t[u/x]\) means capture-avoiding substitution. The formal functions \(\operatorname{rename}\), \(\operatorname{wk}\), \(\operatorname{subst}\), and top substitution are defined on the mutually scoped AST. Substitution under one binder lifts the substitution by mapping the new index to itself and weakening every substituted term. Substitution under the identity motive lifts it three times.
+For named source notation, \(t[u/x]\) means capture-avoiding substitution. The formal functions \(\operatorname{rename}\), \(\operatorname{wk}\), \(\operatorname{subst}\), and top substitution are defined on the mutually scoped AST. Substitution under one binder lifts the substitution by mapping the new index to itself and weakening every substituted term. The identity motive lifts three times; Unit/Truth motives lift once; the natural motive lifts once and its successor branch twice; the list motive lifts once and its cons branch three times; the vector motive lifts twice and its cons branch four times; and the disjunction motive and each branch lift once. These counts follow the binder arities specified in the term grammar.
 
 The formalization defines these syntax transformations. It does **not** yet prove their identity, composition, typing-preservation, or substitution lemmas. Those are separate obligations, not consequences of function definitions.
 
@@ -394,3 +409,4 @@ The research formalization is pinned to Lean 4.37.0 with no Mathlib dependency. 
 | 0.1.0 | 2026-12-16 | Provisional grammar and judgment catalogue; AST only |
 | 0.2.0 | 2026-12-26 | Recast against current plan/criteria; added scoped syntax, declarations, judgment interfaces, structural rules, source boundary, and explicit proof limits |
 | 0.2.1 | 2026-12-26 | Added namespace-sensitive global declaration lookup and its shared-judgment rule interface; clarified inferred identity carrier; restricted runtime results to syntactic values |
+| 0.2.2 | 2026-12-27 | Completed the shared term grammar for Unit, Nat, List, Vec, Truth, Falsity, and disjunction with matching dependent eliminator syntax; specified binder scopes and preserved Phase 02/03 rule allocation |
