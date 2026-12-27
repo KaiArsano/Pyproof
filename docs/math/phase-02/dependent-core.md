@@ -64,7 +64,15 @@ Cumulativity is a separate sort inclusion, not definitional equality:
 \quad(\textsc{Cum-Type})
 \]
 
-The proposal does not cumulate a proposition P:Prop into Typeᵢ. Prop remains cumulative to itself. Cumulativity may be implemented as a separate admissible conversion rule, but it must never be represented as equality of universe expressions.
+The corresponding type-formation rule is:
+
+\[
+\frac{\Delta;\Gamma\vdash A:\mathsf{Type}_i\qquad i\le j}
+     {\Delta;\Gamma\vdash A:\mathsf{Type}_j}
+\quad(\textsc{Cum-Type}).
+\]
+
+The proposal does not cumulate a proposition P:Prop into Typeᵢ. Prop remains cumulative to itself. Cumulativity may be implemented as a separate admissible formation rule, but it must never be represented as definitional equality of universe expressions.
 
 ### 3.3 Dependent products
 
@@ -189,7 +197,7 @@ Integer addition is typed by:
      {\Gamma\vdash\mathsf{intAdd}(m,n):\mathsf{Int}}.
 \]
 
-The existing \`conditional\` term is a non-dependent Boolean eliminator:
+The existing `conditional` term is a non-dependent Boolean eliminator:
 
 \[
 \frac{
@@ -586,9 +594,9 @@ The host Lean declarations in DependentCore.lean check representative Π/Σ/iden
 
 ### 7.4 Elimination
 
-The proposed Type-valued initial families (Empty, Unit, Nat, List, Vec, and the Type-valued identity family) have large elimination: their dependent motive may be formed in \`Prop\` or any \`Type_j\`, subject to the formation policy and the positivity/admissibility proof. Each constructor branch must inhabit the motive instantiated at that constructor. This policy is explicit; it is not inferred merely from host Lean examples.
+The proposed Type-valued initial families (Empty, Unit, Nat, List, Vec, and the Type-valued identity family) have large elimination: their dependent motive may be formed in `Prop` or any `Type_j`, subject to the formation policy and the positivity/admissibility proof. Each constructor branch must inhabit the motive instantiated at that constructor. This policy is explicit; it is not inferred merely from host Lean examples.
 
-This is not permission to eliminate an arbitrary proof of a proposition into arbitrary data. The allowed elimination rules for inductive declarations whose result sort is \`Prop\`, including the Phase 01 Truth/Falsity/disjunction syntax, are allocated to Phase 03. Phase 03 must specify the exact Prop-elimination restriction and its interaction with the STT/HOL fragment, proof-irrelevance choices, and consistency obligations.
+This is not permission to eliminate an arbitrary proof of a proposition into arbitrary data. The allowed elimination rules for inductive declarations whose result sort is `Prop`, including the Phase 01 Truth/Falsity/disjunction syntax, are allocated to Phase 03. Phase 03 must specify the exact Prop-elimination restriction and its interaction with the STT/HOL fragment, proof-irrelevance choices, and consistency obligations.
 
 ## 8. Termination of type-level recursive definitions
 
