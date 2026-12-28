@@ -846,6 +846,11 @@ def initialDeclarationAtLevel (level : Nat) : InitialFamily → InductiveDeclara
           [ mkConstructor "refl" [] [.parameter 0]
               [.field 0, .field 0] 1 ] }
 
+/-- The executable natural-number comparison accepts reflexive universe bounds. -/
+theorem natUniverseLevelBoundReflexive (level : Nat) :
+    decide (level ≤ level) = true := by
+  exact of_decide_eq_true (Nat.le_refl level)
+
 /-- The initial declarations are admissible at every supported Type level. -/
 theorem levelPolymorphicInitialDeclarationsAdmissible
     (level : Nat) (family : InitialFamily) :
