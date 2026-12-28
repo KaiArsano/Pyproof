@@ -34,7 +34,7 @@ theorem noTypeSelfFormation (level : Nat) :
     ¬ SortFormation (.type level) (.type level) := by
   intro h
   have hStrict := sortFormationStrictGrowth h
-  omega
+  exact Nat.lt_irrefl level hStrict
 
 /-- Prop is formed in Type_0 and is not self-containing. -/
 theorem noPropSelfFormation :
@@ -156,8 +156,8 @@ theorem natPredecessorStrictlySmaller (n : Nat) :
   Nat.lt_succ_self n
 
 theorem listTailStrictlySmaller {α : Type} (head : α) (tail : List α) :
-    listLength tail < listLength (head :: tail) := by
-  simp [listLength]
+    listLength tail < listLength (head :: tail) :=
+  Nat.lt_succ_self (listLength tail)
 
 /-- The recursive index of a Vec cons is strictly smaller than its result index. -/
 theorem vectorPredecessorIndexStrictlySmaller (n : Nat) :
