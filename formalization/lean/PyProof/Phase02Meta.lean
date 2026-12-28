@@ -840,14 +840,24 @@ def initialDeclarationAtLevel (level : Nat) : InitialFamily → InductiveDeclara
 theorem levelPolymorphicInitialDeclarationsAdmissible
     (level : Nat) (family : InitialFamily) :
     (initialDeclarationAtLevel level family).isAdmissible = true := by
-  cases family <;> decide
+  cases family <;>
+    simp [initialDeclarationAtLevel, initialDeclaration,
+      InductiveDeclaration.isAdmissible,
+      InductiveDeclaration.parameterLevelsAreAdmissible,
+      ConstructorDeclaration.isAdmissible, fieldsAreAdmissible,
+      FieldType.isAdmissible, ConstructorDeclaration.resultIndicesAreWellTyped,
+      indexTermsHaveTypes, FieldType.toConstructorShape, positiveShapeCheck]
 
 /-- Their generated binder-count profiles remain admissible at every level. -/
 theorem levelPolymorphicInitialProfilesAdmissible
     (level : Nat) (family : InitialFamily) :
     (initialDeclarationAtLevel level family).profileIsAdmissible
       (initialDeclarationAtLevel level family).eliminatorProfile = true := by
-  cases family <;> decide
+  cases family <;>
+    simp [initialDeclarationAtLevel, initialDeclaration,
+      InductiveDeclaration.profileIsAdmissible,
+      InductiveDeclaration.eliminatorProfile,
+      ConstructorDeclaration.expectedBranchBinderCount]
 
 /-- Even a nullary family such as Empty has a motive binder for its scrutinee. -/
 theorem initialMotiveBinderCounts (family : InitialFamily) :
