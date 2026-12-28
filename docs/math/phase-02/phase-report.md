@@ -149,15 +149,15 @@ This provides substantial bounded M004 evidence for the six fixed initial famili
 
 ### 5.4 Exact-head verification and axiom dependencies
 
-**CI-verified full repository snapshot:** 0696952a0ba1f0f3294da2305545d97a2e364365.
-**The Phase 02 source, axiom inventory, and governing documents are included in this snapshot.**
+**CI-verified full repository snapshot:** 78a77eb546be5fbee7ec659cea08a97e36b3a05f.
+**The Phase 02 source, axiom inventory, and current governing documents are included in this snapshot.**
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52277807586](https://github.com/KaiArsano/Pyproof/actions/runs/52277807586) | **Success** |
-| Phase 01 structural formalization regression | [#52277807418](https://github.com/KaiArsano/Pyproof/actions/runs/52277807418) | **Success** |
-| Controlled documentation validation | [#52277807434](https://github.com/KaiArsano/Pyproof/actions/runs/52277807434) | **Success** |
-| PR inventory and evidence audit | [#52277807483](https://github.com/KaiArsano/Pyproof/actions/runs/52277807483) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52278085981](https://github.com/KaiArsano/Pyproof/actions/runs/52278085981) | **Success** |
+| Phase 01 structural formalization regression | [#52278085921](https://github.com/KaiArsano/Pyproof/actions/runs/52278085921) | **Success** |
+| Controlled documentation validation | [#52278085884](https://github.com/KaiArsano/Pyproof/actions/runs/52278085884) | **Success** |
+| PR inventory and evidence audit | [#52278085971](https://github.com/KaiArsano/Pyproof/actions/runs/52278085971) | **Success** |
 
 The Phase 02 workflow checked the pinned Lean 4.37.0 toolchain, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules and Phase02Meta, and emitted the axiom-dependency inventory in formalization/lean/PyProof.lean.
 
@@ -210,7 +210,7 @@ Until those conditions are met, this specification and Lean artifact are provisi
 - Baseline: `360c2cfc1eb1c6a93c38cf144d05645afcc09219`.
 - Branch: `research/phase02-dependent-foundation-2026-12`.
 - Formalization: `formalization/lean/PyProof/DependentCore.lean`, `formalization/lean/PyProof/Phase02Rules.lean`, and `formalization/lean/PyProof/Phase02Meta.lean`.
-- CI-verified full PR/repository snapshot: `0696952a0ba1f0f3294da2305545d97a2e364365`; exact-head checks are listed in Section 5.4.
+- CI-verified full PR/repository snapshot: `78a77eb546be5fbee7ec659cea08a97e36b3a05f`; exact-head checks are listed in Section 5.4.
 - Specification: `docs/math/phase-02/dependent-core.md`.
 - Decision proposal: `docs/decisions/ADR-PYP-003-universe-hierarchy.md`.
 - Work tracker: `docs/plans/phase-02-todo.md`.
