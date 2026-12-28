@@ -1,5 +1,6 @@
 import PyProof.CoreSyntax
 import PyProof.DependentCore
+import PyProof.Phase02Rules
 
 #print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
 #print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
