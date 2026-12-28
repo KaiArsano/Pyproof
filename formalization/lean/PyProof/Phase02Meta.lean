@@ -926,7 +926,7 @@ theorem m018SubstitutionNewestNaturalVariable
     Derives (.typing environment context
       (substituteTop (.variable 0) replacement)
       (substituteTypeTop (weakenType .naturalType) replacement)) := by
-  simpa [substituteTop, substituteTopNewest, substituteTypeTopWeakenedNatural] using hReplacement
+  simpa using hReplacement
 
 /--
 M018 older-variable case for Nat: substituting for the newest variable leaves
@@ -948,7 +948,7 @@ theorem m018SubstitutionOlderNaturalVariable
   have hOlderVariable : Derives
       (.typing environment context (.variable index) .naturalType) :=
     Derives.variable hContext hLookup hNaturalFormation
-  simpa [substituteTop, substituteTopOlder, substituteTypeTopWeakenedNatural] using hOlderVariable
+  simpa using hOlderVariable
 
 
 end PyProof.Phase02Meta
