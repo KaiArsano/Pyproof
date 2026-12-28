@@ -3,18 +3,19 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE02-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Candidate universe hierarchy, Π/Σ/identity rules, initial inductive families, computation, admissibility, and Phase 02 proof obligations |
 | Created | 2026-12-27 |
+| Updated | 2026-12-28 |
 | Baseline commit | 360c2cfc1eb1c6a93c38cf144d05645afcc09219 |
 
 ## 1. Objective and disposition
 
 Phase 02 supplies the dependent core of the single USDT syntax defined in [Phase 01](../phase-01/unified-calculus.md). It does not create a separate DTT kernel: the same TypeExpr, Expr, Context, de Bruijn discipline, global environment, and ordinary typing relation remain authoritative.
 
-**Disposition: complete candidate specification and bounded research formalization submitted for review; Phase 02 is not accepted.** The PR records a concrete universe proposal and the typing/computation rule inventory. Lean 4.37.0 checks the sort algebra, host-level Π/Σ/identity calculations, a strict-positivity certificate discipline, and syntax-level weakening/substitution equations. It does not yet mechanize the full context-indexed typing derivation system or prove the general weakening/substitution theorems. The universe hierarchy also remains subject to maintainer disposition and a full admissibility/consistency argument.
+**Disposition: candidate specification, object-level rule formalization, and bounded metatheory submitted for review; Phase 02 is not accepted.** The shared Phase 01 AST is now equipped with a context-indexed Judgment/Derives relation for the declared Phase 02 fragment, and a one-step Computation relation for its listed computation rules. Lean 4.37.0 also proves strict sort-formation growth, excludes Typeᵢ : Typeᵢ and Prop : Prop, certifies positivity for the exact finite initial-family field inventory, and proves structural decrease for the named Nat/List/Vec measures. General weakening/substitution preservation, integrated universe consistency/admissibility, and general inductive declaration admissibility remain unproved.
 
 The phase is being advanced provisionally because the repository's Phase 00 and Phase 01 reports remain In Review and the Phase Acceptance Criteria require Phase 01 to be accepted before Phase 02 acceptance. Their merged PRs are not silently treated as accepted mathematical gates.
 
@@ -52,7 +53,14 @@ The sort-formation rules are:
 \quad(\textsc{U-Type})
 \]
 
-No rule gives Typeᵢ : Typeᵢ, and no rule gives Prop : Prop. The hierarchy is therefore not a self-containing universe. The strict successor step is part of the syntax of the formation rules, not a convention inferred from notation.
+For universe expressions themselves, the selected sort relation also permits strictly increasing cumulativity:
+
+\[
+\frac{i<j}{\mathsf{Type}_i:\mathsf{Type}_j}
+\quad(\textsc{U-Cum-Sort}).
+\]
+
+This strict rule is distinct from ordinary type cumulativity in Section 3.2, which allows a term/type already formed in Typeᵢ to be viewed in Typeⱼ when i≤j. No rule gives Typeᵢ : Typeᵢ, and no rule gives Prop : Prop. The hierarchy is therefore not a self-containing universe. The strict successor step is part of the syntax of the formation rules, not a convention inferred from notation.
 
 ### 3.2 Cumulativity
 
@@ -672,19 +680,25 @@ The type-formation version must also be proved. The proof must cover dependent c
 
 USDT-M002 is the summary obligation that the selected typing judgments satisfy their context and substitution properties. It is discharged only when the required weakening and substitution families (including the type-formation cases and all Phase 02 constructors) are proved and cross-referenced. M017 and M018 remain separately tracked obligations.
 
-The Lean source currently proves only syntax-level equations for weakening a variable and substituting the newest/older variable. It does not prove M017, M018, or M002.
+The object-level Derives relation is now formalized, but its judgment-preservation theorems are not. The current weakenVariable and substituteNewestVariable/substituteOlderVariable results remain syntax-level equations; M017, M018, and M002 are still open.
 
 ## 10. Formalization and evidence boundary
 
-The research formalization is in formalization/lean/PyProof/DependentCore.lean. It uses the existing Phase 01 syntax module and the pinned Lean 4.37.0 toolchain, with Lean core/Std only.
+The research formalization uses the existing Phase 01 syntax and the pinned Lean 4.37.0 toolchain, with Lean core/Std only.
 
 | Formal component | What it checks | What it does not establish |
 |---|---|---|
-| SortFormation, piResultSort, sigmaResultSort, identityResultSort, CumulativeSort | Sort successor, proposed Π/Σ/identity level arithmetic, and explicit cumulativity relation | Consistency/admissibility of the complete object calculus |
-| PiType, SigmaType, Identity, identityJ, identityTransport | Host-level dependent constructions and β/projection/J/transport computation | A derivation-preserving interpretation of every USDT typing rule |
-| ConstructorShape, RecFree, HasRecursiveOccurrence, StrictlyPositive | The stated strict-positivity certificate grammar and exclusion of recursive occurrences in function domains | A parser/checker for arbitrary inductive declarations or general indexed-family admissibility |
-| TerminationCertificate | A well-foundedness witness is required by the candidate general-recursion interface | A general object-language fixpoint, normalization, or decidable conversion |
-| weakenVariable, substituteNewestVariable, substituteOlderVariable | Basic de Bruijn action equations | Judgment-wide weakening/substitution preservation |
+| SortFormation, piResultSort, sigmaResultSort, identityResultSort, CumulativeSort | Sort successor, strict sort cumulativity, proposed Π/Σ/identity level arithmetic, and ordinary type cumulativity | Consistency/admissibility of the complete object calculus |
+| Phase02Rules.Judgment and Derives | Context-indexed context formation, type formation, and typing rules for the declared Phase 02 fragment over the Phase 01 AST | General weakening/substitution preservation, soundness of every typing rule, or completeness for extensions outside the declared fragment |
+| Phase02Rules.Computation | Selected β, projection/Σ-η, J, Unit/Nat/List/Vec iota, and Boolean one-step rules | Full definitional equality, conversion algorithm, confluence, or normalization |
+| Phase02Rules.sigmaEliminateTerm / sigmaEliminateType | Derived dependent Σ elimination using existing pair projections and capture-avoiding substitution | A complete definitional-equality proof equating the projection-expanded pair with the scrutinee |
+| Phase02Meta.sortFormationStrictGrowth, noTypeSelfFormation, noPropSelfFormation | Strict sort growth and exclusion of self-containing Type/Prop sorts | Global consistency of the integrated calculus |
+| Phase02Meta.initialFamiliesStrictlyPositive / initialFamilyAdmissible | Positivity certificates for the exact finite constructor-field inventory of Empty, Unit, Nat, List, Vec, and Type-valued Identity | A parser, executable declaration decision procedure, arbitrary indexed/mutual family admissibility, or generated-eliminator soundness |
+| Phase02Meta Nat/List/Vec decrease lemmas | Named structural-measure decrease facts | A general object-language recursion checker or normalization proof |
+| PiType, SigmaType, Identity, identityJ, identityTransport | Host-level dependent constructions and β/projection/J/transport examples | A derivation-preserving interpretation of every USDT typing rule |
+| ConstructorShape, RecFree, HasRecursiveOccurrence, StrictlyPositive | The restricted strict-positivity certificate grammar | A checker for arbitrary inductive declarations |
+| TerminationCertificate | A well-foundedness witness interface | General recursive definitions, normalization, or decidable conversion |
+| weakenVariable, substituteNewestVariable, substituteOlderVariable | Basic de Bruijn action equations | Derivation-preserving weakening/substitution |
 
 Reproduction:
 
@@ -693,20 +707,20 @@ Reproduction:
     lake build
     lake env lean PyProof.lean
 
-Lean is an external research checker for this artifact only. It is not the PyProof product kernel, and this Phase 02 use does not settle the project-wide proof-assistant decision in OPEN-PYP-004.
+Lean is an external research checker for these artifacts only. It is not the PyProof product kernel, and this Phase 02 use does not settle the project-wide proof-assistant decision in OPEN-PYP-004.
 
 ## 11. Theorem and requirement mapping
 
 | Required result | Phase 02 evidence | Assessment |
 |---|---|---|
-| Universe hierarchy and formation | Sections 2–3; SortFormation and sort-algebra lemmas | Candidate rules and bounded algebra mechanized; full consistency/admissibility proof pending |
-| Dependent Π | Sections 3.3 and 4.2; host-level PiType and β lemma | Rule specified; object-level derivation system and full metatheory pending |
-| Dependent Σ | Sections 3.4 and 4.3; host-level SigmaType and projection lemmas | Rule specified; object-level derivation system and full metatheory pending |
-| Identity and J | Sections 3.5 and 4.4; host-level identity, transport, J and β lemma | Rule specified and host computation checked; relation to Phase 03 equality remains open |
-| Inductive types and indexed families | Section 5; initial Empty/Unit/Nat/List/Vec rules | Candidate declarations/eliminators specified; a full object-level inductive declaration checker remains incomplete |
-| Introduction/elimination/computation | Sections 4–6 | Candidate rule inventory supplied; complete derivation mechanization pending |
-| Substitution and context rules | Section 9 and syntax-level Lean equations | Syntax operations checked; M017/M018 judgment-preservation proofs remain open |
-| Positivity/admissibility | Section 7 and strict-positivity Lean certificates | Positive-shape discipline checked; general indexed-inductive admissibility remains open |
+| Universe hierarchy and formation | Sections 2–3; SortFormation, Derives.sortFormation, strict-growth and no-self-formation theorems | Local stratification mechanized; full integrated consistency/admissibility pending |
+| Dependent Π | Sections 3.3 and 4.2; Derives formation/introduction/application and Computation β rule | Object-level rules compiled; M002/M017/M018 and computation soundness pending |
+| Dependent Σ | Sections 3.4 and 4.3; Derives formation/pair/projections/derived eliminator and Computation projection/η rules | Object-level rules compiled; η as full conversion and derivation preservation remain open |
+| Identity and J | Sections 3.5 and 4.4; Derives identity formation/reflexivity/J and Computation J rule | Object-level rules compiled; preservation and Phase 03 equality integration remain open |
+| Inductive types and indexed families | Section 5; Derives rules for Empty/Unit/Nat/List/Vec and finite initial-family positivity certificates | Initial fragment is mechanized; general declaration checker and indexed-family admissibility remain incomplete |
+| Introduction/elimination/computation | Sections 4–6; Derives and Computation relations | Declared rules are mechanized; full soundness, confluence, and conversion remain later metatheory |
+| Substitution and context rules | Section 9; Derives context/typing judgments plus syntax operations | M017/M018 judgment-preservation proofs remain open |
+| Positivity/admissibility | Section 7; finite initial-family positivity certificates | Named initial shapes are certified; general indexed-inductive admissibility remains open (M004) |
 | Type-level termination | Section 8 and TerminationCertificate | Structural/well-founded conditions specified; normalization proof is Phase 06 |
 
 Mandatory proof-register rows are USDT-M002, M003, M004, M017, M018, and M021. Their statuses are updated in the Proof Register; none is promoted to Mechanized metatheory merely because the reference module builds.
@@ -732,17 +746,18 @@ Acceptance requires, at minimum:
 
 1. reconciliation and acceptance of the required Phase 00/Phase 01 entry foundations under the current Phase Acceptance Criteria;
 2. maintainer disposition of ADR-PYP-003 and OPEN-PYP-003;
-3. the complete object-level derivation rules and a context-indexed typing formalization;
+3. the complete object-level Derives/Computation relations for the declared initial Phase 02 fragment are supplied; [x]
 4. proofs of USDT-M002, USDT-M017, and USDT-M018 for all Phase 02 constructors;
 5. the universe admissibility/consistency results required by USDT-M003 and M021;
 6. a general inductive admissibility result for the declared inductive language under USDT-M004;
 7. eligible independent mathematical review of the exact PR head, source, assumptions, and axiom report;
 8. the maintainer's explicit phase decision.
 
-The current submission does not satisfy items 1, 3–7. Therefore it does not claim the required mathematical results have all been gained.
+The current submission supplies item 3, but does not satisfy items 1, 4–7. Therefore it does not claim the required mathematical results have all been gained.
 
 ## 14. Change history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial Phase 02 dependent-core proposal, rule inventory, bounded Lean reference model, theorem mapping, and explicit acceptance boundary |
+| 0.2.0 | 2026-12-28 | Added object-level derivation/computation relations and bounded universe/initial-family metatheory; clarified the remaining preservation, consistency, admissibility, and acceptance obligations |
