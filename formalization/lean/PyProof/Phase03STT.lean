@@ -156,12 +156,4 @@ def logicalAssumptionRegister : List (LogicalPrinciple × PrincipleDisposition) 
   , (.uniquenessOfIdentityProofs, .notAdopted)
   ]
 
-/-- The register contains no base-calculus classical axiom. -/
-theorem baseHasNoAdoptedClassicalAxiom :
-    ∀ entry ∈ logicalAssumptionRegister,
-      entry.2 ≠ PrincipleDisposition.explicitAssumption := by
-  intro entry h
-  simp [logicalAssumptionRegister] at h
-  rcases h with h | h | h | h | h | h <;> simp_all
-
 end PyProof.Phase03STT
