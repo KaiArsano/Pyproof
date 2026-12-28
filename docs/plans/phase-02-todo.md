@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE02-TODO-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I / Mathematics Phase 02 work tracker |
@@ -35,6 +35,16 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Instantiate the restricted declaration checker for Empty, Unit, Nat, List, indexed Vec, and Type-valued Identity.
 - [x] Prove that all six initial declarations pass the checker and that their generated motive/branch binder profiles have the declared arities; explicitly prove that Empty's motive binds the scrutinee despite having no constructor branches.
 - [x] Add structural-decrease results for the named Nat, List-tail, and indexed-Vec predecessor measures.
+
+- [x] Add family identity tags to the restricted declaration checker and bind each tag to the exact parameter/index telescope of Empty, Unit, Nat, List, Vec, or Type-valued Identity.
+- [x] Replace the caller-controlled empty-constructor flag with the invariant that a declaration has an empty constructor list if and only if its family tag is Type-valued Empty.
+- [x] Record parameter universe levels and family result universe level; check exact parameter-level arity and parameter-level ≤ result-level.
+- [x] Add universe-polymorphic List, Vec, and Type-valued Identity declarations for every Type level and prove declaration/profile admission for all levels.
+- [x] Add negative regression tests for wrong family/index signatures, forbidden empty constructors, constructors on Empty, duplicate constructor names, incorrect parameter-level arity/bounds, nonuniform recursive parameters, typed-index mismatches, negative recursive positions, and branch binder-count errors.
+- [x] Generalize the M017 variable-rule case to arbitrary types with the weakened type-formation judgment as an explicit premise; retain the closed-Nat instance.
+- [x] Generalize M018 newest/older variable-rule cases to arbitrary types with an explicit type-substitution equality premise; retain the closed-Nat instances.
+- [x] Extend the axiom-dependency report to include universe-polymorphic declarations, the family-tag checker, negative tests, and generic variable-rule cases; record Lean built-ins reported by the exact-head build.
+
 - [x] Prove the Nat variable-rule weakening base case (M017) under one well-formed context extension.
 - [x] Prove newest- and older-variable substitution base cases for the closed Nat type (M018), together with the supporting de Bruijn substitution equations.
 - [x] Expand PyProof.lean's axiom-dependency report to include the new declaration checker, soundness theorems, Empty motive arity, and M017/M018 base cases. Lean's built-in dependencies are recorded explicitly; the new bounded results are not all axiom-free.
@@ -47,19 +57,20 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 
 ## Remaining mandatory mathematical work
 
-- [ ] Complete M017 by proving weakening preservation for every Phase 02 type-formation and typing constructor, including Π/Σ/identity binders, eliminators, indexed motives/branches, primitive types, and context-validity premises. The current Nat-variable weakening proof is one base case only.
-- [ ] Complete M018 by proving substitution preservation for every Phase 02 type-formation and typing constructor, including dependent codomains, pairs/projections, identity motives, all inductive eliminators, and their branch binders. The newest/older Nat-variable results are base cases only.
-- [ ] Discharge M002 after the complete M017/M018 families and all required context-validity subresults are proved and linked.
-- [ ] Complete M004 for the exact supported Phase 02 declaration language: prove that each admitted declaration's generated dependent eliminator is derivable/type-correct in Derives, and prove the interaction of result-index formation, positivity and recursor branch substitution. Decide whether the present restricted grammar is the final accepted Phase 02 scope or whether a wider grammar is required. The current checker validates parameter/index scoping, field telescopes, typed recursive arguments, positivity and binder counts for its grammar; its recursor profile theorem is not yet a generated-eliminator typing theorem.
-- [ ] Complete M003/M021 with integrated universe admissibility/consistency under the final accepted impredicativity, cumulativity, Σ, identity, large-elimination, and inductive-closure rules. Sort inversion and non-self-formation are necessary bounded subresults, not an integrated consistency proof.
-- [ ] Review the Phase 03 boundary: prove the interaction of Type-valued Empty and Phase 03 proposition-valued Falsity is coherent without conflating the two.
-- [ ] Obtain eligible independent mathematical review of the exact PR head, including all new declaration and preservation results, binder scopes, axioms, and the stated exclusions. No GitHub review submission currently records this independent review.
-- [ ] Reconcile the Phase 00 and Phase 01 entry-gate dispositions with the Phase Acceptance Criteria.
-- [ ] Obtain maintainer disposition of ADR-PYP-003 and OPEN-PYP-003.
-- [ ] Obtain the Project Maintainer's explicit Phase 02 acceptance decision after all mandatory theorem, independent-review, and governance gates close.
+- [ ] Complete M017 by proving type-formation weakening and term-typing weakening across every applicable Phase 02 Derives constructor, with a correct context insertion/renaming discipline under every dependent binder, motive, branch, and eliminator.
+- [ ] Complete M018 by proving type-formation substitution and term-typing substitution across every applicable Phase 02 Derives constructor, including dependent codomains, pairs/projections, identity motives, indexed inductive eliminators, and recursive induction hypotheses. Prove the required type-substitution side conditions generally rather than assuming them.
+- [ ] Discharge M002 after full M017/M018 and all required context-validity lemmas are proved and cross-referenced.
+- [ ] Complete M004 by proving that each accepted fixed-family declaration's generated dependent eliminator is derivable and type-correct in Derives, with constructor branches and recursive hypotheses instantiated at the appropriate result indices. Decide whether this six-family scope is the accepted Phase 02 target or whether a wider grammar is required.
+- [ ] Complete M003/M021 with integrated universe admissibility/consistency under the final accepted impredicativity, cumulativity, Σ, identity, large-elimination, and inductive-closure rules. The current sort inversion and parameter/result-level checks are necessary bounded results, not a consistency proof.
+- [ ] Specify and verify interaction between Type-valued Empty in Phase 02 and proposition-valued Falsity/Truth/disjunction in Phase 03.
+- [ ] Obtain eligible independent mathematical review of the exact full PR head, including the derivation rules, all binder/index conventions, family checker, axiom dependencies, and remaining exclusions.
+- [ ] Reconcile Phase 00/01 entry-gate dispositions with the Phase Acceptance Criteria and obtain maintainer disposition of ADR-PYP-003 / OPEN-PYP-003.
+- [ ] Obtain the Project Maintainer's explicit Phase 02 acceptance decision after all theorem, independent-review, and governance gates close.
 
 ## Result boundary
 
-The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. The new bounded metatheory includes object-level sort inversion, a typed restricted inductive declaration checker with proof-relevant soundness results, checked declaration and recursor binder profiles for six initial families, the corrected Empty motive arity, and Nat-variable weakening/substitution base cases. The declaration checker is deliberately narrower than a general inductive declaration language; its recursor profile result validates binder counts but does not yet prove generated-eliminator typing. The M017/M018 base cases are not complete preservation inductions. The universe non-self-containment results are not a consistency proof for the integrated USDT calculus. Lean is a research checker for these artifacts, not the PyProof product kernel.
+The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. The new bounded metatheory includes object-level sort inversion; a universe-aware fixed-family declaration checker with exact family-tag signatures, parameter/result levels, typed telescopes, positivity, unique names and the Empty-only nullary policy; negative checker tests; all-level admission checks for List/Vec/Identity; and arbitrary-type variable-rule cases for M017/M018 under explicit premises, alongside closed-Nat instances.
+
+This is not a general user-defined inductive declaration system; it does not prove generated-eliminator typing. The generic M017/M018 variable-rule theorems do not prove their type-formation/substitution premises in general and do not constitute induction over all Derives constructors. The universe non-self-containment results and family-level checks are not a consistency proof for the integrated USDT calculus. Lean is a research checker for these artifacts, not the PyProof product kernel.
 
 USDT-M002, M003, M004, M017, M018, and M021 therefore remain In progress. Phase 02 remains In Review; it is not Accepted or Conditionally Accepted. Phase 03 may inspect this work as provisional research only and must not rely on it as an accepted foundation while the entry and exit gates remain open.
