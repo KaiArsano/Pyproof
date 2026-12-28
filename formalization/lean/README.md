@@ -49,70 +49,32 @@ The Phase 02 development is split across three modules:
 
 - PyProof/DependentCore.lean defines the candidate sort algebra and selected host-level Π/Σ/identity and indexed-vector reference constructions.
 - PyProof/Phase02Rules.lean defines the shared object-level Judgment index and inductive Derives relation for context formation, type formation, and term typing over the existing Phase 01 AST. It includes the declared Phase 02 rules for sort formation/cumulativity, Π, Σ, identity/J, the initial Empty/Unit/Nat/List/Vec families, global references, variables, functions, pairs/projections, and Bool/Int primitives. Computation contains the selected β, projection, J, iota, and Boolean one-step rules.
-- PyProof/Phase02Meta.lean contains bounded inversion/metatheory and a restricted typed inductive declaration checker.
+- PyProof/Phase02Meta.lean contains bounded universe inversion/metatheory, a universe-aware fixed-family declaration checker, proof-relevant checker soundness, positivity certificates, structural-decrease results, and variable-rule M017/M018 subcases.
 
-The declaration-checker sublanguage records family parameter count and typed index telescope, constructor-local index types, field types, recursive family arguments, result indices, and branch binder counts. It checks uniform recursive parameter arguments, typed index arguments, left-to-right field telescope scope, strict positivity, result-index typing, and branch arity. Proof-relevant relations and soundness/completeness theorems establish what a successful executable check means for this restricted grammar. The exact initial declarations for Empty, Unit, Nat, List, Vec, and Type-valued Identity pass the checker.
+The declaration checker records a fixed InitialFamily tag, parameter arity, parameter universe levels, family result universe level, index telescope, constructor signatures, and branch binder counts. The family tag fixes parameter/index signatures for the six named families. The checker verifies parameter-level arity/bounds, typed index scopes, uniform recursive parameters, left-to-right field telescope scope, recursive result-index typing, positivity, constructor-name uniqueness, the Empty-only nullary-constructor policy, and branch-binder arity. Proof-relevant relations connect successful Boolean checks to typed index arguments, admissible field telescopes, and constructor/family admission.
 
-EliminatorProfile checks the dependent motive and constructor-branch binder counts for those declarations. Empty has no constructor branches, but its motive still binds the scrutinee; the checked profile therefore has one motive binder. This is a binder-profile property, not yet a theorem that every generated eliminator is derivable and type-correct in Derives.
+List, Vec, and Type-valued Identity declarations are instantiated at every natural-number Type level u with parameter and result levels u. Empty, Unit and Nat remain at Type₀. Negative regression examples reject malformed family tags/signatures, parameter universe metadata, recursive indices/parameters, positivity, duplicate names, branch arity, and Empty constructor configurations.
+
+This is a fixed six-family initial language, not an extensible parser for arbitrary USDT declarations. Arbitrary dependent index expressions, mutual/nested families, richer variance declarations, and user-defined inductive families are not supported. The recursor profile validates binder counts; it does not prove that each generated eliminator is derivable and type-safe in Derives.
 
 The dependent Σ eliminator is encoded as a derived term using the existing first/second projections and capture-avoiding substitution. Its result motive is instantiated at the projection-expanded pair. The separate Σ-η step is present in Computation, but this relation is not a full definitional-equality algorithm.
 
-Bounded M017/M018 base cases are present:
-- m017WeakeningNaturalVariable proves the Nat variable-rule case under one well-formed context extension.
-- m018SubstitutionNewestNaturalVariable and m018SubstitutionOlderNaturalVariable prove newest/older Nat variable substitution cases.
-These are not the inductions across all Derives rules and do not discharge M017, M018, or M002.
+Bounded preservation subcases are present:
+- m017WeakeningVariableRule handles the variable constructor for an arbitrary type when the weakened type-formation judgment is supplied; m017WeakeningNaturalVariable is the closed-Nat instance.
+- m018SubstitutionNewestVariableRule and m018SubstitutionOlderVariableRule handle arbitrary-type variable cases when the relevant type-substitution equality is supplied; the closed-Nat cases discharge this condition.
+
+These are variable-rule cases, not derivations of their general side conditions and not induction over all Derives constructors. M017, M018, and M002 remain open.
 
 Claim boundaries are important:
 
 - Derives supplies the declared object-level inference rules; it does not prove derivation-preserving weakening/substitution for all judgments or soundness of every computation rule.
-- The strict-growth and no-self-formation results are object-level local stratification facts, not integrated consistency/admissibility theorems (M003/M021).
-- The declaration checker handles only its explicit grammar. It is not a parser for arbitrary dependent indexed expressions, mutual/nested families, higher-order constructors, or a full declaration language. Its eliminator profile checks binder arities but not generated-eliminator derivability/type safety (M004).
-- The Nat variable weakening/substitution proofs are base cases only; no universal preservation induction over all Phase 02 constructors exists yet (M002/M017/M018).
+- Sort inversion, strict growth, and parameter/result universe bounds for the fixed initial family set are local results, not integrated calculus consistency/admissibility theorems (M003/M021).
+- The fixed-family checker and negative tests do not establish an arbitrary user-defined inductive declaration language; generated-eliminator typing/admissibility remains open (M004).
+- The M017/M018 variable-rule subcases rely on explicit premises as stated above; universal preservation over all formation/typing rules, binders and eliminators is open (M002/M017/M018).
 - Nat/List/Vec decrease lemmas are bounded structural-measure facts, not a general object-language recursion checker or normalization theorem.
 - Computation is one-step only; it is not a contextual closure, confluence result, normalization theorem, or decidable conversion algorithm. Σ-η still requires the conversion relationship to be formalized.
 
 Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProof product Rust kernel and does not settle OPEN-PYP-004 project-wide.
-
-## Exact-head verification and axiom dependencies
-
-The grammar-complete source compiled on exact code/specification revision `0a5227eb1acc22313fb1a69f871aeb8d5d238212` using Lean 4.37.0. The exact-head workflow passed the pinned toolchain check, unfinished-proof-placeholder guard, `lake build`, and `lake env lean PyProof.lean`.
-
-| Theorem | Lean-reported dependencies |
-|---|---|
-| `typeNameLookupSortWellFormed` | `propext`, `Classical.choice`, `Quot.sound` |
-| `termNameLookupTypeWellFormed` | `propext`, `Classical.choice`, `Quot.sound` |
-| `usdtM001_typingJudgmentIsWellFormed` | `propext`, `Classical.choice`, `Quot.sound` |
-| `usdtM001_proofJudgmentIsWellFormed` | `propext`, `Classical.choice`, `Quot.sound` |
-| `usdtM024_contextExtensionPreservesWF` | `propext` |
-| `usdtM024_contextLookupWeakening` | `propext` |
-| M024 declaration/environment formation theorems | `propext`, `Classical.choice`, `Quot.sound` |
-
-No project-specific axioms or unfinished proof placeholders are declared. Lean's built-in dependencies remain part of the trust record; these theorems are not described as axiom-free.
-
-The final PR-head CI runs were:
-- Lean formalization: [run #52085309358](https://github.com/KaiArsano/Pyproof/actions/runs/52085309358) — success.
-- Documentation validation: [run #52085309377](https://github.com/KaiArsano/Pyproof/actions/runs/52085309377) — success.
-- PR inventory and evidence audit: [run #52085309407](https://github.com/KaiArsano/Pyproof/actions/runs/52085309407) — success.
-
-These results verify compilation and repository checks. They do not constitute the second independent mathematical review, full calculus soundness, or maintainer acceptance.
-
-
-## Complete Phase 01 term grammar
-
-The shared term AST includes syntax corresponding to each type/proposition constructor in the Phase 01 specification. In addition to the pre-existing lambda/application, pair/projection, identity, Boolean, integer, and dynamic forms, the grammar contains:
-
-| Family | Core syntax |
-|---|---|
-| Unit | unitLiteral, unitElim |
-| Nat | naturalZero, naturalSucc, naturalElim |
-| List | listNil, listCons, listElim |
-| Vec | vectorNil, vectorCons, vectorElim |
-| Truth | truthIntro, truthElim |
-| Falsity/Empty | emptyElim (no introduction form) |
-| Disjunction | disjunctionLeft, disjunctionRight, disjunctionElim |
-
-The vector motive binds a length and vector (two binders), and its cons branch binds predecessor length, head, tail, and induction hypothesis (four binders). The list cons branch binds head, tail, and induction hypothesis (three); the natural successor branch binds predecessor and induction hypothesis (two). Unit/Truth motives bind one value/proof; the disjunction motive and each branch bind one proof. These arities are reflected in both renaming and capture-avoiding substitution. The grammar adds no typing, positivity/admissibility, or computation rules; those remain Phase 02/03 obligations. Conjunction uses pair/projection; implication and universal quantification use lambda/application; existential uses pair/projection; equivalence is represented by a pair of implications.
-
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
