@@ -796,6 +796,61 @@ theorem initialFamilyDeclarationAndEliminatorAdmissible
   ⟨initialDeclarationsAdmissible family,
     initialEliminatorProfilesAdmissible family⟩
 
+/-! ## Negative regression cases for the restricted declaration checker -/
+
+/-- An empty constructor list is not admitted unless the family allows it. -/
+def invalidUnpermittedEmptyDeclaration : InductiveDeclaration :=
+  { parameterCount := 0, indexTypes := [], constructors := []
+    allowEmptyConstructors := false }
+
+/-- Duplicate constructor names are rejected. -/
+def invalidDuplicateConstructorNames : InductiveDeclaration :=
+  { parameterCount := 0, indexTypes := []
+    constructors :=
+      [ mkConstructor "duplicate" [] [] [] 0
+      , mkConstructor "duplicate" [] [] [] 0 ]
+    allowEmptyConstructors := false }
+
+/-- Recursive occurrences may not change a uniform family parameter. -/
+def invalidNonuniformRecursiveParameter : InductiveDeclaration :=
+  { parameterCount := 1, indexTypes := []
+    constructors :=
+      [ mkConstructor "bad" [] [.recursive [1] []] [] 1 ]
+    allowEmptyConstructors := false }
+
+/-- Recursive index arguments must have the declared index type. -/
+def invalidRecursiveIndexType : InductiveDeclaration :=
+  { parameterCount := 1, indexTypes := [.natural]
+    constructors :=
+      [ mkConstructor "bad" [.natural]
+          [.parameter 0, .recursive [0] [.field 0]]
+          [.zero] 3 ]
+    allowEmptyConstructors := false }
+
+/-- A recursive occurrence in a function domain is not strictly positive. -/
+def invalidNegativeRecursiveField : InductiveDeclaration :=
+  { parameterCount := 0, indexTypes := []
+    constructors :=
+      [ mkConstructor "bad"
+          [] [.function (.recursive [] []) .natural] [] 2 ]
+    allowEmptyConstructors := false }
+
+/-- A constructor branch may not declare an incorrect binder count. -/
+def invalidBranchBinderCount : InductiveDeclaration :=
+  { parameterCount := 0, indexTypes := []
+    constructors := [mkConstructor "unit" [] [] [] 1]
+    allowEmptyConstructors := false }
+
+/-- The checker rejects every malformed declaration in the negative suite. -/
+theorem restrictedDeclarationCheckerRejectsMalformedExamples :
+    invalidUnpermittedEmptyDeclaration.isAdmissible = false ∧
+    invalidDuplicateConstructorNames.isAdmissible = false ∧
+    invalidNonuniformRecursiveParameter.isAdmissible = false ∧
+    invalidRecursiveIndexType.isAdmissible = false ∧
+    invalidNegativeRecursiveField.isAdmissible = false ∧
+    invalidBranchBinderCount.isAdmissible = false := by
+  decide
+
 /-! ## Soundness of the structural positivity decision procedure -/
 
 /-- The recursive-free decision procedure is sound for RecFree. -/
