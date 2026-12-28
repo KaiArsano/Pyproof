@@ -99,8 +99,8 @@ def initialConstructorShapes : InitialFamily → List ConstructorShape
   | .unit => []
   | .natural => [.recursive]
   | .list => [.parameter, .list .recursive]
-  | .vector => [.parameter, .natural, .vector .recursive]
-  | .identity => [.parameter, .parameter, .parameter]
+  | .vector => [.parameter, .vector .recursive]
+  | .identity => [.parameter]
 
 /-- Every field in a finite constructor-shape inventory is strictly positive. -/
 def AllStrictlyPositive : List ConstructorShape → Prop
@@ -123,22 +123,19 @@ theorem initialFamiliesStrictlyPositive (family : InitialFamily) :
         ⟨StrictlyPositive.list StrictlyPositive.recursive, trivial⟩⟩
   | vector =>
       exact ⟨StrictlyPositive.parameter,
-        ⟨StrictlyPositive.natural,
-          ⟨StrictlyPositive.vector StrictlyPositive.recursive, trivial⟩⟩⟩
+        ⟨StrictlyPositive.vector StrictlyPositive.recursive, trivial⟩⟩
   | identity =>
-      exact ⟨StrictlyPositive.parameter,
-        ⟨StrictlyPositive.parameter,
-          ⟨StrictlyPositive.parameter, trivial⟩⟩⟩
+      exact ⟨StrictlyPositive.parameter, trivial⟩
 
 /--
-The checker for the initial finite declaration language is decidable: it
-accepts exactly the enumerated built-in families whose complete field list
-has a positivity certificate.
+The finite initial-family certificate theorem. This verifies the enumerated
+constructor-field shapes; it is not an executable decision procedure or a
+general user-defined declaration checker.
 -/
 def InitialFamilyAdmissible (family : InitialFamily) : Prop :=
   AllStrictlyPositive (initialConstructorShapes family)
 
-theorem initialFamilyAdmissibilityDecidable (family : InitialFamily) :
+theorem initialFamilyAdmissible (family : InitialFamily) :
     InitialFamilyAdmissible family :=
   initialFamiliesStrictlyPositive family
 
