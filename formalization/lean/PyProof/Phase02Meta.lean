@@ -580,13 +580,13 @@ def ConstructorDeclaration.isAdmissible
     (parameterCount : Nat) (familyIndexTypes : List IndexType)
     (constructor : ConstructorDeclaration) : Bool :=
   constructor.localIndexTypes.all (IndexType.isWellFormed parameterCount) &&
-  fieldsAreAdmissible parameterCount familyIndexTypes
+  (fieldsAreAdmissible parameterCount familyIndexTypes
     constructor.localIndexTypes [] constructor.fields &&
-  constructor.resultIndicesAreWellTyped familyIndexTypes &&
-  constructor.fields.all
-    (fun field => positiveShapeCheck field.toConstructorShape) &&
-  decide (constructor.branchBinderCount =
-    constructor.expectedBranchBinderCount)
+   (constructor.resultIndicesAreWellTyped familyIndexTypes &&
+    (constructor.fields.all
+      (fun field => positiveShapeCheck field.toConstructorShape) &&
+     decide (constructor.branchBinderCount =
+       constructor.expectedBranchBinderCount))))
 
 /-- A family declaration in the restricted Phase 02 constructor language. -/
 structure InductiveDeclaration where
@@ -604,9 +604,81 @@ are permitted for Type-valued Empty.
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
   declaration.indexTypes.all (IndexType.isWellFormed declaration.parameterCount) &&
-  declaration.constructors.all
+  (declaration.constructors.all
     (ConstructorDeclaration.isAdmissible
-      declaration.parameterCount declaration.indexTypes)
+      declaration.parameterCount declaration.indexTypes))
+
+/-- A generic list lemma extracting each successful Boolean check. -/
+theorem listAllTrueForall {α : Type} (predicate : α → Bool)
+    (values : List α) (h : values.all predicate = true) :
+    ∀ value, value ∈ values → predicate value = true := by
+  induction values with
+  | nil =>
+      intro value hmem
+      cases hmem
+  | cons head tail ih =>
+      simp only [List.all_cons, Bool.and_eq_true] at h
+      intro value hmem
+      simp only [List.mem_cons] at hmem
+      rcases hmem with hEq | hTail
+      · cases hEq
+        exact h.1
+      · exact ih h.2 value hTail
+
+/--
+Soundness of constructor admission: accepted declarations have well-formed
+local-index types, a left-to-right admissible field telescope, correctly typed
+result indices, positive constructor fields, and the stated branch arity.
+-/
+theorem constructorDeclarationIsAdmissibleSound
+    (parameterCount : Nat) (familyIndexTypes : List IndexType)
+    (constructor : ConstructorDeclaration)
+    (h : constructor.isAdmissible parameterCount familyIndexTypes = true) :
+    (∀ index, index ∈ constructor.localIndexTypes →
+      IndexType.isWellFormed parameterCount index = true) ∧
+    AdmissibleFieldTelescope parameterCount familyIndexTypes
+      constructor.localIndexTypes constructor.fields [] ∧
+    TypedIndexArguments constructor.localIndexTypes constructor.fields
+      familyIndexTypes constructor.resultIndices ∧
+    (∀ field, field ∈ constructor.fields →
+      StrictlyPositive field.toConstructorShape) ∧
+    constructor.branchBinderCount =
+      constructor.expectedBranchBinderCount := by
+  unfold ConstructorDeclaration.isAdmissible at h
+  simp only [Bool.and_eq_true] at h
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact listAllTrueForall (IndexType.isWellFormed parameterCount)
+      constructor.localIndexTypes h.1
+  · exact fieldsAreAdmissibleSound parameterCount familyIndexTypes
+      constructor.localIndexTypes constructor.fields [] h.2.1
+  · exact indexTermsHaveTypesSound constructor.localIndexTypes
+      constructor.fields familyIndexTypes constructor.resultIndices h.2.2.1
+  · intro field hmem
+    exact positiveShapeCheckSound
+      (listAllTrueForall
+        (fun item => positiveShapeCheck item.toConstructorShape)
+        constructor.fields h.2.2.2.1 field hmem)
+  · exact of_decide_eq_true h.2.2.2.2
+
+/-- Soundness of declaration admission for every constructor in a family. -/
+theorem inductiveDeclarationIsAdmissibleSound
+    (declaration : InductiveDeclaration)
+    (h : declaration.isAdmissible = true) :
+    (∀ index, index ∈ declaration.indexTypes →
+      IndexType.isWellFormed declaration.parameterCount index = true) ∧
+    (∀ constructor, constructor ∈ declaration.constructors →
+      constructor.isAdmissible declaration.parameterCount
+        declaration.indexTypes = true) := by
+  unfold InductiveDeclaration.isAdmissible at h
+  simp only [Bool.and_eq_true] at h
+  exact
+    ⟨listAllTrueForall
+        (IndexType.isWellFormed declaration.parameterCount)
+        declaration.indexTypes h.1,
+      listAllTrueForall
+        (ConstructorDeclaration.isAdmissible
+          declaration.parameterCount declaration.indexTypes)
+        declaration.constructors h.2⟩
 
 /-- A derived profile for the motive and constructor branches of a recursor. -/
 structure EliminatorProfile where
@@ -636,6 +708,22 @@ def InductiveDeclaration.profileIsAdmissible
   profile.motiveBinderCount =
     (if declaration.constructors.isEmpty then 0
      else declaration.indexTypes.length + 1)
+
+/-- The recursor-profile checker enforces motive and every branch binder arity. -/
+theorem eliminatorProfileIsAdmissibleSound
+    (declaration : InductiveDeclaration) (profile : EliminatorProfile)
+    (h : declaration.profileIsAdmissible profile = true) :
+    profile.branchBinderCounts =
+        declaration.constructors.map
+          ConstructorDeclaration.expectedBranchBinderCount ∧
+    profile.branchBinderCounts =
+        declaration.constructors.map
+          ConstructorDeclaration.branchBinderCount ∧
+    profile.motiveBinderCount =
+      (if declaration.constructors.isEmpty then 0
+       else declaration.indexTypes.length + 1) := by
+  unfold InductiveDeclaration.profileIsAdmissible at h
+  exact Bool.and_eq_true.mp h
 
 /-! ## Exact signatures of the supported initial families -/
 
