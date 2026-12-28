@@ -35,7 +35,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Repair literal escaped newline defects in the affected documentation indexes.
 - [x] Extend controlled-document validation to the Phase 02 TODO, specification, report, and ADR files.
 - [x] Update the Lean research README and Phase 02 evidence report to distinguish rule mechanization from metatheory and acceptance.
-- [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully with proof-bearing source revision 41fa68ce71227a24459a6f35d5aadd559970c42f and full-repository CI snapshot at PR head 5612a5eaa5b04e010f6372593e9ab538ccc7ddc2.
+- [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully with proof-bearing source revision 41fa68ce71227a24459a6f35d5aadd559970c42f and final full-repository CI snapshot at PR head 7d02079c3aaa807c64e7cef6a3360e521241d1a1.
 
 ## Remaining mandatory mathematical work
 
