@@ -660,9 +660,9 @@ theorem inductiveDeclarationIsAdmissibleSound
         declaration.indexTypes = true) := by
   unfold InductiveDeclaration.isAdmissible at h
   simp only [Bool.and_eq_true] at h
-  rcases h with ⟨hIndexTypes, hRest⟩
-  rcases hRest with ⟨hEmptyPolicy, hRest⟩
-  rcases hRest with ⟨hNames, hConstructors⟩
+  rcases h with ⟨hBeforeConstructors, hConstructors⟩
+  rcases hBeforeConstructors with ⟨hBeforeNames, hNames⟩
+  rcases hBeforeNames with ⟨hIndexTypes, hEmptyPolicy⟩
   refine ⟨?_, ?_, of_decide_eq_true hNames, ?_⟩
   · intro index hmem
     exact IndexType.isWellFormedSound declaration.parameterCount index
