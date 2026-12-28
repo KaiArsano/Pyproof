@@ -277,11 +277,23 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context right carrier) →
       Derives (.typeFormation environment context
         (.identity carrier left right) (.type level))
+  /-
+  Ordinary type cumulativity is restricted to non-sort expressions. Sort
+  expressions have their own rule below, making the universe-level growth
+  invariant explicit in the derivation system.
+  -/
   | typeCumulativity {n : Nat} {environment : GlobalEnv}
       {context : Context n} {type : TypeExpr n} {lower upper : Nat} :
+      (∀ level, type ≠ .sort (.type level)) →
+      type ≠ .sort .prop →
       lower ≤ upper →
       Derives (.typeFormation environment context type (.type lower)) →
       Derives (.typeFormation environment context type (.type upper))
+  | universeSortCumulativity {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {source target : Nat} :
+      source < target →
+      Derives (.typeFormation environment context
+        (.sort (.type source)) (.type target))
 
   -- Namespace-aware global declarations from the Phase 01 environment.
   | globalType {n : Nat} {environment : GlobalEnv} {context : Context n}
