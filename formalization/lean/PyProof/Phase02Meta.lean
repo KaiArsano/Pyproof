@@ -660,17 +660,23 @@ theorem inductiveDeclarationIsAdmissibleSound
         declaration.indexTypes = true) := by
   unfold InductiveDeclaration.isAdmissible at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
-  refine ⟨?_, ?_, h.2.1, h.2.2.1, ?_⟩
+  rcases h with ⟨hIndexTypes, hEmptyPolicy, hNames, hConstructors⟩
+  refine ⟨?_, ?_, hNames, ?_⟩
   · intro index hmem
     exact IndexType.isWellFormedSound declaration.parameterCount index
       (listAllTrueForall
         (IndexType.isWellFormed declaration.parameterCount)
-        declaration.indexTypes h.1 index hmem)
-  · exact h.2.1
+        declaration.indexTypes hIndexTypes index hmem)
+  · by_cases hAllow : declaration.allowEmptyConstructors = true
+    · exact Or.inl hAllow
+    · right
+      cases hCons : declaration.constructors with
+      | nil => simp [hAllow, hCons] at hEmptyPolicy
+      | cons head tail => simp [hCons]
   · exact listAllTrueForall
       (ConstructorDeclaration.isAdmissible
         declaration.parameterCount declaration.indexTypes)
-      declaration.constructors h.2.2.2
+      declaration.constructors hConstructors
 
 /-- A derived profile for the motive and constructor branches of a recursor. -/
 structure EliminatorProfile where
