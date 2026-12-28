@@ -609,19 +609,30 @@ def ConstructorDeclaration.isAdmissible
 /-- A family declaration in the restricted Phase 02 constructor language. -/
 structure InductiveDeclaration where
   parameterCount : Nat
+  parameterLevels : List Nat
+  resultLevel : Nat
   indexTypes : List IndexType
   constructors : List ConstructorDeclaration
   allowEmptyConstructors : Bool
   deriving DecidableEq, Repr
 
+/-- The parameter telescope has the declared arity and universe bounds. -/
+def InductiveDeclaration.parameterLevelsAreAdmissible
+    (declaration : InductiveDeclaration) : Bool :=
+  decide (declaration.parameterLevels.length = declaration.parameterCount) &&
+  declaration.parameterLevels.all
+    (fun level => decide (level ≤ declaration.resultLevel))
+
 /--
-The executable admission predicate checks parameter uniformity, typed
-recursive-family applications, constructor field scope, result-index typing,
-strict positivity, and generated branch-binder arity. Empty constructor lists
-are permitted for Type-valued Empty.
+The executable admission predicate checks parameter arity/universe levels,
+typed recursive-family applications, constructor field scope, result-index
+typing, strict positivity, unique constructor names, the empty-family policy,
+and generated branch-binder arity. Empty constructor lists are permitted only
+when allowEmptyConstructors is true.
 -/
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
+  declaration.parameterLevelsAreAdmissible &&
   declaration.indexTypes.all (IndexType.isWellFormed declaration.parameterCount) &&
   (declaration.allowEmptyConstructors || !declaration.constructors.isEmpty) &&
   decide ((declaration.constructors.map ConstructorDeclaration.name).Nodup) &&
@@ -646,10 +657,29 @@ theorem listAllTrueForall {α : Type} (predicate : α → Bool)
         exact h.1
       · exact ih h.2 value hTail
 
+/-- Soundness of the family parameter arity and universe-level checker. -/
+theorem InductiveDeclaration.parameterLevelsAreAdmissibleSound
+    (declaration : InductiveDeclaration)
+    (h : declaration.parameterLevelsAreAdmissible = true) :
+    declaration.parameterLevels.length = declaration.parameterCount ∧
+    (∀ level, level ∈ declaration.parameterLevels →
+      level ≤ declaration.resultLevel) := by
+  unfold InductiveDeclaration.parameterLevelsAreAdmissible at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  refine ⟨h.1, ?_⟩
+  intro level hmem
+  exact of_decide_eq_true
+    (listAllTrueForall
+      (fun value => decide (value ≤ declaration.resultLevel))
+      declaration.parameterLevels h.2 level hmem)
+
 /-- Soundness of declaration admission for every constructor in a family. -/
 theorem inductiveDeclarationIsAdmissibleSound
     (declaration : InductiveDeclaration)
     (h : declaration.isAdmissible = true) :
+    (declaration.parameterLevels.length = declaration.parameterCount ∧
+      (∀ level, level ∈ declaration.parameterLevels →
+        level ≤ declaration.resultLevel)) ∧
     (∀ index, index ∈ declaration.indexTypes →
       WellFormedIndexType declaration.parameterCount index) ∧
     (declaration.allowEmptyConstructors = true ∨
@@ -662,8 +692,10 @@ theorem inductiveDeclarationIsAdmissibleSound
   simp only [Bool.and_eq_true] at h
   rcases h with ⟨hBeforeConstructors, hConstructors⟩
   rcases hBeforeConstructors with ⟨hBeforeNames, hNames⟩
-  rcases hBeforeNames with ⟨hIndexTypes, hEmptyPolicy⟩
-  refine ⟨?_, ?_, of_decide_eq_true hNames, ?_⟩
+  rcases hBeforeNames with ⟨hBeforeEmpty, hEmptyPolicy⟩
+  rcases hBeforeEmpty with ⟨hParameterLevels, hIndexTypes⟩
+  refine ⟨InductiveDeclaration.parameterLevelsAreAdmissibleSound
+      declaration hParameterLevels, ?_, ?_, of_decide_eq_true hNames, ?_⟩
   · intro index hmem
     exact IndexType.isWellFormedSound declaration.parameterCount index
       (listAllTrueForall
@@ -730,27 +762,31 @@ def mkConstructor (name : Name) (localIndexTypes : List IndexType)
 
 def initialDeclaration : InitialFamily → InductiveDeclaration
   | .empty =>
-      { parameterCount := 0, indexTypes := [], constructors := []
-        allowEmptyConstructors := true }
+      { parameterCount := 0, parameterLevels := [], resultLevel := 0
+        indexTypes := [], constructors := [], allowEmptyConstructors := true }
   | .unit =>
-      { parameterCount := 0, indexTypes := []
+      { parameterCount := 0, parameterLevels := [], resultLevel := 0
+        indexTypes := []
         constructors := [mkConstructor "unit" [] [] [] 0]
         allowEmptyConstructors := false }
   | .natural =>
-      { parameterCount := 0, indexTypes := []
+      { parameterCount := 0, parameterLevels := [], resultLevel := 0
+        indexTypes := []
         constructors :=
           [ mkConstructor "zero" [] [] [] 0
           , mkConstructor "successor" [] [.recursive [] []] [] 2 ]
         allowEmptyConstructors := false }
   | .list =>
-      { parameterCount := 1, indexTypes := []
+      { parameterCount := 1, parameterLevels := [0], resultLevel := 0
+        indexTypes := []
         constructors :=
           [ mkConstructor "nil" [] [] [] 0
           , mkConstructor "cons" []
               [.parameter 0, .recursive [0] []] [] 3 ]
         allowEmptyConstructors := false }
   | .vector =>
-      { parameterCount := 1, indexTypes := [.natural]
+      { parameterCount := 1, parameterLevels := [0], resultLevel := 0
+        indexTypes := [.natural]
         constructors :=
           [ mkConstructor "nil" [] [] [.zero] 0
           , mkConstructor "cons" [.natural]
@@ -758,7 +794,7 @@ def initialDeclaration : InitialFamily → InductiveDeclaration
               [.successor (.localIndex 0)] 4 ]
         allowEmptyConstructors := false }
   | .identity =>
-      { parameterCount := 1
+      { parameterCount := 1, parameterLevels := [0], resultLevel := 0
         indexTypes := [.parameter 0, .parameter 0]
         constructors :=
           [ mkConstructor "refl" [] [.parameter 0]
@@ -800,12 +836,13 @@ theorem initialFamilyDeclarationAndEliminatorAdmissible
 
 /-- An empty constructor list is not admitted unless the family allows it. -/
 def invalidUnpermittedEmptyDeclaration : InductiveDeclaration :=
-  { parameterCount := 0, indexTypes := [], constructors := []
-    allowEmptyConstructors := false }
+  { parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := [], constructors := [], allowEmptyConstructors := false }
 
 /-- Duplicate constructor names are rejected. -/
 def invalidDuplicateConstructorNames : InductiveDeclaration :=
-  { parameterCount := 0, indexTypes := []
+  { parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := []
     constructors :=
       [ mkConstructor "duplicate" [] [] [] 0
       , mkConstructor "duplicate" [] [] [] 0 ]
@@ -813,14 +850,16 @@ def invalidDuplicateConstructorNames : InductiveDeclaration :=
 
 /-- Recursive occurrences may not change a uniform family parameter. -/
 def invalidNonuniformRecursiveParameter : InductiveDeclaration :=
-  { parameterCount := 1, indexTypes := []
+  { parameterCount := 1, parameterLevels := [0], resultLevel := 0
+    indexTypes := []
     constructors :=
       [ mkConstructor "bad" [] [.recursive [1] []] [] 1 ]
     allowEmptyConstructors := false }
 
 /-- Recursive index arguments must have the declared index type. -/
 def invalidRecursiveIndexType : InductiveDeclaration :=
-  { parameterCount := 1, indexTypes := [.natural]
+  { parameterCount := 1, parameterLevels := [0], resultLevel := 0
+    indexTypes := [.natural]
     constructors :=
       [ mkConstructor "bad" [.natural]
           [.parameter 0, .recursive [0] [.field 0]]
@@ -829,7 +868,8 @@ def invalidRecursiveIndexType : InductiveDeclaration :=
 
 /-- A recursive occurrence in a function domain is not strictly positive. -/
 def invalidNegativeRecursiveField : InductiveDeclaration :=
-  { parameterCount := 0, indexTypes := []
+  { parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := []
     constructors :=
       [ mkConstructor "bad"
           [] [.function (.recursive [] []) .natural] [] 2 ]
@@ -837,7 +877,8 @@ def invalidNegativeRecursiveField : InductiveDeclaration :=
 
 /-- A constructor branch may not declare an incorrect binder count. -/
 def invalidBranchBinderCount : InductiveDeclaration :=
-  { parameterCount := 0, indexTypes := []
+  { parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := []
     constructors := [mkConstructor "unit" [] [] [] 1]
     allowEmptyConstructors := false }
 
