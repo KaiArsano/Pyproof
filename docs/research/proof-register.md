@@ -1,7 +1,7 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.3.0  
+**Version:** 0.3.1  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
@@ -164,6 +164,18 @@ The exact-head runs all passed: Phase 02 Lean [#52243443875](https://github.com/
 The named Phase 02 results noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, and the Nat/List/Vec strict-decrease theorems report no Lean axiom dependencies. The Type-cumulativity transitivity theorem reports built-in propext and Classical.choice. These results are bounded and do not prove full integrated calculus consistency, general inductive declaration admissibility, derivation-preserving weakening/substitution, or full normalization.
 
 Accordingly, USDT-M002/M003/M004/M017/M018/M021 remain **In progress**. The object-level derivation relation is now present, but M017/M018/M002 require separate proofs for every applicable judgment constructor. M003/M021 require full accepted-universe admissibility/consistency; M004 requires the general supported declaration language and generated-eliminator admissibility. Independent review and maintainer acceptance remain pending. The earlier Phase 02 exact-head note is retained below as historical evidence and is not the current-head record.
+
+## 16. Phase 02 final documentation/CI snapshot (2026-12-28)
+
+Full repository snapshot `78a77eb546be5fbee7ec659cea08a97e36b3a05f` passed all four exact-head checks:
+- Phase 02 Lean 4.37.0: [#52278085981](https://github.com/KaiArsano/Pyproof/actions/runs/52278085981) — success.
+- Phase 01 regression: [#52278085921](https://github.com/KaiArsano/Pyproof/actions/runs/52278085921) — success.
+- Documentation validation: [#52278085884](https://github.com/KaiArsano/Pyproof/actions/runs/52278085884) — success.
+- PR audit: [#52278085971](https://github.com/KaiArsano/Pyproof/actions/runs/52278085971) — success.
+
+This snapshot includes the fixed six-family universe-aware declaration checker, family-tag-specific parameter/index signatures, parameter/result universe bounds, the Empty-only nullary policy, negative declaration tests, all-level List/Vec/Identity admission, generic variable-rule M017/M018 cases with explicit premises, the expanded Lean axiom report, and synchronized Phase 02 specification, TODO, README, open-question register, and gate report.
+
+All six mandatory theorem IDs M002, M003, M004, M017, M018, and M021 remain In progress. Independent mathematical review and maintainer acceptance remain pending. The CI result is not an acceptance decision.
 
 ## 15. Phase 02 universe-aware fixed-family checker and rule-case update (2026-12-28)
 
