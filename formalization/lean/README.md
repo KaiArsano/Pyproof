@@ -106,14 +106,14 @@ The vector motive binds a length and vector (two binders), and its cons branch b
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-Proof-bearing formalization source revision: 41fa68ce71227a24459a6f35d5aadd559970c42f. Full-repository verification snapshot: PR head 5612a5eaa5b04e010f6372593e9ab538ccc7ddc2.
+Proof-bearing formalization source revision: 41fa68ce71227a24459a6f35d5aadd559970c42f. Final full-repository verification snapshot: PR head 7d02079c3aaa807c64e7cef6a3360e521241d1a1.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52243170778](https://github.com/KaiArsano/Pyproof/actions/runs/52243170778) | Success |
-| Phase 01 regression | [#52243170786](https://github.com/KaiArsano/Pyproof/actions/runs/52243170786) | Success |
-| Documentation validation | [#52243170793](https://github.com/KaiArsano/Pyproof/actions/runs/52243170793) | Success |
-| PR audit | [#52243170855](https://github.com/KaiArsano/Pyproof/actions/runs/52243170855) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52243443875](https://github.com/KaiArsano/Pyproof/actions/runs/52243443875) | Success |
+| Phase 01 regression | [#52243443961](https://github.com/KaiArsano/Pyproof/actions/runs/52243443961) | Success |
+| Documentation validation | [#52243443862](https://github.com/KaiArsano/Pyproof/actions/runs/52243443862) | Success |
+| PR audit | [#52243443879](https://github.com/KaiArsano/Pyproof/actions/runs/52243443879) | Success |
 
 The Phase 02 axiom report records no Lean axiom dependencies for noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, or the named Nat/List/Vec strict-decrease theorems. typeCumulativeTransitive reports Lean built-ins propext and Classical.choice. No project-specific axiom or unfinished proof placeholder is introduced by these Phase 02 modules.
 
