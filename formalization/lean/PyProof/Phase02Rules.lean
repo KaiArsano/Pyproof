@@ -476,7 +476,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         (Context.extend
           (Context.extend context "sigma-first" domain)
           "sigma-second" codomain)
-        branch (sigmaMotiveAtPair motive (.variable 1) (.variable 0))) →
+        branch (sigmaMotiveAtPair motive (Expr.variable 1) (Expr.variable 0))) →
       Derives (.typing environment context pair (.sigma domain codomain)) →
       Derives (.typing environment context (sigmaEliminateTerm branch pair)
         (sigmaEliminateType motive pair))
@@ -644,7 +644,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context left .integerType) →
       Derives (.typing environment context right .integerType) →
       Derives (.typing environment context (.integerAddition left right) .integerType)
-  /-! ## Phase 03 — proposition formation and higher-order logic -/
+  /- Phase 03 — proposition formation and higher-order logic. -/
 
   -- Prop is a distinct sort. Boolean values remain data in Bool; they are not
   -- silently coerced into propositions or proof terms.
@@ -779,11 +779,11 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment
         (Context.extend context "left-proof" left) leftCase
         (motiveAt (weakenType motive)
-          (.disjunctionLeft (weakenType right) (.variable 0))) →
+          (Expr.disjunctionLeft (weakenType right) (Expr.variable 0))) →
       Derives (.typing environment
         (Context.extend context "right-proof" right) rightCase
         (motiveAt (weakenType motive)
-          (.disjunctionRight (weakenType left) (.variable 0))) →
+          (Expr.disjunctionRight (weakenType left) (Expr.variable 0))) →
       Derives (.typing environment context proof (.disjunction left right)) →
       Derives (.typing environment context
         (.disjunctionElim motive leftCase rightCase proof) (motiveAt motive proof))
