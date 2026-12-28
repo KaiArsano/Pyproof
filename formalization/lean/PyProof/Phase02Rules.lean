@@ -9,7 +9,8 @@ relation over the Phase 01 TypeExpr, Expr, Context, and global-lookup syntax.
 The relation is separate from Lean's host-level Pi/Sigma examples in
 DependentCore.
 
-The relation covers local-context formation, universe formation, cumulativity,
+The relation covers incremental global-environment validation, local-context
+formation rooted in validated environments, universe formation, cumulativity,
 dependent products, dependent sums, identity/J, base types, and the initial
 Empty/Unit/Nat/List/Vec constructors and eliminators. The computation
 relation records beta, projection, J, iota, and Boolean steps.
