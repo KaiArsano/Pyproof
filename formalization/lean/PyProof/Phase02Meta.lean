@@ -578,6 +578,29 @@ structure ConstructorDeclaration where
   branchBinderCount : Nat
   deriving DecidableEq, Repr
 
+/-- Construct one constructor signature in the restricted initial-family language. -/
+/--
+The exact constructor telescopes admitted for the six initial built-in families.
+The family tag is not merely descriptive: it fixes these constructor signatures.
+-/
+def initialConstructorDeclarations : InitialFamily → List ConstructorDeclaration
+  | .empty => []
+  | .unit => [mkConstructor "unit" [] [] [] 0]
+  | .natural =>
+      [ mkConstructor "zero" [] [] [] 0
+      , mkConstructor "successor" [] [.recursive [] []] [] 2 ]
+  | .list =>
+      [ mkConstructor "nil" [] [] [] 0
+      , mkConstructor "cons" [] [.parameter 0, .recursive [0] []] [] 3 ]
+  | .vector =>
+      [ mkConstructor "nil" [] [] [.zero] 0
+      , mkConstructor "cons" [.natural]
+          [.parameter 0, .recursive [0] [.localIndex 0]]
+          [.successor (.localIndex 0)] 4 ]
+  | .identity =>
+      [ mkConstructor "refl" [] [.parameter 0]
+          [.field 0, .field 0] 1 ]
+
 /-- A constructor contributes each index, field, and recursive IH binder to its branch. -/
 def ConstructorDeclaration.expectedBranchBinderCount
     (constructor : ConstructorDeclaration) : Nat :=
@@ -630,19 +653,37 @@ declaration language.
 -/
 def InductiveDeclaration.familySignatureIsAdmissible
     (declaration : InductiveDeclaration) : Bool :=
-  match declaration.family with
-  | .empty | .unit | .natural =>
-      decide (declaration.parameterCount = 0) &&
-      decide (declaration.indexTypes = [])
-  | .list =>
-      decide (declaration.parameterCount = 1) &&
-      decide (declaration.indexTypes = [])
-  | .vector =>
-      decide (declaration.parameterCount = 1) &&
-      decide (declaration.indexTypes = [.natural])
-  | .identity =>
-      decide (declaration.parameterCount = 1) &&
-      decide (declaration.indexTypes = [.parameter 0, .parameter 0])
+  ((match declaration.family with
+    | .empty | .unit | .natural =>
+        decide (declaration.parameterCount = 0) &&
+        decide (declaration.indexTypes = [])
+    | .list =>
+        decide (declaration.parameterCount = 1) &&
+        decide (declaration.indexTypes = [])
+    | .vector =>
+        decide (declaration.parameterCount = 1) &&
+        decide (declaration.indexTypes = [.natural])
+    | .identity =>
+        decide (declaration.parameterCount = 1) &&
+        decide (declaration.indexTypes = [.parameter 0, .parameter 0])) &&
+   (match declaration.family with
+    | .empty | .unit | .natural =>
+        decide (declaration.parameterLevels = []) &&
+        decide (declaration.resultLevel = 0)
+    | .list | .vector | .identity =>
+        decide (declaration.parameterLevels = [declaration.resultLevel]))) &&
+  decide (declaration.constructors =
+    initialConstructorDeclarations declaration.family)
+
+/-- The family-signature check implies the exact canonical constructor list. -/
+theorem InductiveDeclaration.familySignatureCanonicalConstructors
+    (declaration : InductiveDeclaration)
+    (h : declaration.familySignatureIsAdmissible = true) :
+    declaration.constructors =
+      initialConstructorDeclarations declaration.family := by
+  unfold InductiveDeclaration.familySignatureIsAdmissible at h
+  have hParts := (Bool.and_eq_true).mp h
+  exact of_decide_eq_true hParts.2
 
 /--
 The executable admission predicate checks parameter arity/universe levels,
@@ -973,6 +1014,24 @@ def invalidFamilyIndexSignature : InductiveDeclaration :=
     indexTypes := [.natural]
     constructors := [mkConstructor "nil" [] [] [.zero] 0] }
 
+/-- The Nat family tag cannot be used with a different constructor signature. -/
+def invalidNaturalConstructorSignature : InductiveDeclaration :=
+  { family := .natural, parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := []
+    constructors := [mkConstructor "only" [] [] [] 0] }
+
+/-- A polymorphic List parameter must inhabit the same level as the family. -/
+def invalidListParameterResultLevelMismatch : InductiveDeclaration :=
+  { family := .list, parameterCount := 1, parameterLevels := [0], resultLevel := 1
+    indexTypes := []
+    constructors := initialConstructorDeclarations .list }
+
+/-- Empty, Unit, and Nat are fixed at Type_0 in the initial language. -/
+def invalidNaturalResultUniverse : InductiveDeclaration :=
+  { family := .natural, parameterCount := 0, parameterLevels := [], resultLevel := 1
+    indexTypes := []
+    constructors := initialConstructorDeclarations .natural }
+
 /-- The checker rejects every malformed declaration in the negative suite. -/
 theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidUnpermittedEmptyDeclaration.isAdmissible = false ∧
@@ -984,7 +1043,10 @@ theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidBranchBinderCount.isAdmissible = false ∧
     invalidParameterTelescopeArity.isAdmissible = false ∧
     invalidParameterUniverseBound.isAdmissible = false ∧
-    invalidFamilyIndexSignature.isAdmissible = false := by
+    invalidFamilyIndexSignature.isAdmissible = false ∧
+    invalidNaturalConstructorSignature.isAdmissible = false ∧
+    invalidListParameterResultLevelMismatch.isAdmissible = false ∧
+    invalidNaturalResultUniverse.isAdmissible = false := by
   decide
 
 /-! ## Soundness of the structural positivity decision procedure -/
