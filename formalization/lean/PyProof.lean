@@ -68,6 +68,8 @@ import PyProof.Phase02Meta
 #print axioms PyProof.Phase02Meta.derivesTypeFormationTarget
 #print axioms PyProof.Phase02Meta.recFreeShapeCheckSound
 #print axioms PyProof.Phase02Meta.positiveShapeCheckSound
+#print axioms PyProof.Phase02Meta.initialMotiveBinderCounts
+#print axioms PyProof.Phase02Meta.emptyEliminatorMotiveHasScrutineeBinder
 #print axioms PyProof.Phase02Meta.initialDeclarationsAdmissible
 #print axioms PyProof.Phase02Meta.initialEliminatorProfilesAdmissible
 #print axioms PyProof.Phase02Meta.initialFamilyDeclarationAndEliminatorAdmissible
