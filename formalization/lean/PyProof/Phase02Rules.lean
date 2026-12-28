@@ -67,7 +67,7 @@ def listMotiveAtCons {n : Nat} (motive : TypeExpr (n + 1))
       | ⟨Nat.succ k, hk⟩ =>
           Expr.variable
             (Fin.succ (Fin.succ (Fin.succ ⟨k,
-              Nat.lt_of_succ_lt_succ hk⟩))))
+              Nat.lt_of_succ_lt_succ hk⟩)))))
     motive
 
 /-- Instantiate a two-variable vector motive in the original context. -/
@@ -94,7 +94,7 @@ def vectorMotiveAtTail {n : Nat} (motive : TypeExpr (n + 2))
           Expr.variable
             (Fin.succ (Fin.succ (Fin.succ ⟨k,
               Nat.lt_of_succ_lt_succ
-                (Nat.lt_of_succ_lt_succ hk)⟩))))
+                (Nat.lt_of_succ_lt_succ hk)⟩)))))
     motive
 
 /-- Instantiate a vector motive in the four-slot cons branch context. -/
@@ -108,7 +108,7 @@ def vectorMotiveAtCons {n : Nat} (motive : TypeExpr (n + 2))
           Expr.variable
             (Fin.succ (Fin.succ (Fin.succ (Fin.succ ⟨k,
               Nat.lt_of_succ_lt_succ
-                (Nat.lt_of_succ_lt_succ hk)⟩)))))
+                (Nat.lt_of_succ_lt_succ hk)⟩))))))
     motive
 
 /-- Instantiate the three-binder identity motive at the reflexivity branch. -/
