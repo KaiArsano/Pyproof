@@ -873,10 +873,10 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
         motive .prop) →
       Derives (.typing environment
         (Context.extend context "left-proof" left) leftCase
-        (motiveAt motive (.disjunctionLeft (weakenType right) (.variable 0)))) →
+        (motiveAt (weakenType motive) (.disjunctionLeft (weakenType right) (.variable 0)))) →
       Derives (.typing environment
         (Context.extend context "right-proof" right) rightCase
-        (motiveAt motive (.disjunctionRight (weakenType left) (.variable 0)))) →
+        (motiveAt (weakenType motive) (.disjunctionRight (weakenType left) (.variable 0)))) →
       Derives (.typing environment context proof (.disjunction left right)) →
       Derives (.typing environment context
         (.disjunctionElim motive leftCase rightCase proof) (motiveAt motive proof))
