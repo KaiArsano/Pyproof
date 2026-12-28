@@ -153,13 +153,13 @@ Accordingly, M002/M003/M004/M017/M018/M021 are **In progress**, not Mechanized m
 
 ## 13. Phase 02 object-level rule and bounded metatheory update (2026-12-28)
 
-The earlier candidate-only Phase 02 entry is superseded by the current PR #9 branch head 41fa68ce71227a24459a6f35d5aadd559970c42f. The branch now contains:
+The earlier candidate-only Phase 02 entry is superseded by the formalization source revision 41fa68ce71227a24459a6f35d5aadd559970c42f. The full-repository verification snapshot was PR head 5612a5eaa5b04e010f6372593e9ab538ccc7ddc2. The branch now contains:
 
 - formalization/lean/PyProof/Phase02Rules.lean: a context-indexed object-level Judgment/Derives relation for the declared Phase 02 initial fragment, plus the listed one-step Computation rules.
 - formalization/lean/PyProof/Phase02Meta.lean: proofs of strict universe-sort growth, no Type/Prop self-formation, finite initial-family positivity certificates, and Nat/List/Vec structural-decrease properties.
 - formalization/lean/PyProof.lean: an expanded axiom-dependency inventory for these named results.
 
-The exact-head runs all passed: Phase 02 Lean [#52242488939](https://github.com/KaiArsano/Pyproof/actions/runs/52242488939), Phase 01 regression [#52242488890](https://github.com/KaiArsano/Pyproof/actions/runs/52242488890), documentation validation [#52242488875](https://github.com/KaiArsano/Pyproof/actions/runs/52242488875), and PR audit [#52242488945](https://github.com/KaiArsano/Pyproof/actions/runs/52242488945).
+The exact-head runs all passed: Phase 02 Lean [#52243170778](https://github.com/KaiArsano/Pyproof/actions/runs/52243170778), Phase 01 regression [#52243170786](https://github.com/KaiArsano/Pyproof/actions/runs/52243170786), documentation validation [#52243170793](https://github.com/KaiArsano/Pyproof/actions/runs/52243170793), and PR audit [#52243170855](https://github.com/KaiArsano/Pyproof/actions/runs/52243170855).
 
 The named Phase 02 results noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, and the Nat/List/Vec strict-decrease theorems report no Lean axiom dependencies. The Type-cumulativity transitivity theorem reports built-in propext and Classical.choice. These results are bounded and do not prove full integrated calculus consistency, general inductive declaration admissibility, derivation-preserving weakening/substitution, or full normalization.
 
