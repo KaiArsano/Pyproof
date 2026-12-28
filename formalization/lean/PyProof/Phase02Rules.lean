@@ -492,7 +492,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
           (.naturalSucc (.variable 3))
           (.vectorCons
             (weakenType (weakenType (weakenType (weakenType element))))
-            (.variable 2) (.variable 1))) →
+            (.variable 2) (.variable 1)))) →
       Derives (.typing environment context length .naturalType) →
       Derives (.typing environment context value (.vectorType element length)) →
       Derives (.typing environment context
