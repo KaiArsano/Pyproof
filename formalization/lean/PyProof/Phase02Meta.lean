@@ -934,6 +934,29 @@ M017 variable case for Nat: a derivable Nat variable remains derivable after
 one well-formed context extension. This proves the variable rule's weakening
 case for the closed Nat type; it is not the induction over every Derives rule.
 -/
+/--
+M017 variable-rule case for arbitrary types. This isolates the variable
+constructor of Derives: the weakening theorem for type formation is supplied
+as an explicit premise, while the context and lookup are weakened here.
+-/
+theorem m017WeakeningVariableRule
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {index : Fin n} {type : TypeExpr n} {sort : UniverseSort}
+    {hint : Name} {addedDomain : TypeExpr n} {addedSort : UniverseSort}
+    (hContext : Derives (.contextWF environment context))
+    (hAddedDomain : Derives
+      (.typeFormation environment context addedDomain addedSort))
+    (hLookup : ContextLookup context index type)
+    (hWeakenedType : Derives
+      (.typeFormation environment (Context.extend context hint addedDomain)
+        (weakenType type) sort)) :
+    Derives (.typing environment
+      (Context.extend context hint addedDomain)
+      (.variable (Fin.succ index)) (weakenType type)) := by
+  exact Derives.variable (Derives.contextExtend hContext hAddedDomain)
+    (ContextLookup.there hLookup) hWeakenedType
+
+/-- Closed Nat is stable under weakening, giving a concrete M017 instance. -/
 theorem m017WeakeningNaturalVariable
     {n : Nat} {environment : GlobalEnv} {context : Context n}
     {index : Fin n} {hint : Name} {addedDomain : TypeExpr n}
@@ -945,20 +968,52 @@ theorem m017WeakeningNaturalVariable
     Derives (.typing environment
       (Context.extend context hint addedDomain)
       (.variable (Fin.succ index)) .naturalType) := by
-  have hSource : Derives
-      (.typing environment context (.variable index) .naturalType) :=
-    Derives.variable hContext hLookup (Derives.naturalFormation hContext)
   have hExtendedContext : Derives
       (.contextWF environment (Context.extend context hint addedDomain)) :=
     Derives.contextExtend hContext hAddedDomain
   have hNaturalFormation : Derives
       (.typeFormation environment
         (Context.extend context hint addedDomain)
-        .naturalType (.type 0)) :=
-    Derives.naturalFormation hExtendedContext
-  exact Derives.variable hExtendedContext
-    (ContextLookup.there hLookup) (by
-      simpa [weakenType, renameType] using hNaturalFormation)
+        (weakenType .naturalType) (.type 0)) := by
+    simpa [weakenType, renameType] using
+      (Derives.naturalFormation hExtendedContext)
+  exact m017WeakeningVariableRule hContext hAddedDomain hLookup hNaturalFormation
+
+/--
+M018 newest-variable case for arbitrary types. Substitution preserves this
+variable rule whenever the substituted type expression is definitionally the
+original type after the replacement is applied.
+-/
+theorem m018SubstitutionNewestVariableRule
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {type : TypeExpr n} {replacement : Expr n}
+    (hReplacement : Derives (.typing environment context replacement type))
+    (hTypeSubstitution :
+      substituteTypeTop (weakenType type) replacement = type) :
+    Derives (.typing environment context
+      (substituteTop (.variable 0) replacement) type) := by
+  rw [substituteTopNewestVariable, hTypeSubstitution]
+  exact hReplacement
+
+/--
+M018 older-variable case for arbitrary types. The term is unaffected by
+substitution; the type-side equality records that the older variable's type
+does not depend on the removed newest variable.
+-/
+theorem m018SubstitutionOlderVariableRule
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {index : Fin n} {type : TypeExpr n} {sort : UniverseSort}
+    {replacement : Expr n}
+    (hContext : Derives (.contextWF environment context))
+    (hLookup : ContextLookup context index type)
+    (hTypeFormation : Derives
+      (.typeFormation environment context type sort))
+    (hTypeSubstitution :
+      substituteTypeTop (weakenType type) replacement = type) :
+    Derives (.typing environment context
+      (substituteTop (.variable (Fin.succ index)) replacement) type) := by
+  rw [substituteTopOlderVariable, hTypeSubstitution]
+  exact Derives.variable hContext hLookup hTypeFormation
 
 /--
 M018 newest-variable case for Nat: substituting a well-typed Nat term for
@@ -982,19 +1037,12 @@ theorem m018SubstitutionOlderNaturalVariable
     {n : Nat} {environment : GlobalEnv} {context : Context n}
     {index : Fin n} {replacement : Expr n}
     (hContext : Derives (.contextWF environment context))
-    (hLookup : ContextLookup context index .naturalType)
-    (_hReplacement : Derives
-      (.typing environment context replacement .naturalType)) :
+    (hLookup : ContextLookup context index .naturalType) :
     Derives (.typing environment context
-      (substituteTop (.variable (Fin.succ index)) replacement)
-      (substituteTypeTop (weakenType .naturalType) replacement)) := by
-  have hNaturalFormation : Derives
-      (.typeFormation environment context .naturalType (.type 0)) :=
-    Derives.naturalFormation hContext
-  have hOlderVariable : Derives
-      (.typing environment context (.variable index) .naturalType) :=
-    Derives.variable hContext hLookup hNaturalFormation
-  simpa using hOlderVariable
+      (substituteTop (.variable (Fin.succ index)) replacement) .naturalType) := by
+  exact m018SubstitutionOlderVariableRule hContext hLookup
+    (Derives.naturalFormation hContext)
+    (substituteTypeTopWeakenedNatural replacement)
 
 
 end PyProof.Phase02Meta
