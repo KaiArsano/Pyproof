@@ -32,6 +32,30 @@ inductive Judgment (n : Nat) : Type where
   | typing (environment : GlobalEnv) (context : Context n)
       (term : Expr n) (type : TypeExpr n)
 
+/-- Instantiate a Sigma motive with the pair of two branch variables. -/
+def sigmaMotiveAtPair {n : Nat} (motive : TypeExpr (n + 1))
+    (first second : Expr (n + 2)) : TypeExpr (n + 2) :=
+  substituteType
+    (fun
+      | ⟨0, _⟩ => Expr.pair first second
+      | ⟨Nat.succ k, hk⟩ =>
+          Expr.variable
+            (Fin.succ (Fin.succ ⟨k, Nat.lt_of_succ_lt_succ hk⟩)))
+    motive
+
+/-- Derived dependent Sigma eliminator term, using the existing pair projections. -/
+def sigmaEliminateTerm {n : Nat} (branch : Expr (n + 2))
+    (pair : Expr n) : Expr n :=
+  substituteTop
+    (substituteTop branch (.secondProjection (weakenExpr pair)))
+    (.firstProjection pair)
+
+/-- Result motive of the derived dependent Sigma eliminator. -/
+def sigmaEliminateType {n : Nat} (motive : TypeExpr (n + 1))
+    (pair : Expr n) : TypeExpr n :=
+  motiveAt motive
+    (.pair (.firstProjection pair) (.secondProjection pair))
+
 /-- Instantiate a one-variable motive in the current context. -/
 def motiveAt {n : Nat} (motive : TypeExpr (n + 1))
     (value : Expr n) : TypeExpr n :=
@@ -356,6 +380,37 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context pair (.sigma domain codomain)) →
       Derives (.typing environment context (.secondProjection pair)
         (substituteTypeTop codomain (.firstProjection pair)))
+  /--
+  Dependent Sigma elimination is derived from the existing pair/projection
+  AST and capture-avoiding substitution. Its result motive is instantiated at
+  the eta-expanded pair of projections; conversion to the motive at the
+  scrutinee is a separate Sigma-eta equality.
+  -/
+  | sigmaElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {codomain : TypeExpr (n + 1)} {motive : TypeExpr (n + 1)}
+      {branch : Expr (n + 2)} {pair : Expr n}
+      {domainLevel codomainLevel : Nat} {motiveSort : UniverseSort} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type domainLevel)) →
+      Derives (.typeFormation environment
+        (Context.extend context "sigma-first" domain) codomain
+        (.type codomainLevel)) →
+      Derives (.typeFormation environment
+        (Context.extend context "sigma-pair" (.sigma domain codomain))
+        motive motiveSort) →
+      Derives (.contextWF environment
+        (Context.extend
+          (Context.extend context "sigma-first" domain)
+          "sigma-second" codomain)) →
+      Derives (.typing environment
+        (Context.extend
+          (Context.extend context "sigma-first" domain)
+          "sigma-second" codomain)
+        branch (sigmaMotiveAtPair motive (.variable 1) (.variable 0))) →
+      Derives (.typing environment context pair (.sigma domain codomain)) →
+      Derives (.typing environment context (sigmaEliminateTerm branch pair)
+        (sigmaEliminateType motive pair))
 
   -- Identity introduction and J elimination.
   | reflexivity {n : Nat} {environment : GlobalEnv} {context : Context n}
@@ -540,6 +595,9 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
       Computation (.firstProjection (.pair first second)) first
   | sigmaSecond {n : Nat} {first second : Expr n} :
       Computation (.secondProjection (.pair first second)) second
+  | sigmaEta {n : Nat} {value : Expr n} :
+      Computation
+        (.pair (.firstProjection value) (.secondProjection value)) value
   | identityJ {n : Nat} {motive : TypeExpr (n + 3)}
       {base : Expr (n + 1)} {value : Expr n} :
       Computation
@@ -581,6 +639,21 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
       {motive : TypeExpr (n + 2)} {nilCase : Expr n} {consCase : Expr (n + 4)} :
       Computation
         (.vectorElim element motive nilCase consCase (.vectorNil element)) nilCase
+  | vectorConsIota {n : Nat} {element : TypeExpr n}
+      {motive : TypeExpr (n + 2)} {nilCase : Expr n}
+      {consCase : Expr (n + 4)} {head tail length : Expr n} :
+      Computation
+        (.vectorElim element motive nilCase consCase
+          (.vectorCons element head tail))
+        (substituteTop
+          (substituteTop
+            (substituteTop
+              (substituteTop consCase
+                (weakenExpr (weakenExpr (weakenExpr
+                  (.vectorElim element motive nilCase consCase tail)))))
+              (weakenExpr (weakenExpr tail)))
+            (weakenExpr head))
+          length)
   | booleanTrueIota {n : Nat} {yesBranch noBranch : Expr n} :
       Computation (.conditional .trueLiteral yesBranch noBranch) yesBranch
   | booleanFalseIota {n : Nat} {yesBranch noBranch : Expr n} :
