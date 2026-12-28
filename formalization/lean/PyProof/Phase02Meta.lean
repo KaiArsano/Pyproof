@@ -581,7 +581,7 @@ def ConstructorDeclaration.isAdmissible
     (constructor : ConstructorDeclaration) : Bool :=
   constructor.localIndexTypes.all (IndexType.isWellFormed parameterCount) &&
   (fieldsAreAdmissible parameterCount familyIndexTypes
-    constructor.localIndexTypes [] constructor.fields &&
+    constructor.localIndexTypes constructor.fields [] &&
    (constructor.resultIndicesAreWellTyped familyIndexTypes &&
     (constructor.fields.all
       (fun field => positiveShapeCheck field.toConstructorShape) &&
@@ -688,8 +688,9 @@ theorem eliminatorProfileIsAdmissibleSound
       (if declaration.constructors.isEmpty then 0
        else declaration.indexTypes.length + 1) := by
   unfold InductiveDeclaration.profileIsAdmissible at h
-  simp only [Bool.and_eq_true] at h
-  exact h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  rcases h with ⟨⟨hBranches, hArity⟩, hMotive⟩
+  exact ⟨hBranches, hArity, hMotive⟩
 
 /-! ## Exact signatures of the supported initial families -/
 
@@ -843,18 +844,36 @@ theorem constructorDeclarationIsAdmissibleSound
 
 
 
+/-- The substitution map sends the newest variable to the replacement. -/
+theorem topSubstitutionNewest
+    {n : Nat} (replacement : Expr n) :
+    topSubstitution replacement (0 : Fin (n + 1)) = replacement := by
+  have hZero : (0 : Fin (n + 1)) =
+      ⟨0, Nat.zero_lt_succ n⟩ := by
+    apply Fin.ext
+    rfl
+  rw [hZero]
+  rfl
+
+/-- The substitution map sends each older variable to its predecessor index. -/
+theorem topSubstitutionOlder
+    {n : Nat} (replacement : Expr n) (index : Fin n) :
+    topSubstitution replacement (Fin.succ index) = .variable index := by
+  cases index with
+  | mk value isLt => rfl
+
 /-- Substituting the newest variable returns the replacement term. -/
 @[simp] theorem substituteTopNewestVariable
     {n : Nat} (replacement : Expr n) :
     substituteTop (.variable 0) replacement = replacement := by
-  simp [substituteTop, topSubstitution, substituteExpr]
+  simp [substituteTop, topSubstitutionNewest, substituteExpr]
 
 /-- Substituting for the newest variable leaves an older variable at its shifted-back index. -/
 @[simp] theorem substituteTopOlderVariable
     {n : Nat} (replacement : Expr n) (index : Fin n) :
     substituteTop (.variable (Fin.succ index)) replacement =
       .variable index := by
-  simp [substituteTop, topSubstitution, substituteExpr]
+  simp [substituteTop, topSubstitutionOlder, substituteExpr]
 
 /-- The closed Nat type is invariant under substitution for a newest variable. -/
 @[simp] theorem substituteTypeTopWeakenedNatural
@@ -873,26 +892,27 @@ theorem m017WeakeningNaturalVariable
     {n : Nat} {environment : GlobalEnv} {context : Context n}
     {index : Fin n} {hint : Name} {addedDomain : TypeExpr n}
     {addedSort : UniverseSort}
+    (hContext : Derives (.contextWF environment context))
     (hAddedDomain : Derives
       (.typeFormation environment context addedDomain addedSort))
-    (hSource : Derives
-      (.typing environment context (.variable index) .naturalType)) :
+    (hLookup : ContextLookup context index .naturalType) :
     Derives (.typing environment
       (Context.extend context hint addedDomain)
       (.variable (Fin.succ index)) .naturalType) := by
-  cases hSource with
-  | «variable» hContext hLookup _ =>
-      have hExtendedContext : Derives
-          (.contextWF environment (Context.extend context hint addedDomain)) :=
-        Derives.contextExtend hContext hAddedDomain
-      have hNaturalFormation : Derives
-          (.typeFormation environment
-            (Context.extend context hint addedDomain)
-            .naturalType (.type 0)) :=
-        Derives.naturalFormation hExtendedContext
-      exact Derives.variable hExtendedContext
-        (ContextLookup.there hLookup) (by
-          simpa [weakenType, renameType] using hNaturalFormation)
+  have hSource : Derives
+      (.typing environment context (.variable index) .naturalType) :=
+    Derives.variable hContext hLookup (Derives.naturalFormation hContext)
+  have hExtendedContext : Derives
+      (.contextWF environment (Context.extend context hint addedDomain)) :=
+    Derives.contextExtend hContext hAddedDomain
+  have hNaturalFormation : Derives
+      (.typeFormation environment
+        (Context.extend context hint addedDomain)
+        .naturalType (.type 0)) :=
+    Derives.naturalFormation hExtendedContext
+  exact Derives.variable hExtendedContext
+    (ContextLookup.there hLookup) (by
+      simpa [weakenType, renameType] using hNaturalFormation)
 
 /--
 M018 newest-variable case for Nat: substituting a well-typed Nat term for
@@ -906,7 +926,7 @@ theorem m018SubstitutionNewestNaturalVariable
     Derives (.typing environment context
       (substituteTop (.variable 0) replacement)
       (substituteTypeTop (weakenType .naturalType) replacement)) := by
-  simpa using hReplacement
+  simpa [substituteTop, substituteTopNewest, substituteTypeTopWeakenedNatural] using hReplacement
 
 /--
 M018 older-variable case for Nat: substituting for the newest variable leaves
@@ -928,7 +948,7 @@ theorem m018SubstitutionOlderNaturalVariable
   have hOlderVariable : Derives
       (.typing environment context (.variable index) .naturalType) :=
     Derives.variable hContext hLookup hNaturalFormation
-  simpa using hOlderVariable
+  simpa [substituteTop, substituteTopOlder, substituteTypeTopWeakenedNatural] using hOlderVariable
 
 
 end PyProof.Phase02Meta
