@@ -348,13 +348,55 @@ def IndexTerm.inferType
       else none
 
 /-- All constructor index expressions have exactly their declared index types. -/
-def indexTermsHaveTypes
-    (expectedTypes localIndexTypes : List IndexType)
-    (priorFields : List FieldType) (indices : List IndexTerm) : Bool :=
-  decide (indices.length = expectedTypes.length) &&
-  (List.zip expectedTypes indices).all
-    (fun (expected, index) =>
-      decide (index.inferType localIndexTypes priorFields = some expected))
+def indexTermsHaveTypes (localIndexTypes : List IndexType)
+    (priorFields : List FieldType) :
+    List IndexType → List IndexTerm → Bool
+  | [], [] => true
+  | expected :: expectedRest, index :: indexRest =>
+      decide (index.inferType localIndexTypes priorFields = some expected) &&
+      indexTermsHaveTypes localIndexTypes priorFields expectedRest indexRest
+  | _, _ => false
+
+/-- A proof-relevant account of the type check for a list of index arguments. -/
+inductive TypedIndexArguments (localIndexTypes : List IndexType)
+    (priorFields : List FieldType) : List IndexType → List IndexTerm → Prop where
+  | nil : TypedIndexArguments localIndexTypes priorFields [] []
+  | cons {expected : IndexType} {expectedRest : List IndexType}
+      {index : IndexTerm} {indexRest : List IndexTerm} :
+      index.inferType localIndexTypes priorFields = some expected →
+      TypedIndexArguments localIndexTypes priorFields expectedRest indexRest →
+      TypedIndexArguments localIndexTypes priorFields
+        (expected :: expectedRest) (index :: indexRest)
+
+/-- The executable index-argument checker is sound. -/
+theorem indexTermsHaveTypesSound
+    (localIndexTypes : List IndexType) (priorFields : List FieldType)
+    (expectedTypes : List IndexType) (indices : List IndexTerm)
+    (h : indexTermsHaveTypes localIndexTypes priorFields expectedTypes indices = true) :
+    TypedIndexArguments localIndexTypes priorFields expectedTypes indices := by
+  induction expectedTypes generalizing indices with
+  | nil =>
+      cases indices with
+      | nil => exact .nil
+      | cons index rest => simp [indexTermsHaveTypes] at h
+  | cons expected expectedRest ih =>
+      cases indices with
+      | nil => simp [indexTermsHaveTypes] at h
+      | cons index indexRest =>
+          simp only [indexTermsHaveTypes, Bool.and_eq_true,
+            decide_eq_true_eq] at h
+          exact .cons h.1 (ih indexRest h.2)
+
+/-- The executable index-argument checker is complete for TypedIndexArguments. -/
+theorem indexTermsHaveTypesComplete
+    (localIndexTypes : List IndexType) (priorFields : List FieldType)
+    (expectedTypes : List IndexType) (indices : List IndexTerm)
+    (h : TypedIndexArguments localIndexTypes priorFields expectedTypes indices) :
+    indexTermsHaveTypes localIndexTypes priorFields expectedTypes indices = true := by
+  induction h with
+  | nil => rfl
+  | cons hHead hTail ih =>
+      simp [indexTermsHaveTypes, hHead, ih]
 
 /--
 Check field parameter and recursive-family applications. Every recursive
@@ -368,7 +410,7 @@ def FieldType.isAdmissible
   | .natural => true
   | .recursive parameters indices =>
       decide (parameters = List.range parameterCount) &&
-      indexTermsHaveTypes familyIndexTypes localIndexTypes priorFields indices
+      indexTermsHaveTypes localIndexTypes priorFields familyIndexTypes indices
   | .product left right =>
       left.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields &&
       right.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
@@ -382,6 +424,121 @@ def FieldType.isAdmissible
       element.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
   | .vector element =>
       element.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
+
+
+/-- Proof-relevant field admissibility for the declared initial-family language. -/
+inductive AdmissibleField (parameterCount : Nat)
+    (familyIndexTypes localIndexTypes : List IndexType)
+    (priorFields : List FieldType) : FieldType → Prop where
+  | parameter {index : Nat} :
+      index < parameterCount →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.parameter index)
+  | natural :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields .natural
+  | recursive {parameters : List Nat} {indices : List IndexTerm} :
+      parameters = List.range parameterCount →
+      TypedIndexArguments localIndexTypes priorFields familyIndexTypes indices →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.recursive parameters indices)
+  | product {left right : FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields left →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields right →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.product left right)
+  | sum {left right : FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields left →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields right →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.sum left right)
+  | function {domain codomain : FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields domain →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields codomain →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.function domain codomain)
+  | list {element : FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields element →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.list element)
+  | vector {element : FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields element →
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields (.vector element)
+
+/-- Soundness of FieldType.isAdmissible for every recursive field shape. -/
+theorem fieldTypeIsAdmissibleSound
+    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType)
+    (priorFields : List FieldType) (field : FieldType)
+    (h : field.isAdmissible parameterCount familyIndexTypes
+      localIndexTypes priorFields = true) :
+    AdmissibleField parameterCount familyIndexTypes localIndexTypes
+      priorFields field := by
+  induction field with
+  | parameter index =>
+      simp only [FieldType.isAdmissible, decide_eq_true_eq] at h
+      exact .parameter h
+  | natural =>
+      exact .natural
+  | recursive parameters indices =>
+      simp only [FieldType.isAdmissible, Bool.and_eq_true,
+        decide_eq_true_eq] at h
+      exact .recursive h.1
+        (indexTermsHaveTypesSound localIndexTypes priorFields
+          familyIndexTypes indices h.2)
+  | product left right ihLeft ihRight =>
+      simp only [FieldType.isAdmissible, Bool.and_eq_true] at h
+      exact .product (ihLeft h.1) (ihRight h.2)
+  | sum left right ihLeft ihRight =>
+      simp only [FieldType.isAdmissible, Bool.and_eq_true] at h
+      exact .sum (ihLeft h.1) (ihRight h.2)
+  | function domain codomain ihDomain ihCodomain =>
+      simp only [FieldType.isAdmissible, Bool.and_eq_true] at h
+      exact .function (ihDomain h.1) (ihCodomain h.2)
+  | list element ih =>
+      exact .list (ih h)
+  | vector element ih =>
+      exact .vector (ih h)
+
+/-- A left-to-right proof telescope, where each field sees only earlier fields. -/
+inductive AdmissibleFieldTelescope (parameterCount : Nat)
+    (familyIndexTypes localIndexTypes : List IndexType) :
+    List FieldType → List FieldType → Prop where
+  | nil (priorFields : List FieldType) :
+      AdmissibleFieldTelescope parameterCount familyIndexTypes localIndexTypes
+        [] priorFields
+  | cons {field : FieldType} {rest priorFields : List FieldType} :
+      AdmissibleField parameterCount familyIndexTypes localIndexTypes
+        priorFields field →
+      AdmissibleFieldTelescope parameterCount familyIndexTypes localIndexTypes
+        rest (priorFields ++ [field]) →
+      AdmissibleFieldTelescope parameterCount familyIndexTypes localIndexTypes
+        (field :: rest) priorFields
+
+/-- The executable field-telescope checker is sound. -/
+theorem fieldsAreAdmissibleSound
+    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType)
+    (fields priorFields : List FieldType)
+    (h : fieldsAreAdmissible parameterCount familyIndexTypes
+      localIndexTypes fields priorFields = true) :
+    AdmissibleFieldTelescope parameterCount familyIndexTypes localIndexTypes
+      fields priorFields := by
+  induction fields generalizing priorFields with
+  | nil => exact .nil priorFields
+  | cons field rest ih =>
+      simp only [fieldsAreAdmissible, Bool.and_eq_true] at h
+      exact .cons
+        (fieldTypeIsAdmissibleSound parameterCount familyIndexTypes
+          localIndexTypes priorFields field h.1)
+        (ih (priorFields ++ [field]) h.2)
 
 /-- Fields are checked left-to-right, so later fields cannot occur in earlier types. -/
 def fieldsAreAdmissible
@@ -415,8 +572,8 @@ def ConstructorDeclaration.expectedBranchBinderCount
 def ConstructorDeclaration.resultIndicesAreWellTyped
     (familyIndexTypes : List IndexType)
     (constructor : ConstructorDeclaration) : Bool :=
-  indexTermsHaveTypes familyIndexTypes constructor.localIndexTypes
-    constructor.fields constructor.resultIndices
+  indexTermsHaveTypes constructor.localIndexTypes
+    constructor.fields familyIndexTypes constructor.resultIndices
 
 /-- Full constructor checks: binder types, fields, recursive indices, results, positivity and recursor arity. -/
 def ConstructorDeclaration.isAdmissible
