@@ -24,6 +24,9 @@
 - [Phase 02 — Dependent type foundation](math/phase-02/dependent-core.md)
 - [Phase 02 completion and gate report](math/phase-02/phase-report.md)
 - [Phase 02 TODO](plans/phase-02-todo.md)
+- [Phase 03 — STT and higher-order logic](math/phase-03/stt-hol-fragment.md)
+- [Phase 03 completion and gate report](math/phase-03/phase-report.md)
+- [Phase 03 TODO](plans/phase-03-todo.md)
 - [Phase Acceptance Criteria](plans/phase-acceptance-criteria.md)
 - [Initial Milestones](plans/milestones.md)
 - [Proof Register](research/proof-register.md)
@@ -41,6 +44,7 @@
 - [Decision Records](decisions/README.md)
 - [ADR-PYP-001: Rust Kernel Assurance](decisions/ADR-PYP-001-kernel-assurance.md)
 - [ADR-PYP-003: Proposed Universe Hierarchy](decisions/ADR-PYP-003-universe-hierarchy.md)
+- [ADR-PYP-004: Proposed Logical Foundation](decisions/ADR-PYP-004-logical-foundation.md)
 - [Audit Records](audits/README.md)
 
 ## Document status
