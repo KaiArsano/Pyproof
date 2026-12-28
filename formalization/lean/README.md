@@ -1,4 +1,4 @@
-# PyProof Phase 01–02 research formalization
+# PyProof Phase 01–03 research formalization
 
 **Status:** Research-only; not the PyProof product kernel and not an approved complete USDT calculus.
 
@@ -19,9 +19,9 @@
 |---|---|---|
 | `PyProof/CoreSyntax.lean` | Mutually indexed type/term syntax including Unit/Nat/List/Vec and propositional constructors with dependent eliminators; de Bruijn renaming/substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by `JudgmentFamily`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
 | `PyProof/DependentCore.lean` | Phase 02 sort algebra, host-level Π/Σ/identity and indexed-vector examples, restricted positivity certificates, termination-certificate interface, and syntax-level weakening/substitution equations | Reference constructions and sort-policy encoding; not the full Phase 02 metatheory |
-| `PyProof/Phase02Rules.lean` | Context-indexed Judgment/Derives relation for the declared Phase 02 formation/typing rules; one-step Computation relation; dependent Σ elimination | Object-level rules are mechanized, but M002/M017/M018 preservation and computation soundness are not proved |
+| `PyProof/Phase02Rules.lean` | Shared object-level Judgment/Derives relation; Phase 02 dependent core plus Phase 03 propositional formation, connectives, quantifiers, equality, and proof computation | Rule declarations compile when the Phase 03 workflow passes; general preservation, normalization, consistency, and soundness remain unproved |
 | `PyProof/Phase02Meta.lean` | Object-level universe inversion; typed restricted inductive declaration/checker language; proof-relevant index/field telescopes and checker-soundness theorems; initial Empty/Unit/Nat/List/Vec/Identity declarations and eliminator binder profiles; M017/M018 Nat variable-rule base cases; positivity and structural-decrease results | Bounded metatheory only: no complete integrated universe consistency, no arbitrary inductive declaration language, no generated-eliminator typing theorem, and no universal M017/M018 preservation induction |
-| `PyProof.lean` | Axiom-dependency report for named Phase 01 and Phase 02 theorems | Reports dependencies; not an independent mathematical review |
+| `PyProof/Phase03STT.lean` | Selected non-dependent STT/HOL fragment predicate, identity inclusion into the shared USDT syntax, conditional derivation-preservation wrapper, and explicit logical-assumption register | This is a same-AST inclusion certificate, not an independently defined source calculus or a conservativity proof; M005/M006 remain open pending strengthened source/target metatheory and review |\n| `PyProof.lean` | Axiom-dependency report for named Phase 01–03 artifacts | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
 
@@ -103,3 +103,34 @@ The Phase 02 workflow verifies the pinned Lean 4.37.0 toolchain, rejects unfinis
 | typeCumulativeTransitive | propext, Classical.choice |
 
 These are Lean built-in axiom dependencies. No project-declared axiom or unfinished proof placeholder is introduced. A successful build checks the named declarations under Lean 4.37.0; it does not prove full USDT calculus soundness/consistency or phase acceptance.
+
+
+## Phase 03 formalization boundary
+
+The Phase 03 rules extend the existing object-level `Derives` relation. They do
+not create a second syntax or proof system. The proposition constructors
+(`Truth`, `Falsity`, conjunction, disjunction, implication, equivalence,
+universal/existential quantification, and proposition-valued equality) are
+formed in `Prop`. The `Bool` type and its two literals remain data in
+`Type₀`; no Boolean-to-proposition coercion is introduced.
+
+The selected source fragment is represented as a certified sublanguage of
+the shared AST. Non-dependent function/product types are Π/Σ types whose
+codomain is weakened from a type in the original context. Quantifiers range
+over Type-valued domains with Prop-valued predicates. Existential and
+Falsity elimination are restricted to Prop, so the fragment adds no
+unrestricted Prop-to-Type elimination rule.
+
+`Phase03STT.sttEmbeddingPreservesTyping` is an identity-inclusion theorem
+conditional on a source-fragment typing derivation already represented by
+the common `Derives` relation. It verifies that the embedding does not alter
+a term, type, or derivation. It is not yet a translation theorem from a
+separately presented source HOL derivation system. For this reason M005
+remains In progress, not complete. No conservativity/reflection theorem is
+claimed for M006.
+
+The base logical policy is intuitionistic. Excluded middle and choice are
+only candidates for future named extensions; function extensionality,
+propositional extensionality, proof irrelevance, and UIP/K are not adopted.
+Lean's own axiom dependencies in earlier research modules are reported
+separately and are not USDT object-language axioms.
