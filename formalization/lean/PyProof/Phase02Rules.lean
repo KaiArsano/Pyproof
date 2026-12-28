@@ -283,16 +283,6 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
   | contextEmpty {environment : GlobalEnv} :
       Derives (.environmentWF environment) →
       Derives (.contextWF environment Context.empty)
-/-- Any derivable local context is backed by a validated global environment. -/
-theorem contextWFImpliesEnvironmentWF {n : Nat}
-    {environment : GlobalEnv} {context : Context n}
-    (h : Derives (.contextWF environment context)) :
-    Derives (.environmentWF environment) := by
-  cases h with
-  | contextEmpty hEnvironment => exact hEnvironment
-  | contextExtend hPrior _ =>
-      exact contextWFImpliesEnvironmentWF hPrior
-
   | contextExtend {n : Nat} {environment : GlobalEnv}
       {context : Context n} {hint : Name} {domain : TypeExpr n}
       {sort : UniverseSort} :
@@ -650,6 +640,16 @@ theorem contextWFImpliesEnvironmentWF {n : Nat}
       Derives (.typing environment context noBranch type) →
       Derives (.typing environment context
         (.conditional condition yesBranch noBranch) type)
+
+/-- Any derivable local context is backed by a validated global environment. -/
+theorem contextWFImpliesEnvironmentWF {n : Nat}
+    {environment : GlobalEnv} {context : Context n}
+    (h : Derives (.contextWF environment context)) :
+    Derives (.environmentWF environment) := by
+  cases h with
+  | contextEmpty hEnvironment => exact hEnvironment
+  | contextExtend hPrior _ =>
+      exact contextWFImpliesEnvironmentWF hPrior
 
 /-- One-step computation for the Phase 02 constructors. -/
 inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
