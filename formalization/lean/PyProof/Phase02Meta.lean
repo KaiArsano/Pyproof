@@ -96,8 +96,8 @@ inductive InitialFamily where
 /-- Constructor-field shape inventory for each initial family. -/
 def initialConstructorShapes : InitialFamily → List ConstructorShape
   | .empty => []
-  | .unit => [.unit]
-  | .natural => [.function .natural .recursive]
+  | .unit => []
+  | .natural => [.recursive]
   | .list => [.parameter, .list .recursive]
   | .vector => [.parameter, .natural, .vector .recursive]
   | .identity => [.parameter, .parameter, .parameter]
@@ -115,11 +115,9 @@ theorem initialFamiliesStrictlyPositive (family : InitialFamily) :
     AllStrictlyPositive (initialConstructorShapes family) := by
   cases family with
   | empty => trivial
-  | unit =>
-      exact ⟨StrictlyPositive.unit, trivial⟩
+  | unit => trivial
   | natural =>
-      exact ⟨StrictlyPositive.function RecFree.natural StrictlyPositive.recursive,
-        trivial⟩
+      exact ⟨StrictlyPositive.recursive, trivial⟩
   | list =>
       exact ⟨StrictlyPositive.parameter,
         ⟨StrictlyPositive.list StrictlyPositive.recursive, trivial⟩⟩
