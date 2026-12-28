@@ -579,6 +579,11 @@ structure ConstructorDeclaration where
   deriving DecidableEq, Repr
 
 /-- Construct one constructor signature in the restricted initial-family language. -/
+def mkConstructor (name : Name) (localIndexTypes : List IndexType)
+    (fields : List FieldType) (resultIndices : List IndexTerm)
+    (branchBinderCount : Nat) : ConstructorDeclaration :=
+  { name, localIndexTypes, fields, resultIndices, branchBinderCount }
+
 /--
 The exact constructor telescopes admitted for the six initial built-in families.
 The family tag is not merely descriptive: it fixes these constructor signatures.
