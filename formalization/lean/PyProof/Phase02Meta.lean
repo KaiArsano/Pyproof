@@ -18,42 +18,10 @@ open PyProof.Phase02Rules
 /-! ## Universe stratification and cumulative-sort algebra -/
 
 /--
-The pure universe-formation subrelation extracted from object-level
-derivations. Its only primitive step is Typeᵢ : Typeᵢ₊₁; cumulativity may
-raise the target level but cannot lower it.
+A Type sort can only be formed in a strictly higher Type universe. The
+object-level derivation rules isolate universe-sort cumulativity in its own
+constructor, whose premise is exactly this strict inequality.
 -/
-inductive TypeUniverseFormation (universeLevel : Nat) : Nat → Prop where
-  | base : TypeUniverseFormation universeLevel (Nat.succ universeLevel)
-  | cumulate {lower upper : Nat} :
-      lower ≤ upper →
-      TypeUniverseFormation universeLevel lower →
-      TypeUniverseFormation universeLevel upper
-
-/-- Any object-level derivation of a Type universe's sort formation strictly raises its level. -/
-theorem typeUniverseFormationSound
-    {n : Nat} {environment : GlobalEnv} {context : Context n}
-    {universeLevel lower : Nat}
-    (hFormation :
-      Derives (.typeFormation environment context
-        (.sort (.type universeLevel)) (.type lower))) :
-    TypeUniverseFormation universeLevel lower := by
-  induction hFormation with
-  | typeFormation =>
-      exact TypeUniverseFormation.base
-  | typeCumulativity hCumulative _ ih =>
-      exact TypeUniverseFormation.cumulate hCumulative ih
-
-/-- The derived universe-formation relation always has a strictly larger target level. -/
-theorem typeUniverseFormationStrictlyIncreases
-    {universeLevel lower : Nat}
-    (h : TypeUniverseFormation universeLevel lower) :
-    universeLevel < lower := by
-  induction h with
-  | base => exact Nat.lt_succ_self universeLevel
-  | cumulate hCumulative _ ih =>
-      exact Nat.lt_of_lt_of_le ih hCumulative
-
-/-- A Type universe cannot be formed in itself or any lower Type universe. -/
 theorem typeUniverseNotInOrBelow
     {n : Nat} {environment : GlobalEnv} {context : Context n}
     {universeLevel lower : Nat}
@@ -61,9 +29,9 @@ theorem typeUniverseNotInOrBelow
     (hFormation :
       Derives (.typeFormation environment context
         (.sort (.type universeLevel)) (.type lower))) : False := by
-  have hStrict := typeUniverseFormationStrictlyIncreases
-    (typeUniverseFormationSound hFormation)
-  omega
+  cases hFormation with
+  | typeFormation => omega
+  | universeSortCumulativity hStrict => omega
 
 /-- The object-level derivation rules cannot derive Typeᵢ : Typeᵢ. -/
 theorem noTypeSelfFormation
