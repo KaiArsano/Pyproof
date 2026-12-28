@@ -626,9 +626,9 @@ def InductiveDeclaration.parameterLevelsAreAdmissible
 /--
 The executable admission predicate checks parameter arity/universe levels,
 typed recursive-family applications, constructor field scope, result-index
-typing, strict positivity, unique constructor names, the empty-family policy,
-and generated branch-binder arity. Empty constructor lists are permitted only
-when allowEmptyConstructors is true.
+typing, strict positivity, unique constructor names, family identity, the empty-family
+policy, and generated branch-binder arity. The constructor list is empty if and
+only if the declaration is tagged as the Type-valued Empty family.
 -/
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
@@ -878,10 +878,15 @@ theorem initialFamilyDeclarationAndEliminatorAdmissible
 
 /-! ## Negative regression cases for the restricted declaration checker -/
 
-/-- An empty constructor list is not admitted unless the family allows it. -/
+/-- An empty constructor list is rejected for every non-Empty family. -/
 def invalidUnpermittedEmptyDeclaration : InductiveDeclaration :=
   { family := .unit, parameterCount := 0, parameterLevels := [], resultLevel := 0
     indexTypes := [], constructors := [] }
+
+/-- The Type-valued Empty family itself may not have a constructor. -/
+def invalidEmptyFamilyWithConstructor : InductiveDeclaration :=
+  { family := .empty, parameterCount := 0, parameterLevels := [], resultLevel := 0
+    indexTypes := [], constructors := [mkConstructor "impossible" [] [] [] 0] }
 
 /-- Duplicate constructor names are rejected. -/
 def invalidDuplicateConstructorNames : InductiveDeclaration :=
@@ -934,6 +939,7 @@ def invalidParameterUniverseBound : InductiveDeclaration :=
 /-- The checker rejects every malformed declaration in the negative suite. -/
 theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidUnpermittedEmptyDeclaration.isAdmissible = false ∧
+    invalidEmptyFamilyWithConstructor.isAdmissible = false ∧
     invalidDuplicateConstructorNames.isAdmissible = false ∧
     invalidNonuniformRecursiveParameter.isAdmissible = false ∧
     invalidRecursiveIndexType.isAdmissible = false ∧
