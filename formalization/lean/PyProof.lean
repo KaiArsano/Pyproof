@@ -46,6 +46,21 @@ import PyProof.Phase02Meta
 #print axioms PyProof.DependentCore.substituteNewestVariable
 #print axioms PyProof.DependentCore.substituteOlderVariable
 
+#print axioms PyProof.Phase02Meta.indexTermsHaveTypesSound
+#print axioms PyProof.Phase02Meta.indexTermsHaveTypesComplete
+#print axioms PyProof.Phase02Meta.fieldTypeIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.fieldsAreAdmissibleSound
+#print axioms PyProof.Phase02Meta.constructorDeclarationIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.inductiveDeclarationIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.eliminatorProfileIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.topSubstitutionNewest
+#print axioms PyProof.Phase02Meta.topSubstitutionOlder
+#print axioms PyProof.Phase02Meta.substituteTopNewestVariable
+#print axioms PyProof.Phase02Meta.substituteTopOlderVariable
+#print axioms PyProof.Phase02Meta.substituteTypeTopWeakenedNatural
+#print axioms PyProof.Phase02Meta.m017WeakeningNaturalVariable
+#print axioms PyProof.Phase02Meta.m018SubstitutionNewestNaturalVariable
+#print axioms PyProof.Phase02Meta.m018SubstitutionOlderNaturalVariable
 #print axioms PyProof.Phase02Meta.derivesSortFormation
 #print axioms PyProof.Phase02Meta.derivesNoTypeSelfFormation
 #print axioms PyProof.Phase02Meta.derivesNoPropSelfFormation
