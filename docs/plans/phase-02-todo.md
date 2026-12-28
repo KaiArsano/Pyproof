@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE02-TODO-001 |
-| Version | 0.4.1 |
+| Version | 0.4.2 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I / Mathematics Phase 02 work tracker |
@@ -37,10 +37,13 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Add structural-decrease results for the named Nat, List-tail, and indexed-Vec predecessor measures.
 
 - [x] Add family identity tags to the restricted declaration checker and bind each tag to the exact parameter/index telescope of Empty, Unit, Nat, List, Vec, or Type-valued Identity.
+- [x] Bind each fixed initial-family tag to its exact canonical constructor telescope; reject alternate constructor sets even when their individual fields happen to pass the restricted positivity/typing checks.
+- [x] Enforce the selected initial-family universe policy: Empty/Unit/Nat remain at Type₀, while List/Vec/Identity parameter and result levels agree exactly.
 - [x] Replace the caller-controlled empty-constructor flag with the invariant that a declaration has an empty constructor list if and only if its family tag is Type-valued Empty.
 - [x] Record parameter universe levels and family result universe level; check exact parameter-level arity and parameter-level ≤ result-level.
 - [x] Add universe-polymorphic List, Vec, and Type-valued Identity declarations for every Type level and prove declaration/profile admission for all levels.
 - [x] Add negative regression tests for wrong family/index signatures, forbidden empty constructors, constructors on Empty, duplicate constructor names, incorrect parameter-level arity/bounds, nonuniform recursive parameters, typed-index mismatches, negative recursive positions, and branch binder-count errors.
+- [x] Add negative regression tests for noncanonical constructor lists, a List parameter/result-universe mismatch, and a fixed Nat declaration placed above Type₀.
 - [x] Prove and audit natUniverseLevelBoundReflexive, supporting symbolic parameter/result universe-level bounds.
 - [x] Record the current full-head CI snapshot and per-theorem Lean axiom dependencies in the Phase 02 report and Lean README.
 - [x] Generalize the M017 variable-rule case to arbitrary types with the weakened type-formation judgment as an explicit premise; retain the closed-Nat instance.
@@ -56,6 +59,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Extend controlled-document validation to the Phase 02 TODO, specification, report, and ADR files.
 - [x] Update the Lean research README and Phase 02 evidence report to distinguish rule mechanization from metatheory and acceptance.
 - [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully on full repository snapshot 78a77eb546be5fbee7ec659cea08a97e36b3a05f (Phase 02 #52278085981; Phase 01 #52278085921; docs #52278085884; PR audit #52278085971).
+- [x] Enforce canonical constructor telescopes and exact initial-family universe-level policy; exact-head CI passed on `bd9367bddaab39b709551769640c55d4f89c0ed5` (Phase 02 #52280293638; Phase 01 #52280293650; docs #52280293634; PR audit #52280293675).
 
 ## Remaining mandatory mathematical work
 
@@ -66,13 +70,14 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [ ] Complete M003/M021 with integrated universe admissibility/consistency under the final accepted impredicativity, cumulativity, Σ, identity, large-elimination, and inductive-closure rules. The current sort inversion and parameter/result-level checks are necessary bounded results, not a consistency proof.
 - [ ] Specify and verify interaction between Type-valued Empty in Phase 02 and proposition-valued Falsity/Truth/disjunction in Phase 03.
 - [ ] Obtain eligible independent mathematical review of the exact full PR head, including the derivation rules, all binder/index conventions, family checker, axiom dependencies, and remaining exclusions.
-- [ ] Reconcile Phase 00/01 entry-gate dispositions with the Phase Acceptance Criteria and obtain maintainer disposition of ADR-PYP-003 / OPEN-PYP-003.
+- [x] Record the Project Maintainer's 2026-12-28 confirmation that Phase 00 and Phase 01 are complete and maintainer-reviewed; do not treat stale report status fields as an unsatisfied Phase 02 entry gate. Synchronize the historical gate records separately.
+- [ ] Obtain the maintainer's explicit disposition of ADR-PYP-003 / OPEN-PYP-003.
 - [ ] Obtain the Project Maintainer's explicit Phase 02 acceptance decision after all theorem, independent-review, and governance gates close.
 
 ## Result boundary
 
-The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. The new bounded metatheory includes object-level sort inversion; a universe-aware fixed-family declaration checker with exact family-tag signatures, parameter/result levels, typed telescopes, positivity, unique names and the Empty-only nullary policy; negative checker tests; all-level admission checks for List/Vec/Identity; and arbitrary-type variable-rule cases for M017/M018 under explicit premises, alongside closed-Nat instances.
+The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. The new bounded metatheory includes object-level sort inversion; a universe-aware fixed-family declaration checker with exact family-tag constructor signatures, exact parameter/result universe policy, typed telescopes, positivity, unique names and the Empty-only nullary policy; negative checker tests; all-level admission checks for List/Vec/Identity; and arbitrary-type variable-rule cases for M017/M018 under explicit premises, alongside closed-Nat instances.
 
 This is not a general user-defined inductive declaration system; it does not prove generated-eliminator typing. The generic M017/M018 variable-rule theorems do not prove their type-formation/substitution premises in general and do not constitute induction over all Derives constructors. The universe non-self-containment results and family-level checks are not a consistency proof for the integrated USDT calculus. Lean is a research checker for these artifacts, not the PyProof product kernel.
 
-USDT-M002, M003, M004, M017, M018, and M021 therefore remain In progress. Phase 02 remains In Review; it is not Accepted or Conditionally Accepted. Phase 03 may inspect this work as provisional research only and must not rely on it as an accepted foundation while the entry and exit gates remain open.
+USDT-M002, M003, M004, M017, M018, and M021 therefore remain In progress. Phase 02 remains In Review; it is not Accepted or Conditionally Accepted. Phase 03 may inspect this work as provisional research only and must not rely on it as an accepted foundation while the mandatory mathematical, independent-review, and ADR/phase-decision gates remain open. The Phase 00/01 entry prerequisite is treated as satisfied on the Project Maintainer's 2026-12-28 confirmation; stale status fields are a records-synchronization task, not a Phase 02 entry blocker.
