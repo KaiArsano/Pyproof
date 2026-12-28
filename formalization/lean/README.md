@@ -78,28 +78,28 @@ Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProo
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-Proof-bearing Phase02Meta source revision: c5d03661f2f305b8d09518c684009fd029b33683.
-Expanded axiom-audit source revision: 2ef99c074cad13595470bd69bc0e53e9c2c31a5f.
-Full repository PR head independently CI-verified: f31ec9e0949972e3e23dc76bda38288ba1b58bf7.
+**CI-verified full repository snapshot:** 7cfa7611fef5280f680ed8341f0b96c18e4aa67e.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52272231312](https://github.com/KaiArsano/Pyproof/actions/runs/52272231312) | Success |
-| Phase 01 regression | [#52272231371](https://github.com/KaiArsano/Pyproof/actions/runs/52272231371) | Success |
-| Documentation validation | [#52272231311](https://github.com/KaiArsano/Pyproof/actions/runs/52272231311) | Success |
-| PR audit | [#52272231378](https://github.com/KaiArsano/Pyproof/actions/runs/52272231378) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52277429840](https://github.com/KaiArsano/Pyproof/actions/runs/52277429840) | Success |
+| Phase 01 regression | [#52277429791](https://github.com/KaiArsano/Pyproof/actions/runs/52277429791) | Success |
+| Documentation validation | [#52277429741](https://github.com/KaiArsano/Pyproof/actions/runs/52277429741) | Success |
+| PR audit | [#52277429766](https://github.com/KaiArsano/Pyproof/actions/runs/52277429766) | Success |
 
-These workflows passed on the exact full-repository head. The Phase 02 build verifies Lean 4.37.0, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the expanded axiom-dependency report.
+The Phase 02 workflow verifies the pinned Lean 4.37.0 toolchain, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the full axiom-dependency report.
 
 | Theorem family | Lean-reported dependencies |
 |---|---|
-| Typed index/telescope/checker soundness (indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, inductiveDeclarationIsAdmissibleSound) | propext, Classical.choice |
-| Eliminator binder-profile soundness | propext |
-| Nat variable M017/M018 base cases and de Bruijn helper equations | propext (topSubstitutionOlder reports no axiom dependency) |
-| Initial declarations and family admission | initialDeclarationsAdmissible: propext, Classical.choice; initialEliminatorProfilesAdmissible: none; combined declaration/profile result: propext, Classical.choice |
-| Empty motive-arity theorems | No Lean axiom dependencies |
-| Object-level inversion and positivity-check soundness | propext |
-| noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Nat/List/Vec decrease | No Lean axiom dependencies |
+| Parameter-level admission soundness and symbolic universe-bound reflexivity | propext |
+| Universe-polymorphic List/Vec/Identity declaration admission | propext, Classical.choice, Quot.sound |
+| Universe-polymorphic eliminator-profile admission | propext |
+| Malformed-declaration rejection suite | propext, Classical.choice |
+| Typed index, field telescope, constructor/family admission soundness | propext, Classical.choice |
+| Eliminator-profile soundness | propext |
+| Generic-type M017/M018 variable-rule cases | propext |
+| Object-level local sort inversion/positivity soundness | propext |
+| noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Empty motive-arity results and Nat/List/Vec decrease | No Lean axiom dependencies |
 | typeCumulativeTransitive | propext, Classical.choice |
 
-These are Lean built-in dependencies; no project-declared axiom or unfinished proof placeholder is added. The checker/proof results remain bounded and do not establish full M004, M017, M018, M002, M003, or M021.
+These are Lean built-in axiom dependencies. No project-declared axiom or unfinished proof placeholder is introduced. A successful build checks the named declarations under Lean 4.37.0; it does not prove full USDT calculus soundness/consistency or phase acceptance. The exact per-theorem output is in formalization/lean/PyProof.lean and the linked Phase 02 workflow log.
