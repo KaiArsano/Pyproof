@@ -827,34 +827,23 @@ def initialDeclaration : InitialFamily → InductiveDeclaration
   | .unit =>
       { family := .unit, parameterCount := 0, parameterLevels := [], resultLevel := 0
         indexTypes := []
-        constructors := [mkConstructor "unit" [] [] [] 0] }
+        constructors := initialConstructorDeclarations .unit }
   | .natural =>
       { family := .natural, parameterCount := 0, parameterLevels := [], resultLevel := 0
         indexTypes := []
-        constructors :=
-          [ mkConstructor "zero" [] [] [] 0
-          , mkConstructor "successor" [] [.recursive [] []] [] 2 ] }
+        constructors := initialConstructorDeclarations .natural }
   | .list =>
       { family := .list, parameterCount := 1, parameterLevels := [0], resultLevel := 0
         indexTypes := []
-        constructors :=
-          [ mkConstructor "nil" [] [] [] 0
-          , mkConstructor "cons" []
-              [.parameter 0, .recursive [0] []] [] 3 ] }
+        constructors := initialConstructorDeclarations .list }
   | .vector =>
       { family := .vector, parameterCount := 1, parameterLevels := [0], resultLevel := 0
         indexTypes := [.natural]
-        constructors :=
-          [ mkConstructor "nil" [] [] [.zero] 0
-          , mkConstructor "cons" [.natural]
-              [.parameter 0, .recursive [0] [.localIndex 0]]
-              [.successor (.localIndex 0)] 4 ] }
+        constructors := initialConstructorDeclarations .vector }
   | .identity =>
       { family := .identity, parameterCount := 1, parameterLevels := [0], resultLevel := 0
         indexTypes := [.parameter 0, .parameter 0]
-        constructors :=
-          [ mkConstructor "refl" [] [.parameter 0]
-              [.field 0, .field 0] 1 ] }
+        constructors := initialConstructorDeclarations .identity }
 
 /--
 Universe-polymorphic initial declarations. List, Vec, and the Type-valued
@@ -869,24 +858,15 @@ def initialDeclarationAtLevel (level : Nat) : InitialFamily → InductiveDeclara
   | .list =>
       { family := .list, parameterCount := 1, parameterLevels := [level], resultLevel := level
         indexTypes := []
-        constructors :=
-          [ mkConstructor "nil" [] [] [] 0
-          , mkConstructor "cons" []
-              [.parameter 0, .recursive [0] []] [] 3 ] }
+        constructors := initialConstructorDeclarations .list }
   | .vector =>
       { family := .vector, parameterCount := 1, parameterLevels := [level], resultLevel := level
         indexTypes := [.natural]
-        constructors :=
-          [ mkConstructor "nil" [] [] [.zero] 0
-          , mkConstructor "cons" [.natural]
-              [.parameter 0, .recursive [0] [.localIndex 0]]
-              [.successor (.localIndex 0)] 4 ] }
+        constructors := initialConstructorDeclarations .vector }
   | .identity =>
       { family := .identity, parameterCount := 1, parameterLevels := [level], resultLevel := level
         indexTypes := [.parameter 0, .parameter 0]
-        constructors :=
-          [ mkConstructor "refl" [] [.parameter 0]
-              [.field 0, .field 0] 1 ] }
+        constructors := initialConstructorDeclarations .identity }
 
 /-- The executable natural-number comparison accepts reflexive universe bounds. -/
 theorem natUniverseLevelBoundReflexive (level : Nat) :
