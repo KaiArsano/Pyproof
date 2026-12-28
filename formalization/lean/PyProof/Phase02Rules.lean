@@ -644,121 +644,6 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context left .integerType) →
       Derives (.typing environment context right .integerType) →
       Derives (.typing environment context (.integerAddition left right) .integerType)
-  | conditional {n : Nat} {environment : GlobalEnv} {context : Context n}
-      {condition yesBranch noBranch : Expr n} {type : TypeExpr n} {sort : UniverseSort} :
-      Derives (.contextWF environment context) →
-      Derives (.typing environment context condition .boolType) →
-      Derives (.typeFormation environment context type sort) →
-      Derives (.typing environment context yesBranch type) →
-      Derives (.typing environment context noBranch type) →
-      Derives (.typing environment context
-        (.conditional condition yesBranch noBranch) type)
-
-/-- Any derivable local context is backed by a validated global environment. -/
-theorem contextWFImpliesEnvironmentWF {n : Nat}
-    {environment : GlobalEnv} {context : Context n}
-    (h : Derives (.contextWF environment context)) :
-    Derives (.environmentWF environment) := by
-  cases h with
-  | contextEmpty hEnvironment => exact hEnvironment
-  | contextExtend hPrior _ =>
-      exact contextWFImpliesEnvironmentWF hPrior
-
-/-- One-step computation for the Phase 02 constructors. -/
-inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
-  | beta {n : Nat} {hint : Name} {domain : TypeExpr n}
-      {body : Expr (n + 1)} {argument : Expr n} :
-      Computation (.application (.lambda hint domain body) argument)
-        (substituteTop body argument)
-  | sigmaFirst {n : Nat} {first second : Expr n} :
-      Computation (.firstProjection (.pair first second)) first
-  | sigmaSecond {n : Nat} {first second : Expr n} :
-      Computation (.secondProjection (.pair first second)) second
-  | sigmaEta {n : Nat} {value : Expr n} :
-      Computation
-        (.pair (.firstProjection value) (.secondProjection value)) value
-  | identityJ {n : Nat} {motive : TypeExpr (n + 3)}
-      {base : Expr (n + 1)} {value : Expr n} :
-      Computation
-        (.identityElim motive base value value (.reflexivity value))
-        (substituteTop base value)
-  | unitIota {n : Nat} {motive : TypeExpr (n + 1)} {unitCase : Expr n} :
-      Computation (.unitElim motive unitCase .unitLiteral) unitCase
-  | naturalZeroIota {n : Nat} {motive : TypeExpr (n + 1)}
-      {zeroCase : Expr n} {successorCase : Expr (n + 2)} :
-      Computation
-        (.naturalElim motive zeroCase successorCase .naturalZero) zeroCase
-  | naturalSuccessorIota {n : Nat} {motive : TypeExpr (n + 1)}
-      {zeroCase : Expr n} {successorCase : Expr (n + 2)}
-      {predecessor : Expr n} :
-      Computation
-        (.naturalElim motive zeroCase successorCase (.naturalSucc predecessor))
-        (substituteTop
-          (substituteTop successorCase
-            (weakenExpr
-              (.naturalElim motive zeroCase successorCase predecessor)))
-          predecessor)
-  | listNilIota {n : Nat} {element : TypeExpr n}
-      {motive : TypeExpr (n + 1)} {nilCase : Expr n} {consCase : Expr (n + 3)} :
-      Computation
-        (.listElim element motive nilCase consCase (.listNil element)) nilCase
-  | listConsIota {n : Nat} {element : TypeExpr n}
-      {motive : TypeExpr (n + 1)} {nilCase : Expr n}
-      {consCase : Expr (n + 3)} {head tail : Expr n} :
-      Computation
-        (.listElim element motive nilCase consCase (.listCons element head tail))
-        (substituteTop
-          (substituteTop
-            (substituteTop consCase
-              (weakenExpr (weakenExpr
-                (.listElim element motive nilCase consCase tail))))
-            (weakenExpr tail))
-          head)
-  | vectorNilIota {n : Nat} {element : TypeExpr n}
-      {motive : TypeExpr (n + 2)} {nilCase : Expr n} {consCase : Expr (n + 4)} :
-      Computation
-        (.vectorElim element motive nilCase consCase (.vectorNil element)) nilCase
-  | vectorConsIota {n : Nat} {element : TypeExpr n}
-      {motive : TypeExpr (n + 2)} {nilCase : Expr n}
-      {consCase : Expr (n + 4)} {head tail length : Expr n} :
-      Computation
-        (.vectorElim element motive nilCase consCase
-          (.vectorCons element head tail))
-        (substituteTop
-          (substituteTop
-            (substituteTop
-              (substituteTop consCase
-                (weakenExpr (weakenExpr (weakenExpr
-                  (.vectorElim element motive nilCase consCase tail)))))
-              (weakenExpr (weakenExpr tail)))
-            (weakenExpr head))
-          length)
-  | booleanTrueIota {n : Nat} {yesBranch noBranch : Expr n} :
-      Computation (.conditional .trueLiteral yesBranch noBranch) yesBranch
-  | booleanFalseIota {n : Nat} {yesBranch noBranch : Expr n} :
-      Computation (.conditional .falseLiteral yesBranch noBranch) noBranch
-
-  -- Propositional eliminator reductions. Existential elimination is reduced
-  -- through its derived Sigma eliminator and the existing beta/projection rules.
-  | truthIota {n : Nat} {motive : TypeExpr (n + 1)}
-      {truthCase : Expr n} :
-      Computation (.truthElim motive truthCase .truthIntro) truthCase
-  | disjunctionLeftIota {n : Nat} {motive : TypeExpr (n + 1)}
-      {leftCase rightCase : Expr (n + 1)} {rightType : TypeExpr n}
-      {proof : Expr n} :
-      Computation
-        (.disjunctionElim motive leftCase rightCase
-          (.disjunctionLeft rightType proof))
-        (substituteTop leftCase proof)
-  | disjunctionRightIota {n : Nat} {motive : TypeExpr (n + 1)}
-      {leftCase rightCase : Expr (n + 1)} {leftType : TypeExpr n}
-      {proof : Expr n} :
-      Computation
-        (.disjunctionElim motive leftCase rightCase
-          (.disjunctionRight leftType proof))
-        (substituteTop rightCase proof)
-
-
   /-! ## Phase 03 — proposition formation and higher-order logic -/
 
   -- Prop is a distinct sort. Boolean values remain data in Bool; they are not
@@ -1027,5 +912,120 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
       Derives (.typing environment context
         (.identityElim motive base left right witness)
         (identityMotiveAt motive left right witness))
+  | conditional {n : Nat} {environment : GlobalEnv} {context : Context n}
+      {condition yesBranch noBranch : Expr n} {type : TypeExpr n} {sort : UniverseSort} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context condition .boolType) →
+      Derives (.typeFormation environment context type sort) →
+      Derives (.typing environment context yesBranch type) →
+      Derives (.typing environment context noBranch type) →
+      Derives (.typing environment context
+        (.conditional condition yesBranch noBranch) type)
+
+/-- Any derivable local context is backed by a validated global environment. -/
+theorem contextWFImpliesEnvironmentWF {n : Nat}
+    {environment : GlobalEnv} {context : Context n}
+    (h : Derives (.contextWF environment context)) :
+    Derives (.environmentWF environment) := by
+  cases h with
+  | contextEmpty hEnvironment => exact hEnvironment
+  | contextExtend hPrior _ =>
+      exact contextWFImpliesEnvironmentWF hPrior
+
+/-- One-step computation for the Phase 02 constructors. -/
+inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
+  | beta {n : Nat} {hint : Name} {domain : TypeExpr n}
+      {body : Expr (n + 1)} {argument : Expr n} :
+      Computation (.application (.lambda hint domain body) argument)
+        (substituteTop body argument)
+  | sigmaFirst {n : Nat} {first second : Expr n} :
+      Computation (.firstProjection (.pair first second)) first
+  | sigmaSecond {n : Nat} {first second : Expr n} :
+      Computation (.secondProjection (.pair first second)) second
+  | sigmaEta {n : Nat} {value : Expr n} :
+      Computation
+        (.pair (.firstProjection value) (.secondProjection value)) value
+  | identityJ {n : Nat} {motive : TypeExpr (n + 3)}
+      {base : Expr (n + 1)} {value : Expr n} :
+      Computation
+        (.identityElim motive base value value (.reflexivity value))
+        (substituteTop base value)
+  | unitIota {n : Nat} {motive : TypeExpr (n + 1)} {unitCase : Expr n} :
+      Computation (.unitElim motive unitCase .unitLiteral) unitCase
+  | naturalZeroIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {zeroCase : Expr n} {successorCase : Expr (n + 2)} :
+      Computation
+        (.naturalElim motive zeroCase successorCase .naturalZero) zeroCase
+  | naturalSuccessorIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {zeroCase : Expr n} {successorCase : Expr (n + 2)}
+      {predecessor : Expr n} :
+      Computation
+        (.naturalElim motive zeroCase successorCase (.naturalSucc predecessor))
+        (substituteTop
+          (substituteTop successorCase
+            (weakenExpr
+              (.naturalElim motive zeroCase successorCase predecessor)))
+          predecessor)
+  | listNilIota {n : Nat} {element : TypeExpr n}
+      {motive : TypeExpr (n + 1)} {nilCase : Expr n} {consCase : Expr (n + 3)} :
+      Computation
+        (.listElim element motive nilCase consCase (.listNil element)) nilCase
+  | listConsIota {n : Nat} {element : TypeExpr n}
+      {motive : TypeExpr (n + 1)} {nilCase : Expr n}
+      {consCase : Expr (n + 3)} {head tail : Expr n} :
+      Computation
+        (.listElim element motive nilCase consCase (.listCons element head tail))
+        (substituteTop
+          (substituteTop
+            (substituteTop consCase
+              (weakenExpr (weakenExpr
+                (.listElim element motive nilCase consCase tail))))
+            (weakenExpr tail))
+          head)
+  | vectorNilIota {n : Nat} {element : TypeExpr n}
+      {motive : TypeExpr (n + 2)} {nilCase : Expr n} {consCase : Expr (n + 4)} :
+      Computation
+        (.vectorElim element motive nilCase consCase (.vectorNil element)) nilCase
+  | vectorConsIota {n : Nat} {element : TypeExpr n}
+      {motive : TypeExpr (n + 2)} {nilCase : Expr n}
+      {consCase : Expr (n + 4)} {head tail length : Expr n} :
+      Computation
+        (.vectorElim element motive nilCase consCase
+          (.vectorCons element head tail))
+        (substituteTop
+          (substituteTop
+            (substituteTop
+              (substituteTop consCase
+                (weakenExpr (weakenExpr (weakenExpr
+                  (.vectorElim element motive nilCase consCase tail)))))
+              (weakenExpr (weakenExpr tail)))
+            (weakenExpr head))
+          length)
+  | booleanTrueIota {n : Nat} {yesBranch noBranch : Expr n} :
+      Computation (.conditional .trueLiteral yesBranch noBranch) yesBranch
+  | booleanFalseIota {n : Nat} {yesBranch noBranch : Expr n} :
+      Computation (.conditional .falseLiteral yesBranch noBranch) noBranch
+
+  -- Propositional eliminator reductions. Existential elimination is reduced
+  -- through its derived Sigma eliminator and the existing beta/projection rules.
+  | truthIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {truthCase : Expr n} :
+      Computation (.truthElim motive truthCase .truthIntro) truthCase
+  | disjunctionLeftIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {leftCase rightCase : Expr (n + 1)} {rightType : TypeExpr n}
+      {proof : Expr n} :
+      Computation
+        (.disjunctionElim motive leftCase rightCase
+          (.disjunctionLeft rightType proof))
+        (substituteTop leftCase proof)
+  | disjunctionRightIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {leftCase rightCase : Expr (n + 1)} {leftType : TypeExpr n}
+      {proof : Expr n} :
+      Computation
+        (.disjunctionElim motive leftCase rightCase
+          (.disjunctionRight leftType proof))
+        (substituteTop rightCase proof)
+
+
 
 end PyProof.Phase02Rules
