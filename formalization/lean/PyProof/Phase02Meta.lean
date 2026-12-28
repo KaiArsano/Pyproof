@@ -991,7 +991,8 @@ theorem m018SubstitutionNewestVariableRule
     (hTypeSubstitution :
       substituteTypeTop (weakenType type) replacement = type) :
     Derives (.typing environment context
-      (substituteTop (.variable 0) replacement) type) := by
+      (substituteTop (.variable 0) replacement)
+      (substituteTypeTop (weakenType type) replacement)) := by
   rw [substituteTopNewestVariable, hTypeSubstitution]
   exact hReplacement
 
@@ -1011,7 +1012,8 @@ theorem m018SubstitutionOlderVariableRule
     (hTypeSubstitution :
       substituteTypeTop (weakenType type) replacement = type) :
     Derives (.typing environment context
-      (substituteTop (.variable (Fin.succ index)) replacement) type) := by
+      (substituteTop (.variable (Fin.succ index)) replacement)
+      (substituteTypeTop (weakenType type) replacement)) := by
   rw [substituteTopOlderVariable, hTypeSubstitution]
   exact Derives.variable hContext hLookup hTypeFormation
 
