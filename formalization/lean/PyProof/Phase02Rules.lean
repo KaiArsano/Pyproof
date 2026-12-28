@@ -182,6 +182,18 @@ def identityMotiveContext {n : Nat} (context : Context n)
       (Expr.variable 1) (Expr.variable 0))
 
 /-- Context for a Nat successor branch: predecessor, then induction hypothesis. -/
+/-- Context used by propositional equality elimination (left, right, proof). -/
+def propositionalEqualityMotiveContext {n : Nat} (context : Context n)
+    (carrier : TypeExpr n) : Context (n + 3) :=
+  Context.extend
+    (Context.extend
+      (Context.extend context "equality-left" carrier)
+      "equality-right" (weakenType carrier))
+    "propositional-equality-proof"
+    (TypeExpr.propositionalEquality
+      (weakenType (weakenType carrier))
+      (.variable 1) (.variable 0))
+
 def natStepContext {n : Nat} (context : Context n)
     (motive : TypeExpr (n + 1)) : Context (n + 2) :=
   Context.extend
@@ -725,5 +737,275 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
       Computation (.conditional .trueLiteral yesBranch noBranch) yesBranch
   | booleanFalseIota {n : Nat} {yesBranch noBranch : Expr n} :
       Computation (.conditional .falseLiteral yesBranch noBranch) noBranch
+
+
+  /-! ## Phase 03 — proposition formation and higher-order logic -/
+
+  -- Prop is a distinct sort. Boolean values remain data in Bool; they are not
+  -- silently coerced into propositions or proof terms.
+  | phase03TruthFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context .truth .prop)
+  | phase03FalsityFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context .falsity .prop)
+  | phase03ConjunctionFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typeFormation environment context (.conjunction left right) .prop)
+  | phase03DisjunctionFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typeFormation environment context (.disjunction left right) .prop)
+  | phase03ImplicationFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {premise conclusion : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context premise .prop) →
+      Derives (.typeFormation environment context conclusion .prop) →
+      Derives (.typeFormation environment context
+        (.implication premise conclusion) .prop)
+  | phase03EquivalenceFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typeFormation environment context (.equivalence left right) .prop)
+  | phase03UniversalFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type level)) →
+      Derives (.typeFormation environment
+        (Context.extend context "forall-bound" domain) body .prop) →
+      Derives (.typeFormation environment context (.universal domain body) .prop)
+  | phase03ExistentialFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type level)) →
+      Derives (.typeFormation environment
+        (Context.extend context "exists-bound" domain) body .prop) →
+      Derives (.typeFormation environment context (.existential domain body) .prop)
+  | phase03PropositionalEqualityFormation {n : Nat}
+      {environment : GlobalEnv} {context : Context n}
+      {carrier : TypeExpr n} {left right : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context carrier (.type level)) →
+      Derives (.typing environment context left carrier) →
+      Derives (.typing environment context right carrier) →
+      Derives (.typeFormation environment context
+        (.propositionalEquality carrier left right) .prop)
+
+  -- Truth, falsity, conjunction, and disjunction.
+  | phase03TruthIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context .truthIntro .truth)
+  | phase03TruthElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {motive : TypeExpr (n + 1)}
+      {truthCase proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment
+        (Context.extend context "truth-proof" .truth) motive .prop) →
+      Derives (.typing environment context truthCase
+        (motiveAt motive .truthIntro)) →
+      Derives (.typing environment context proof .truth) →
+      Derives (.typing environment context (.truthElim motive truthCase proof)
+        (motiveAt motive proof))
+  | phase03FalsityElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {impossible : Expr n}
+      {targetType : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context targetType .prop) →
+      Derives (.typing environment context impossible .falsity) →
+      Derives (.typing environment context (.emptyElim targetType impossible)
+        targetType)
+  | phase03ConjunctionIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n}
+      {leftProof rightProof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typing environment context leftProof left) →
+      Derives (.typing environment context rightProof right) →
+      Derives (.typing environment context (.pair leftProof rightProof)
+        (.conjunction left right))
+  | phase03ConjunctionLeft {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context proof (.conjunction left right)) →
+      Derives (.typing environment context (.firstProjection proof) left)
+  | phase03ConjunctionRight {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context proof (.conjunction left right)) →
+      Derives (.typing environment context (.secondProjection proof) right)
+  | phase03DisjunctionLeft {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typing environment context proof left) →
+      Derives (.typing environment context (.disjunctionLeft right proof)
+        (.disjunction left right))
+  | phase03DisjunctionRight {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typing environment context proof right) →
+      Derives (.typing environment context (.disjunctionRight left proof)
+        (.disjunction left right))
+  | phase03DisjunctionElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n}
+      {motive : TypeExpr (n + 1)} {leftCase rightCase proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typeFormation environment
+        (Context.extend context "disjunction-proof" (.disjunction left right))
+        motive .prop) →
+      Derives (.typing environment
+        (Context.extend context "left-proof" left) leftCase
+        (motiveAt motive (.disjunctionLeft (weakenType right) (.variable 0)))) →
+      Derives (.typing environment
+        (Context.extend context "right-proof" right) rightCase
+        (motiveAt motive (.disjunctionRight (weakenType left) (.variable 0)))) →
+      Derives (.typing environment context proof (.disjunction left right)) →
+      Derives (.typing environment context
+        (.disjunctionElim motive leftCase rightCase proof) (motiveAt motive proof))
+
+  -- Implication and equivalence. Implication proofs are functions; the two
+  -- directions of equivalence are paired explicitly.
+  | phase03ImplicationIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {premise conclusion : TypeExpr n}
+      {hint : Name} {body : Expr (n + 1)} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context premise .prop) →
+      Derives (.typeFormation environment context conclusion .prop) →
+      Derives (.typing environment
+        (Context.extend context hint premise) body (weakenType conclusion)) →
+      Derives (.typing environment context (.lambda hint premise body)
+        (.implication premise conclusion))
+  | phase03ImplicationElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {premise conclusion : TypeExpr n}
+      {function argument : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context function
+        (.implication premise conclusion)) →
+      Derives (.typing environment context argument premise) →
+      Derives (.typing environment context (.application function argument)
+        conclusion)
+  | phase03EquivalenceIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n}
+      {forward backward : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context left .prop) →
+      Derives (.typeFormation environment context right .prop) →
+      Derives (.typing environment context forward (.implication left right)) →
+      Derives (.typing environment context backward (.implication right left)) →
+      Derives (.typing environment context (.pair forward backward)
+        (.equivalence left right))
+  | phase03EquivalenceLeft {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context proof (.equivalence left right)) →
+      Derives (.typing environment context (.firstProjection proof)
+        (.implication left right))
+  | phase03EquivalenceRight {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {left right : TypeExpr n} {proof : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context proof (.equivalence left right)) →
+      Derives (.typing environment context (.secondProjection proof)
+        (.implication right left))
+
+  -- Quantifiers use Type-valued domains and Prop-valued predicates. Existential
+  -- elimination is restricted to Prop; there is no unrestricted Prop-to-Type
+  -- elimination rule.
+  | phase03UniversalIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {hint : Name} {proof : Expr (n + 1)}
+      {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type level)) →
+      Derives (.typeFormation environment
+        (Context.extend context hint domain) body .prop) →
+      Derives (.typing environment
+        (Context.extend context hint domain) proof body) →
+      Derives (.typing environment context (.lambda hint domain proof)
+        (.universal domain body))
+  | phase03UniversalElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {function argument : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context function (.universal domain body)) →
+      Derives (.typing environment context argument domain) →
+      Derives (.typing environment context (.application function argument)
+        (substituteTypeTop body argument))
+  | phase03ExistentialIntroduction {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {witness proof : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type level)) →
+      Derives (.typeFormation environment
+        (Context.extend context "exists-witness" domain) body .prop) →
+      Derives (.typing environment context witness domain) →
+      Derives (.typing environment context proof (substituteTypeTop body witness)) →
+      Derives (.typing environment context (.pair witness proof)
+        (.existential domain body))
+  | phase03ExistentialElimination {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {domain : TypeExpr n}
+      {body : TypeExpr (n + 1)} {motive : TypeExpr (n + 1)}
+      {branch : Expr (n + 2)} {package : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context domain (.type level)) →
+      Derives (.typeFormation environment
+        (Context.extend context "exists-witness" domain) body .prop) →
+      Derives (.typeFormation environment
+        (Context.extend context "existential-package" (.existential domain body))
+        motive .prop) →
+      Derives (.typing environment
+        (Context.extend
+          (Context.extend context "exists-witness" domain)
+          "exists-proof" body)
+        branch (sigmaMotiveAtPair motive (.variable 1) (.variable 0))) →
+      Derives (.typing environment context package (.existential domain body)) →
+      Derives (.typing environment context (sigmaEliminateTerm branch package)
+        (sigmaEliminateType motive package))
+
+  -- Proposition-valued equality is explicit and distinct from definitional
+  -- equality and from the Type-valued dependent identity constructor.
+  | phase03PropositionalEqualityReflexivity {n : Nat}
+      {environment : GlobalEnv} {context : Context n}
+      {carrier : TypeExpr n} {value : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context carrier (.type level)) →
+      Derives (.typing environment context value carrier) →
+      Derives (.typing environment context (.reflexivity value)
+        (.propositionalEquality carrier value value))
+  | phase03PropositionalEqualityEliminator {n : Nat}
+      {environment : GlobalEnv} {context : Context n}
+      {carrier : TypeExpr n} {motive : TypeExpr (n + 3)}
+      {base : Expr (n + 1)} {left right witness : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context carrier (.type level)) →
+      Derives (.typeFormation environment
+        (propositionalEqualityMotiveContext context carrier) motive .prop) →
+      Derives (.typing environment
+        (Context.extend context "equality-left" carrier) base
+        (identityMotiveAtRefl motive)) →
+      Derives (.typing environment context left carrier) →
+      Derives (.typing environment context right carrier) →
+      Derives (.typing environment context witness
+        (.propositionalEquality carrier left right)) →
+      Derives (.typing environment context
+        (.identityElim motive base left right witness)
+        (identityMotiveAt motive left right witness))
 
 end PyProof.Phase02Rules
