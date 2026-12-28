@@ -20,7 +20,7 @@
 | `PyProof/CoreSyntax.lean` | Mutually indexed type/term syntax including Unit/Nat/List/Vec and propositional constructors with dependent eliminators; de Bruijn renaming/substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by `JudgmentFamily`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
 | `PyProof/DependentCore.lean` | Phase 02 sort algebra, host-level Π/Σ/identity and indexed-vector examples, restricted positivity certificates, termination-certificate interface, and syntax-level weakening/substitution equations | Reference constructions and sort-policy encoding; not the full Phase 02 metatheory |
 | `PyProof/Phase02Rules.lean` | Context-indexed Judgment/Derives relation for the declared Phase 02 formation/typing rules; one-step Computation relation; dependent Σ elimination | Object-level rules are mechanized, but M002/M017/M018 preservation and computation soundness are not proved |
-| `PyProof/Phase02Meta.lean` | Strict universe growth/non-self-formation; finite initial-family positivity certificates; Nat/List/Vec structural-decrease lemmas | Bounded metatheory only; not complete universe consistency, a general inductive declaration checker, or normalization |
+| `PyProof/Phase02Meta.lean` | Object-level universe inversion; typed restricted inductive declaration/checker language; proof-relevant index/field telescopes and checker-soundness theorems; initial Empty/Unit/Nat/List/Vec/Identity declarations and eliminator binder profiles; M017/M018 Nat variable-rule base cases; positivity and structural-decrease results | Bounded metatheory only: no complete integrated universe consistency, no arbitrary inductive declaration language, no generated-eliminator typing theorem, and no universal M017/M018 preservation induction |
 | `PyProof.lean` | Axiom-dependency report for named Phase 01 and Phase 02 theorems | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
@@ -49,17 +49,27 @@ The Phase 02 development is split across three modules:
 
 - PyProof/DependentCore.lean defines the candidate sort algebra and selected host-level Π/Σ/identity and indexed-vector reference constructions.
 - PyProof/Phase02Rules.lean defines the shared object-level Judgment index and inductive Derives relation for context formation, type formation, and term typing over the existing Phase 01 AST. It includes the declared Phase 02 rules for sort formation/cumulativity, Π, Σ, identity/J, the initial Empty/Unit/Nat/List/Vec families, global references, variables, functions, pairs/projections, and Bool/Int primitives. Computation contains the selected β, projection, J, iota, and Boolean one-step rules.
-- PyProof/Phase02Meta.lean proves strict sort-formation growth and the absence of Type/Prop self-formation, positivity certificates for the exact finite initial-family constructor-field inventory, and strict-decrease facts for the named Nat/List/Vec measures.
+- PyProof/Phase02Meta.lean contains bounded inversion/metatheory and a restricted typed inductive declaration checker.
+
+The declaration-checker sublanguage records family parameter count and typed index telescope, constructor-local index types, field types, recursive family arguments, result indices, and branch binder counts. It checks uniform recursive parameter arguments, typed index arguments, left-to-right field telescope scope, strict positivity, result-index typing, and branch arity. Proof-relevant relations and soundness/completeness theorems establish what a successful executable check means for this restricted grammar. The exact initial declarations for Empty, Unit, Nat, List, Vec, and Type-valued Identity pass the checker.
+
+EliminatorProfile checks the dependent motive and constructor-branch binder counts for those declarations. Empty has no constructor branches, but its motive still binds the scrutinee; the checked profile therefore has one motive binder. This is a binder-profile property, not yet a theorem that every generated eliminator is derivable and type-correct in Derives.
 
 The dependent Σ eliminator is encoded as a derived term using the existing first/second projections and capture-avoiding substitution. Its result motive is instantiated at the projection-expanded pair. The separate Σ-η step is present in Computation, but this relation is not a full definitional-equality algorithm.
 
+Bounded M017/M018 base cases are present:
+- m017WeakeningNaturalVariable proves the Nat variable-rule case under one well-formed context extension.
+- m018SubstitutionNewestNaturalVariable and m018SubstitutionOlderNaturalVariable prove newest/older Nat variable substitution cases.
+These are not the inductions across all Derives rules and do not discharge M017, M018, or M002.
+
 Claim boundaries are important:
 
-- Derives supplies the object-level inference rules; it does not prove derivation-preserving weakening or substitution (USDT-M017/M018), their combined obligation (M002), or soundness of every computation rule.
-- The strict-growth and no-self-formation results are local universe-stratification theorems. They are not a consistency theorem for the integrated calculus or the full universe/inductive-closure admissibility results (M003/M021).
-- The positivity results certify only the finite initial constructor-field shapes for Empty, Unit, Nat, List, Vec, and Type-valued Identity. They are not a parser, executable decision procedure, general user-defined indexed/mutual inductive declaration checker, or generated-eliminator admissibility proof (M004).
-- The Nat/List/Vec decrease lemmas are bounded structural-measure facts, not a general object-language recursive-definition checker or normalization theorem.
-- Syntax-level weakening/substitution equations remain distinct from preservation of the Derives relation.
+- Derives supplies the declared object-level inference rules; it does not prove derivation-preserving weakening/substitution for all judgments or soundness of every computation rule.
+- The strict-growth and no-self-formation results are object-level local stratification facts, not integrated consistency/admissibility theorems (M003/M021).
+- The declaration checker handles only its explicit grammar. It is not a parser for arbitrary dependent indexed expressions, mutual/nested families, higher-order constructors, or a full declaration language. Its eliminator profile checks binder arities but not generated-eliminator derivability/type safety (M004).
+- The Nat variable weakening/substitution proofs are base cases only; no universal preservation induction over all Phase 02 constructors exists yet (M002/M017/M018).
+- Nat/List/Vec decrease lemmas are bounded structural-measure facts, not a general object-language recursion checker or normalization theorem.
+- Computation is one-step only; it is not a contextual closure, confluence result, normalization theorem, or decidable conversion algorithm. Σ-η still requires the conversion relationship to be formalized.
 
 Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProof product Rust kernel and does not settle OPEN-PYP-004 project-wide.
 
@@ -106,14 +116,27 @@ The vector motive binds a length and vector (two binders), and its cons branch b
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-Proof-bearing formalization source revision: 41fa68ce71227a24459a6f35d5aadd559970c42f. Final full-repository verification snapshot: PR head 7d02079c3aaa807c64e7cef6a3360e521241d1a1.
+Proof-bearing formalization source revision: c5d03661f2f305b8d09518c684009fd029b33683.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52243443875](https://github.com/KaiArsano/Pyproof/actions/runs/52243443875) | Success |
-| Phase 01 regression | [#52243443961](https://github.com/KaiArsano/Pyproof/actions/runs/52243443961) | Success |
-| Documentation validation | [#52243443862](https://github.com/KaiArsano/Pyproof/actions/runs/52243443862) | Success |
-| PR audit | [#52243443879](https://github.com/KaiArsano/Pyproof/actions/runs/52243443879) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52271203625](https://github.com/KaiArsano/Pyproof/actions/runs/52271203625) | Success |
+| Phase 01 regression | [#52271203619](https://github.com/KaiArsano/Pyproof/actions/runs/52271203619) | Success |
+| Documentation validation | [#52271203602](https://github.com/KaiArsano/Pyproof/actions/runs/52271203602) | Success |
+| PR audit | [#52271203618](https://github.com/KaiArsano/Pyproof/actions/runs/52271203618) | Success |
 
-The Phase 02 axiom report records no Lean axiom dependencies for noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, or the named Nat/List/Vec strict-decrease theorems. typeCumulativeTransitive reports Lean built-ins propext and Classical.choice. No project-specific axiom or unfinished proof placeholder is introduced by these Phase 02 modules.
+The Phase 02 build verifies Lean 4.37.0, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the axiom-dependency report. Selected dependencies for the newly added results:
+
+| Theorem family | Lean-reported dependencies |
+|---|---|
+| Typed index/telescope/checker soundness (indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, inductiveDeclarationIsAdmissibleSound) | propext, Classical.choice |
+| Eliminator binder-profile soundness | propext |
+| Nat variable M017/M018 base cases and de Bruijn helper equations | propext (topSubstitutionOlder reports no axiom dependency) |
+| Initial declarations and family admission | initialDeclarationsAdmissible: propext, Classical.choice; initialEliminatorProfilesAdmissible: none; combined declaration/profile result: propext, Classical.choice |
+| Empty motive-arity theorems | No Lean axiom dependencies |
+| Object-level inversion and positivity-check soundness | propext |
+| noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Nat/List/Vec decrease | No Lean axiom dependencies |
+| typeCumulativeTransitive | propext, Classical.choice |
+
+These are Lean built-in dependencies; no project-declared axiom or unfinished proof placeholder is added. The checker/proof results remain bounded as described above and do not establish full M004, M017, M018, M002, M003, or M021.
 
