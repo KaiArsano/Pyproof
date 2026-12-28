@@ -18,36 +18,24 @@ open PyProof.Phase02Rules
 /-! ## Universe stratification and cumulative-sort algebra -/
 
 /--
-A Type sort can only be formed in a strictly higher Type universe. The
-object-level derivation rules isolate universe-sort cumulativity in its own
-constructor, whose premise is exactly this strict inequality.
+No derivation can form Type_i in itself. Universe formation uses the
+successor rule, and the only universe-sort cumulativity rule requires a
+strictly larger target level.
 -/
-theorem typeUniverseNotInOrBelow
-    {n : Nat} {environment : GlobalEnv} {context : Context n}
-    {universeLevel lower : Nat}
-    (hLower : lower ≤ universeLevel)
-    (hFormation :
-      Derives (.typeFormation environment context
-        (.sort (.type universeLevel)) (.type lower))) : False := by
-  cases hFormation with
-  | typeFormation => omega
-  | universeSortCumulativity hStrict => omega
-
-/-- The object-level derivation rules cannot derive Typeᵢ : Typeᵢ. -/
 theorem noTypeSelfFormation
     {n : Nat} {environment : GlobalEnv} {context : Context n}
     (level : Nat) :
     ¬ Derives (.typeFormation environment context
       (.sort (.type level)) (.type level)) := by
   intro h
-  exact typeUniverseNotInOrBelow (Nat.le_refl level) h
+  nomatch h
 
-/-- The object-level derivation rules do not make Prop self-containing. -/
+/-- Prop is formed in Type_0 and is not cumulative into itself. -/
 theorem noPropSelfFormation
     {n : Nat} {environment : GlobalEnv} {context : Context n} :
     ¬ Derives (.typeFormation environment context (.sort .prop) .prop) := by
   intro h
-  cases h
+  nomatch h
 
 /-- Type cumulativity is reflexive for every Type level. -/
 theorem typeCumulativeReflexive (level : Nat) :
