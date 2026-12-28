@@ -624,6 +624,27 @@ def InductiveDeclaration.parameterLevelsAreAdmissible
     (fun level => decide (level ≤ declaration.resultLevel))
 
 /--
+The family tag fixes the parameter and index telescope for the six built-in
+initial families. This intentionally does not claim a user-extensible family
+declaration language.
+-/
+def InductiveDeclaration.familySignatureIsAdmissible
+    (declaration : InductiveDeclaration) : Bool :=
+  match declaration.family with
+  | .empty | .unit | .natural =>
+      decide (declaration.parameterCount = 0) &&
+      decide (declaration.indexTypes = [])
+  | .list =>
+      decide (declaration.parameterCount = 1) &&
+      decide (declaration.indexTypes = [])
+  | .vector =>
+      decide (declaration.parameterCount = 1) &&
+      decide (declaration.indexTypes = [.natural])
+  | .identity =>
+      decide (declaration.parameterCount = 1) &&
+      decide (declaration.indexTypes = [.parameter 0, .parameter 0])
+
+/--
 The executable admission predicate checks parameter arity/universe levels,
 typed recursive-family applications, constructor field scope, result-index
 typing, strict positivity, unique constructor names, family identity, the empty-family
@@ -633,6 +654,7 @@ only if the declaration is tagged as the Type-valued Empty family.
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
   declaration.parameterLevelsAreAdmissible &&
+  declaration.familySignatureIsAdmissible &&
   declaration.indexTypes.all (IndexType.isWellFormed declaration.parameterCount) &&
   decide ((declaration.family = .empty) = declaration.constructors.isEmpty) &&
   decide ((declaration.constructors.map ConstructorDeclaration.name).Nodup) &&
@@ -680,6 +702,7 @@ theorem inductiveDeclarationIsAdmissibleSound
     (declaration.parameterLevels.length = declaration.parameterCount ∧
       (∀ level, level ∈ declaration.parameterLevels →
         level ≤ declaration.resultLevel)) ∧
+    declaration.familySignatureIsAdmissible = true ∧
     (∀ index, index ∈ declaration.indexTypes →
       WellFormedIndexType declaration.parameterCount index) ∧
     ((declaration.family = .empty) = declaration.constructors.isEmpty) ∧
@@ -692,9 +715,10 @@ theorem inductiveDeclarationIsAdmissibleSound
   rcases h with ⟨hBeforeConstructors, hConstructors⟩
   rcases hBeforeConstructors with ⟨hBeforeNames, hNames⟩
   rcases hBeforeNames with ⟨hBeforeEmpty, hEmptyPolicy⟩
-  rcases hBeforeEmpty with ⟨hParameterLevels, hIndexTypes⟩
+  rcases hBeforeEmpty with ⟨hBeforeIndices, hIndexTypes⟩
+  rcases hBeforeIndices with ⟨hParameterLevels, hFamilySignature⟩
   refine ⟨InductiveDeclaration.parameterLevelsAreAdmissibleSound
-      declaration hParameterLevels, ?_, ?_, of_decide_eq_true hNames, ?_⟩
+      declaration hParameterLevels, hFamilySignature, ?_, ?_, of_decide_eq_true hNames, ?_⟩
   · intro index hmem
     exact IndexType.isWellFormedSound declaration.parameterCount index
       (listAllTrueForall
@@ -936,6 +960,12 @@ def invalidParameterUniverseBound : InductiveDeclaration :=
   { family := .list, parameterCount := 1, parameterLevels := [2], resultLevel := 1
     indexTypes := [], constructors := [mkConstructor "nil" [] [] [] 0] }
 
+/-- A List family tag may not be given the Vec index telescope. -/
+def invalidFamilyIndexSignature : InductiveDeclaration :=
+  { family := .list, parameterCount := 1, parameterLevels := [0], resultLevel := 0
+    indexTypes := [.natural]
+    constructors := [mkConstructor "nil" [] [] [.zero] 0] }
+
 /-- The checker rejects every malformed declaration in the negative suite. -/
 theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidUnpermittedEmptyDeclaration.isAdmissible = false ∧
@@ -946,7 +976,8 @@ theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidNegativeRecursiveField.isAdmissible = false ∧
     invalidBranchBinderCount.isAdmissible = false ∧
     invalidParameterTelescopeArity.isAdmissible = false ∧
-    invalidParameterUniverseBound.isAdmissible = false := by
+    invalidParameterUniverseBound.isAdmissible = false ∧
+    invalidFamilyIndexSignature.isAdmissible = false := by
   decide
 
 /-! ## Soundness of the structural positivity decision procedure -/
