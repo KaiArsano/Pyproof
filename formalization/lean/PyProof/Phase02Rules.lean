@@ -159,7 +159,7 @@ def natStepContext {n : Nat} (context : Context n)
   Context.extend
     (Context.extend context "predecessor" TypeExpr.naturalType)
     "induction-hypothesis"
-    (motiveAtOlder motive (Expr.variable 1))
+    (motiveAtPredecessor motive (Expr.variable 0))
 
 /-- Context for a List cons branch: head, tail, then induction hypothesis. -/
 def listConsContext {n : Nat} (context : Context n)
