@@ -258,28 +258,27 @@ Index expressions admitted in initial-family constructor result indices and
 recursive occurrences. The field constructor refers only to an earlier
 constructor field; index refers to a constructor-local index binder.
 -/
+/-- Types admitted for indices of the supported initial families. -/
+inductive IndexType where
+  | natural
+  | parameter (typeParameter : Nat)
+  deriving DecidableEq, Repr
+
+/--
+Index expressions admitted in initial-family constructor result indices and
+recursive occurrences. Local indices are constructor-local binders; fields
+refer only to earlier fields in the constructor telescope.
+-/
 inductive IndexTerm where
-  | parameter (index : Nat)
   | localIndex (index : Nat)
   | field (index : Nat)
   | zero
   | successor (predecessor : IndexTerm)
   deriving DecidableEq, Repr
 
-/-- A constructor index expression is scoped over its declared telescope. -/
-def IndexTerm.isScoped (parameterCount indexBinderCount priorFieldCount : Nat) :
-    IndexTerm → Bool
-  | .parameter index => decide (index < parameterCount)
-  | .localIndex index => decide (index < indexBinderCount)
-  | .field index => decide (index < priorFieldCount)
-  | .zero => true
-  | .successor predecessor =>
-      predecessor.isScoped parameterCount indexBinderCount priorFieldCount
-
 /--
 The supported constructor-field grammar. Recursive family occurrences carry
-their explicit parameter and index arguments. Function domains are checked
-by the strict-positivity algorithm below.
+their explicit uniform parameters and typed index arguments.
 -/
 inductive FieldType where
   | parameter (index : Nat)
@@ -320,83 +319,118 @@ def FieldType.recursiveCount : FieldType → Nat
   | .list element => element.recursiveCount
   | .vector element => element.recursiveCount
 
+/-- A parameter index type must refer to a declared family type parameter. -/
+def IndexType.isWellFormed (parameterCount : Nat) : IndexType → Bool
+  | .natural => true
+  | .parameter index => decide (index < parameterCount)
+
+/-- Values of parameter and natural fields may be used as family indices. -/
+def FieldType.indexValueType : FieldType → Option IndexType
+  | .parameter index => some (.parameter index)
+  | .natural => some .natural
+  | .recursive _ _ => none
+  | .product _ _ => none
+  | .sum _ _ => none
+  | .function _ _ => none
+  | .list _ => none
+  | .vector _ => none
+
 /--
-Check a field type's parameter and recursive-family applications. Every
-recursive occurrence must use the complete uniform parameter telescope and
-exactly the declared number of indices. Its index expressions may mention
-only declared parameters, constructor indices, and earlier fields.
+Infer the index type of a supported constructor index expression. Successor
+and zero are natural; local-index and earlier-field references inherit the
+type declared for their binder or field.
 -/
-def FieldType.isScoped
-    (parameterCount indexCount priorFieldCount : Nat) : FieldType → Bool
+def IndexTerm.inferType
+    (localIndexTypes : List IndexType) (priorFields : List FieldType) :
+    IndexTerm → Option IndexType
+  | .localIndex index => localIndexTypes[index]?
+  | .field index =>
+      (priorFields[index]?).bind FieldType.indexValueType
+  | .zero => some .natural
+  | .successor predecessor =>
+      if predecessor.inferType localIndexTypes priorFields = some .natural
+      then some .natural
+      else none
+
+/-- All constructor index expressions have exactly their declared index types. -/
+def indexTermsHaveTypes
+    (expectedTypes localIndexTypes : List IndexType)
+    (priorFields : List FieldType) (indices : List IndexTerm) : Bool :=
+  decide (indices.length = expectedTypes.length) &&
+  (List.zip expectedTypes indices).all
+    (fun (expected, index) =>
+      decide (index.inferType localIndexTypes priorFields = some expected))
+
+/--
+Check field parameter and recursive-family applications. Every recursive
+occurrence must use the complete uniform parameter telescope and exactly the
+declared index arguments with their declared types.
+-/
+def FieldType.isAdmissible
+    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType)
+    (priorFields : List FieldType) : FieldType → Bool
   | .parameter index => decide (index < parameterCount)
   | .natural => true
   | .recursive parameters indices =>
       decide (parameters = List.range parameterCount) &&
-      decide (indices.length = indexCount) &&
-      indices.all
-        (fun index =>
-          index.isScoped parameterCount indexCount priorFieldCount)
+      indexTermsHaveTypes familyIndexTypes localIndexTypes priorFields indices
   | .product left right =>
-      left.isScoped parameterCount indexCount priorFieldCount &&
-      right.isScoped parameterCount indexCount priorFieldCount
+      left.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields &&
+      right.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
   | .sum left right =>
-      left.isScoped parameterCount indexCount priorFieldCount &&
-      right.isScoped parameterCount indexCount priorFieldCount
+      left.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields &&
+      right.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
   | .function domain codomain =>
-      domain.isScoped parameterCount indexCount priorFieldCount &&
-      codomain.isScoped parameterCount indexCount priorFieldCount
+      domain.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields &&
+      codomain.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
   | .list element =>
-      element.isScoped parameterCount indexCount priorFieldCount
+      element.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
   | .vector element =>
-      element.isScoped parameterCount indexCount priorFieldCount
+      element.isAdmissible parameterCount familyIndexTypes localIndexTypes priorFields
 
 /-- Fields are checked left-to-right, so later fields cannot occur in earlier types. -/
-def fieldsAreScoped (parameterCount indexCount : Nat) :
-    Nat → List FieldType → Bool
-  | _, [] => true
-  | priorCount, field :: rest =>
-      field.isScoped parameterCount indexCount priorCount &&
-      fieldsAreScoped parameterCount indexCount (priorCount + 1) rest
+def fieldsAreAdmissible
+    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType) :
+    List FieldType → List FieldType → Bool
+  | [], _ => true
+  | field :: rest, priorFields =>
+      field.isAdmissible parameterCount familyIndexTypes
+        localIndexTypes priorFields &&
+      fieldsAreAdmissible parameterCount familyIndexTypes localIndexTypes
+        rest (priorFields ++ [field])
 
 /-- A generic constructor signature in the restricted Phase 02 declaration language. -/
 structure ConstructorDeclaration where
   name : Name
-  indexBinderCount : Nat
+  localIndexTypes : List IndexType
   fields : List FieldType
   resultIndices : List IndexTerm
   branchBinderCount : Nat
   deriving DecidableEq, Repr
 
-/-- Compute the result-index scoping condition for a constructor. -/
-def ConstructorDeclaration.resultIndicesAreScoped
-    (parameterCount indexCount : Nat)
-    (constructor : ConstructorDeclaration) : Bool :=
-  decide (constructor.resultIndices.length = indexCount) &&
-  constructor.resultIndices.all
-    (fun index =>
-      index.isScoped parameterCount constructor.indexBinderCount
-        constructor.fields.length)
-
-/--
-A constructor contributes one branch binder for each constructor-local
-index, field, and recursive induction hypothesis. This is the supported
-recursor discipline for the initial strictly-positive family grammar.
--/
+/-- A constructor contributes each index, field, and recursive IH binder to its branch. -/
 def ConstructorDeclaration.expectedBranchBinderCount
     (constructor : ConstructorDeclaration) : Nat :=
-  constructor.indexBinderCount +
+  constructor.localIndexTypes.length +
     constructor.fields.length +
     constructor.fields.foldl
       (fun count field => count + field.recursiveCount) 0
 
-/-- Strict-positivity and telescope-scope checks for one constructor. -/
-def ConstructorDeclaration.isAdmissible
-    (parameterCount indexCount : Nat)
+/-- Type checking of the constructor result indices. -/
+def ConstructorDeclaration.resultIndicesAreWellTyped
+    (familyIndexTypes : List IndexType)
     (constructor : ConstructorDeclaration) : Bool :=
-  decide (constructor.indexBinderCount ≤ indexCount) &&
-  decide (constructor.resultIndices.length = indexCount) &&
-  fieldsAreScoped parameterCount constructor.indexBinderCount 0 constructor.fields &&
-  ConstructorDeclaration.resultIndicesAreScoped parameterCount indexCount constructor &&
+  indexTermsHaveTypes familyIndexTypes constructor.localIndexTypes
+    constructor.fields constructor.resultIndices
+
+/-- Full constructor checks: binder types, fields, recursive indices, results, positivity and recursor arity. -/
+def ConstructorDeclaration.isAdmissible
+    (parameterCount : Nat) (familyIndexTypes : List IndexType)
+    (constructor : ConstructorDeclaration) : Bool :=
+  constructor.localIndexTypes.all (IndexType.isWellFormed parameterCount) &&
+  fieldsAreAdmissible parameterCount familyIndexTypes
+    constructor.localIndexTypes [] constructor.fields &&
+  constructor.resultIndicesAreWellTyped familyIndexTypes &&
   constructor.fields.all
     (fun field => positiveShapeCheck field.toConstructorShape) &&
   decide (constructor.branchBinderCount =
@@ -405,20 +439,22 @@ def ConstructorDeclaration.isAdmissible
 /-- A family declaration in the restricted Phase 02 constructor language. -/
 structure InductiveDeclaration where
   parameterCount : Nat
-  indexCount : Nat
+  indexTypes : List IndexType
   constructors : List ConstructorDeclaration
   deriving DecidableEq, Repr
 
 /--
-The executable admission predicate checks parameter uniformity, constructor
-field scoping, result-index arity/scoping, positivity, and generated branch
-binder arity. Empty constructor lists are permitted for Type-valued Empty.
+The executable admission predicate checks parameter uniformity, typed
+recursive-family applications, constructor field scope, result-index typing,
+strict positivity, and generated branch-binder arity. Empty constructor lists
+are permitted for Type-valued Empty.
 -/
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
+  declaration.indexTypes.all (IndexType.isWellFormed declaration.parameterCount) &&
   declaration.constructors.all
     (ConstructorDeclaration.isAdmissible
-      declaration.parameterCount declaration.indexCount)
+      declaration.parameterCount declaration.indexTypes)
 
 /-- A derived profile for the motive and constructor branches of a recursor. -/
 structure EliminatorProfile where
@@ -431,7 +467,7 @@ def InductiveDeclaration.eliminatorProfile
     (declaration : InductiveDeclaration) : EliminatorProfile :=
   { motiveBinderCount :=
       if declaration.constructors.isEmpty then 0
-      else declaration.indexCount + 1
+      else declaration.indexTypes.length + 1
     , branchBinderCounts :=
       declaration.constructors.map ConstructorDeclaration.branchBinderCount }
 
@@ -447,43 +483,44 @@ def InductiveDeclaration.profileIsAdmissible
         ConstructorDeclaration.branchBinderCount &&
   profile.motiveBinderCount =
     (if declaration.constructors.isEmpty then 0
-     else declaration.indexCount + 1)
+     else declaration.indexTypes.length + 1)
 
 /-! ## Exact signatures of the supported initial families -/
 
-def mkConstructor (name : Name) (indexBinderCount : Nat)
+def mkConstructor (name : Name) (localIndexTypes : List IndexType)
     (fields : List FieldType) (resultIndices : List IndexTerm)
     (branchBinderCount : Nat) : ConstructorDeclaration :=
-  { name, indexBinderCount, fields, resultIndices, branchBinderCount }
+  { name, localIndexTypes, fields, resultIndices, branchBinderCount }
 
 def initialDeclaration : InitialFamily → InductiveDeclaration
   | .empty =>
-      { parameterCount := 0, indexCount := 0, constructors := [] }
+      { parameterCount := 0, indexTypes := [], constructors := [] }
   | .unit =>
-      { parameterCount := 0, indexCount := 0
-        constructors := [mkConstructor "unit" 0 [] [] 0] }
+      { parameterCount := 0, indexTypes := []
+        constructors := [mkConstructor "unit" [] [] [] 0] }
   | .natural =>
-      { parameterCount := 0, indexCount := 0
+      { parameterCount := 0, indexTypes := []
         constructors :=
-          [ mkConstructor "zero" 0 [] [] 0
-          , mkConstructor "successor" 0 [.recursive [] []] [] 2 ] }
+          [ mkConstructor "zero" [] [] [] 0
+          , mkConstructor "successor" [] [.recursive [] []] [] 2 ] }
   | .list =>
-      { parameterCount := 1, indexCount := 0
+      { parameterCount := 1, indexTypes := []
         constructors :=
-          [ mkConstructor "nil" 0 [] [] 0
-          , mkConstructor "cons" 0
+          [ mkConstructor "nil" [] [] [] 0
+          , mkConstructor "cons" []
               [.parameter 0, .recursive [0] []] [] 3 ] }
   | .vector =>
-      { parameterCount := 1, indexCount := 1
+      { parameterCount := 1, indexTypes := [.natural]
         constructors :=
-          [ mkConstructor "nil" 0 [] [.zero] 0
-          , mkConstructor "cons" 1
+          [ mkConstructor "nil" [] [] [.zero] 0
+          , mkConstructor "cons" [.natural]
               [.parameter 0, .recursive [0] [.localIndex 0]]
               [.successor (.localIndex 0)] 4 ] }
   | .identity =>
-      { parameterCount := 1, indexCount := 2
+      { parameterCount := 1
+        indexTypes := [.parameter 0, .parameter 0]
         constructors :=
-          [ mkConstructor "refl" 0 [.parameter 0]
+          [ mkConstructor "refl" [] [.parameter 0]
               [.field 0, .field 0] 1 ] }
 
 /-- Every initial declaration passes the generic telescope/positivity checker. -/
