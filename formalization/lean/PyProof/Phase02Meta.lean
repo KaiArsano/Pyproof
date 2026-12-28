@@ -253,11 +253,6 @@ def positiveShapeCheck : ConstructorShape → Bool
 
 /-! ## Explicit initial-family declarations and telescope admissibility -/
 
-/--
-Index expressions admitted in initial-family constructor result indices and
-recursive occurrences. The field constructor refers only to an earlier
-constructor field; index refers to a constructor-local index binder.
--/
 /-- Types admitted for indices of the supported initial families. -/
 inductive IndexType where
   | natural
