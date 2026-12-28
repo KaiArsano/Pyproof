@@ -126,10 +126,10 @@ PyProof/Phase02Meta.lean proves:
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52242488939](https://github.com/KaiArsano/Pyproof/actions/runs/52242488939) | **Success** |
-| Phase 01 structural formalization regression | [#52242488890](https://github.com/KaiArsano/Pyproof/actions/runs/52242488890) | **Success** |
-| Controlled documentation validation | [#52242488875](https://github.com/KaiArsano/Pyproof/actions/runs/52242488875) | **Success** |
-| PR inventory and evidence audit | [#52242488945](https://github.com/KaiArsano/Pyproof/actions/runs/52242488945) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52243170778](https://github.com/KaiArsano/Pyproof/actions/runs/52243170778) | **Success** |
+| Phase 01 structural formalization regression | [#52243170786](https://github.com/KaiArsano/Pyproof/actions/runs/52243170786) | **Success** |
+| Controlled documentation validation | [#52243170793](https://github.com/KaiArsano/Pyproof/actions/runs/52243170793) | **Success** |
+| PR inventory and evidence audit | [#52243170855](https://github.com/KaiArsano/Pyproof/actions/runs/52243170855) | **Success** |
 
 The Phase 02 workflow verified Lean 4.37.0, rejected unfinished proof placeholders, built all modules, and printed the named axiom dependencies. The current bounded Phase 02 axiom results are:
 
