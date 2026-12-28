@@ -46,6 +46,10 @@ import PyProof.Phase02Meta
 #print axioms PyProof.DependentCore.substituteNewestVariable
 #print axioms PyProof.DependentCore.substituteOlderVariable
 
+#print axioms PyProof.Phase02Meta.IndexType.isWellFormedSound
+#print axioms PyProof.Phase02Meta.m017WeakeningVariableRule
+#print axioms PyProof.Phase02Meta.m018SubstitutionNewestVariableRule
+#print axioms PyProof.Phase02Meta.m018SubstitutionOlderVariableRule
 #print axioms PyProof.Phase02Meta.indexTermsHaveTypesSound
 #print axioms PyProof.Phase02Meta.indexTermsHaveTypesComplete
 #print axioms PyProof.Phase02Meta.fieldTypeIsAdmissibleSound
