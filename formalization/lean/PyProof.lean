@@ -46,6 +46,10 @@ import PyProof.Phase02Meta
 #print axioms PyProof.DependentCore.substituteNewestVariable
 #print axioms PyProof.DependentCore.substituteOlderVariable
 
+#print axioms PyProof.Phase02Meta.InductiveDeclaration.parameterLevelsAreAdmissibleSound
+#print axioms PyProof.Phase02Meta.levelPolymorphicInitialDeclarationsAdmissible
+#print axioms PyProof.Phase02Meta.levelPolymorphicInitialProfilesAdmissible
+#print axioms PyProof.Phase02Meta.restrictedDeclarationCheckerRejectsMalformedExamples
 #print axioms PyProof.Phase02Meta.IndexType.isWellFormedSound
 #print axioms PyProof.Phase02Meta.m017WeakeningVariableRule
 #print axioms PyProof.Phase02Meta.m018SubstitutionNewestVariableRule
