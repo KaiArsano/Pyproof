@@ -781,7 +781,8 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         (.disjunction left right))
   | phase03DisjunctionElimination {n : Nat} {environment : GlobalEnv}
       {context : Context n} {left right : TypeExpr n}
-      {motive : TypeExpr (n + 1)} {leftCase rightCase proof : Expr n} :
+      {motive : TypeExpr (n + 1)} {leftCase rightCase : Expr (n + 1)}
+      {proof : Expr n} :
       Derives (.contextWF environment context) →
       Derives (.typeFormation environment context left .prop) →
       Derives (.typeFormation environment context right .prop) →
