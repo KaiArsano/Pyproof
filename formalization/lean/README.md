@@ -18,7 +18,10 @@
 | Module | Scope | Claim boundary |
 |---|---|---|
 | `PyProof/CoreSyntax.lean` | Mutually indexed type/term syntax including Unit/Nat/List/Vec and propositional constructors with dependent eliminators; de Bruijn renaming/substitution; typed local contexts; namespace-sensitive global lookup; lookup rules required by `JudgmentFamily`; declaration formation; proof-carrying syntactic values; M001/M024 structural theorems | Structural syntax, lookup and well-formedness only; full calculus rules and general weakening remain later-phase obligations |
-| `PyProof/DependentCore.lean` | Phase 02 sort algebra, host-level Π/Σ/identity and indexed-vector examples, restricted positivity certificates, termination-certificate interface, and syntax-level weakening/substitution equations | Reference formalization only; not the object-level Phase 02 derivation system or M002/M003/M004/M017/M018/M021 proofs |\n| `PyProof.lean` | Axiom-dependency report for the Phase 01 structural and Phase 02 reference theorems | Reports dependencies; not an independent mathematical review |
+| `PyProof/DependentCore.lean` | Phase 02 sort algebra, host-level Π/Σ/identity and indexed-vector examples, restricted positivity certificates, termination-certificate interface, and syntax-level weakening/substitution equations | Reference constructions and sort-policy encoding; not the full Phase 02 metatheory |
+| `PyProof/Phase02Rules.lean` | Context-indexed Judgment/Derives relation for the declared Phase 02 formation/typing rules; one-step Computation relation; dependent Σ elimination | Object-level rules are mechanized, but M002/M017/M018 preservation and computation soundness are not proved |
+| `PyProof/Phase02Meta.lean` | Strict universe growth/non-self-formation; finite initial-family positivity certificates; Nat/List/Vec structural-decrease lemmas | Bounded metatheory only; not complete universe consistency, a general inductive declaration checker, or normalization |
+| `PyProof.lean` | Axiom-dependency report for named Phase 01 and Phase 02 theorems | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
 
@@ -42,9 +45,23 @@ No full calculus soundness, type safety, normalization, confluence, decidability
 
 ## Phase 02 formalization boundary
 
-`PyProof/DependentCore.lean` imports the existing Phase 01 syntax and checks bounded candidate rules and constructions. `SortFormation`, the `piResultSort`/`sigmaResultSort`/`identityResultSort` functions, and `CumulativeSort` formalize the proposed sort algebra. `PiType`, `SigmaType`, and the host `Identity` family provide Lean-host examples of computation and transport. The `ConstructorShape` certificate grammar excludes recursive occurrences in function domains; it is not a parser or complete positivity checker for arbitrary inductive declarations. `TerminationCertificate` contains a well-founded relation proof but does not itself define a recursive object-language term. The weakening/substitution lemmas concern syntax expressions only.
+The Phase 02 development is split across three modules:
 
-The Phase 02 report and proof register keep USDT-M002/M003/M004/M017/M018/M021 open or in progress: no object-level consistency or general typing-preservation theorem is claimed. The module remains research-only under Lean 4.37.0; it is not the product Rust kernel. Lean 4.37.0 is pinned for the Phase 01 and Phase 02 research artifacts only; it is not selected as the PyProof product kernel and does not close OPEN-PYP-004 project-wide.
+- PyProof/DependentCore.lean defines the candidate sort algebra and selected host-level Π/Σ/identity and indexed-vector reference constructions.
+- PyProof/Phase02Rules.lean defines the shared object-level Judgment index and inductive Derives relation for context formation, type formation, and term typing over the existing Phase 01 AST. It includes the declared Phase 02 rules for sort formation/cumulativity, Π, Σ, identity/J, the initial Empty/Unit/Nat/List/Vec families, global references, variables, functions, pairs/projections, and Bool/Int primitives. Computation contains the selected β, projection, J, iota, and Boolean one-step rules.
+- PyProof/Phase02Meta.lean proves strict sort-formation growth and the absence of Type/Prop self-formation, positivity certificates for the exact finite initial-family constructor-field inventory, and strict-decrease facts for the named Nat/List/Vec measures.
+
+The dependent Σ eliminator is encoded as a derived term using the existing first/second projections and capture-avoiding substitution. Its result motive is instantiated at the projection-expanded pair. The separate Σ-η step is present in Computation, but this relation is not a full definitional-equality algorithm.
+
+Claim boundaries are important:
+
+- Derives supplies the object-level inference rules; it does not prove derivation-preserving weakening or substitution (USDT-M017/M018), their combined obligation (M002), or soundness of every computation rule.
+- The strict-growth and no-self-formation results are local universe-stratification theorems. They are not a consistency theorem for the integrated calculus or the full universe/inductive-closure admissibility results (M003/M021).
+- The positivity results certify only the finite initial constructor-field shapes for Empty, Unit, Nat, List, Vec, and Type-valued Identity. They are not a parser, executable decision procedure, general user-defined indexed/mutual inductive declaration checker, or generated-eliminator admissibility proof (M004).
+- The Nat/List/Vec decrease lemmas are bounded structural-measure facts, not a general object-language recursive-definition checker or normalization theorem.
+- Syntax-level weakening/substitution equations remain distinct from preservation of the Derives relation.
+
+Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProof product Rust kernel and does not settle OPEN-PYP-004 project-wide.
 
 ## Exact-head verification and axiom dependencies
 
@@ -85,3 +102,18 @@ The shared term AST includes syntax corresponding to each type/proposition const
 | Disjunction | disjunctionLeft, disjunctionRight, disjunctionElim |
 
 The vector motive binds a length and vector (two binders), and its cons branch binds predecessor length, head, tail, and induction hypothesis (four binders). The list cons branch binds head, tail, and induction hypothesis (three); the natural successor branch binds predecessor and induction hypothesis (two). Unit/Truth motives bind one value/proof; the disjunction motive and each branch bind one proof. These arities are reflected in both renaming and capture-avoiding substitution. The grammar adds no typing, positivity/admissibility, or computation rules; those remain Phase 02/03 obligations. Conjunction uses pair/projection; implication and universal quantification use lambda/application; existential uses pair/projection; equivalence is represented by a pair of implications.
+
+
+## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
+
+Verified source head: 41fa68ce71227a24459a6f35d5aadd559970c42f.
+
+| Check | Run | Result |
+|---|---:|---|
+| Phase 02 Lean 4.37.0 formalization | [#52242488939](https://github.com/KaiArsano/Pyproof/actions/runs/52242488939) | Success |
+| Phase 01 regression | [#52242488890](https://github.com/KaiArsano/Pyproof/actions/runs/52242488890) | Success |
+| Documentation validation | [#52242488875](https://github.com/KaiArsano/Pyproof/actions/runs/52242488875) | Success |
+| PR audit | [#52242488945](https://github.com/KaiArsano/Pyproof/actions/runs/52242488945) | Success |
+
+The Phase 02 axiom report records no Lean axiom dependencies for noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, or the named Nat/List/Vec strict-decrease theorems. typeCumulativeTransitive reports Lean built-ins propext and Classical.choice. No project-specific axiom or unfinished proof placeholder is introduced by these Phase 02 modules.
+
