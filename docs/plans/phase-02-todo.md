@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE02-TODO-001 |
-| Version | 0.4.0 |
+| Version | 0.4.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I / Mathematics Phase 02 work tracker |
@@ -41,6 +41,8 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Record parameter universe levels and family result universe level; check exact parameter-level arity and parameter-level ≤ result-level.
 - [x] Add universe-polymorphic List, Vec, and Type-valued Identity declarations for every Type level and prove declaration/profile admission for all levels.
 - [x] Add negative regression tests for wrong family/index signatures, forbidden empty constructors, constructors on Empty, duplicate constructor names, incorrect parameter-level arity/bounds, nonuniform recursive parameters, typed-index mismatches, negative recursive positions, and branch binder-count errors.
+- [x] Prove and audit natUniverseLevelBoundReflexive, supporting symbolic parameter/result universe-level bounds.
+- [x] Record the current full-head CI snapshot and per-theorem Lean axiom dependencies in the Phase 02 report and Lean README.
 - [x] Generalize the M017 variable-rule case to arbitrary types with the weakened type-formation judgment as an explicit premise; retain the closed-Nat instance.
 - [x] Generalize M018 newest/older variable-rule cases to arbitrary types with an explicit type-substitution equality premise; retain the closed-Nat instances.
 - [x] Extend the axiom-dependency report to include universe-polymorphic declarations, the family-tag checker, negative tests, and generic variable-rule cases; record Lean built-ins reported by the exact-head build.
@@ -53,7 +55,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Repair literal escaped newline defects in the affected documentation indexes.
 - [x] Extend controlled-document validation to the Phase 02 TODO, specification, report, and ADR files.
 - [x] Update the Lean research README and Phase 02 evidence report to distinguish rule mechanization from metatheory and acceptance.
-- [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully with proof-bearing source revision 41fa68ce71227a24459a6f35d5aadd559970c42f and final full-repository CI snapshot at PR head 7d02079c3aaa807c64e7cef6a3360e521241d1a1.
+- [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully on full repository snapshot 78a77eb546be5fbee7ec659cea08a97e36b3a05f (Phase 02 #52278085981; Phase 01 #52278085921; docs #52278085884; PR audit #52278085971).
 
 ## Remaining mandatory mathematical work
 
