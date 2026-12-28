@@ -687,8 +687,9 @@ theorem InductiveDeclaration.familySignatureCanonicalConstructors
     declaration.constructors =
       initialConstructorDeclarations declaration.family := by
   unfold InductiveDeclaration.familySignatureIsAdmissible at h
-  have hParts := (Bool.and_eq_true).mp h
-  exact of_decide_eq_true hParts.2
+  simp only [Bool.and_eq_true] at h
+  rcases h with ⟨_, hCanonical⟩
+  exact of_decide_eq_true hCanonical
 
 /--
 The executable admission predicate checks parameter arity/universe levels,
@@ -819,11 +820,6 @@ theorem eliminatorProfileIsAdmissibleSound
 
 /-! ## Exact signatures of the supported initial families -/
 
-def mkConstructor (name : Name) (localIndexTypes : List IndexType)
-    (fields : List FieldType) (resultIndices : List IndexTerm)
-    (branchBinderCount : Nat) : ConstructorDeclaration :=
-  { name, localIndexTypes, fields, resultIndices, branchBinderCount }
-
 def initialDeclaration : InitialFamily → InductiveDeclaration
   | .empty =>
       { family := .empty, parameterCount := 0, parameterLevels := [], resultLevel := 0
@@ -907,6 +903,7 @@ theorem levelPolymorphicInitialDeclarationsAdmissible
       InductiveDeclaration.isAdmissible,
       InductiveDeclaration.parameterLevelsAreAdmissible,
       InductiveDeclaration.familySignatureIsAdmissible,
+      initialConstructorDeclarations, mkConstructor,
       ConstructorDeclaration.isAdmissible, fieldsAreAdmissible,
       FieldType.isAdmissible, ConstructorDeclaration.resultIndicesAreWellTyped,
       indexTermsHaveTypes, FieldType.toConstructorShape, positiveShapeCheck] <;> decide
