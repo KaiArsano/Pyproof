@@ -846,7 +846,7 @@ theorem levelPolymorphicInitialDeclarationsAdmissible
       InductiveDeclaration.parameterLevelsAreAdmissible,
       ConstructorDeclaration.isAdmissible, fieldsAreAdmissible,
       FieldType.isAdmissible, ConstructorDeclaration.resultIndicesAreWellTyped,
-      indexTermsHaveTypes, FieldType.toConstructorShape, positiveShapeCheck]
+      indexTermsHaveTypes, FieldType.toConstructorShape, positiveShapeCheck] <;> decide
 
 /-- Their generated binder-count profiles remain admissible at every level. -/
 theorem levelPolymorphicInitialProfilesAdmissible
@@ -857,7 +857,7 @@ theorem levelPolymorphicInitialProfilesAdmissible
     simp [initialDeclarationAtLevel, initialDeclaration,
       InductiveDeclaration.profileIsAdmissible,
       InductiveDeclaration.eliminatorProfile,
-      ConstructorDeclaration.expectedBranchBinderCount]
+      ConstructorDeclaration.expectedBranchBinderCount] <;> decide
 
 /-- Even a nullary family such as Empty has a motive binder for its scrutinee. -/
 theorem initialMotiveBinderCounts (family : InitialFamily) :
