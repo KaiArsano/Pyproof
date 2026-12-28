@@ -116,16 +116,18 @@ The vector motive binds a length and vector (two binders), and its cons branch b
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-Proof-bearing formalization source revision: c5d03661f2f305b8d09518c684009fd029b33683.
+Proof-bearing Phase02Meta source revision: c5d03661f2f305b8d09518c684009fd029b33683.
+Expanded axiom-audit source revision: 2ef99c074cad13595470bd69bc0e53e9c2c31a5f.
+Full repository PR head independently CI-verified: f31ec9e0949972e3e23dc76bda38288ba1b58bf7.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52271203625](https://github.com/KaiArsano/Pyproof/actions/runs/52271203625) | Success |
-| Phase 01 regression | [#52271203619](https://github.com/KaiArsano/Pyproof/actions/runs/52271203619) | Success |
-| Documentation validation | [#52271203602](https://github.com/KaiArsano/Pyproof/actions/runs/52271203602) | Success |
-| PR audit | [#52271203618](https://github.com/KaiArsano/Pyproof/actions/runs/52271203618) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52272231312](https://github.com/KaiArsano/Pyproof/actions/runs/52272231312) | Success |
+| Phase 01 regression | [#52272231371](https://github.com/KaiArsano/Pyproof/actions/runs/52272231371) | Success |
+| Documentation validation | [#52272231311](https://github.com/KaiArsano/Pyproof/actions/runs/52272231311) | Success |
+| PR audit | [#52272231378](https://github.com/KaiArsano/Pyproof/actions/runs/52272231378) | Success |
 
-The Phase 02 build verifies Lean 4.37.0, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the axiom-dependency report. Selected dependencies for the newly added results:
+These workflows passed on the exact full-repository head. The Phase 02 build verifies Lean 4.37.0, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the expanded axiom-dependency report.
 
 | Theorem family | Lean-reported dependencies |
 |---|---|
@@ -138,5 +140,4 @@ The Phase 02 build verifies Lean 4.37.0, rejects unfinished proof placeholders, 
 | noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Nat/List/Vec decrease | No Lean axiom dependencies |
 | typeCumulativeTransitive | propext, Classical.choice |
 
-These are Lean built-in dependencies; no project-declared axiom or unfinished proof placeholder is added. The checker/proof results remain bounded as described above and do not establish full M004, M017, M018, M002, M003, or M021.
-
+These are Lean built-in dependencies; no project-declared axiom or unfinished proof placeholder is added. The checker/proof results remain bounded and do not establish full M004, M017, M018, M002, M003, or M021.
