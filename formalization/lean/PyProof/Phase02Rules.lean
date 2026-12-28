@@ -210,15 +210,12 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typeFormation environment context domain sort) →
       Derives (.contextWF environment (Context.extend context hint domain))
 
-  -- Universe and base-type formation.
-  | propFormation {n : Nat} {environment : GlobalEnv} {context : Context n} :
+  -- Sort formation is a separate relation with explicit strict growth.
+  | sortFormation {n : Nat} {environment : GlobalEnv} {context : Context n}
+      {source target : UniverseSort} :
       Derives (.contextWF environment context) →
-      Derives (.typeFormation environment context (.sort .prop) (.type 0))
-  | typeFormation {n : Nat} {environment : GlobalEnv} {context : Context n}
-      {level : Nat} :
-      Derives (.contextWF environment context) →
-      Derives (.typeFormation environment context (.sort (.type level))
-        (.type (Nat.succ level)))
+      SortFormation source target →
+      Derives (.typeFormation environment context (.sort source) target)
   | emptyFormation {n : Nat} {environment : GlobalEnv} {context : Context n} :
       Derives (.contextWF environment context) →
       Derives (.typeFormation environment context .emptyType (.type 0))
@@ -279,8 +276,8 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         (.identity carrier left right) (.type level))
   /-
   Ordinary type cumulativity is restricted to non-sort expressions. Sort
-  expressions have their own rule below, making the universe-level growth
-  invariant explicit in the derivation system.
+  cumulativity is handled by SortFormation so self-containing universes
+  are excluded by construction.
   -/
   | typeCumulativity {n : Nat} {environment : GlobalEnv}
       {context : Context n} {type : TypeExpr n} {lower upper : Nat} :
@@ -289,11 +286,6 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       lower ≤ upper →
       Derives (.typeFormation environment context type (.type lower)) →
       Derives (.typeFormation environment context type (.type upper))
-  | universeSortCumulativity {n : Nat} {environment : GlobalEnv}
-      {context : Context n} {source target : Nat} :
-      source < target →
-      Derives (.typeFormation environment context
-        (.sort (.type source)) (.type target))
 
   -- Namespace-aware global declarations from the Phase 01 environment.
   | globalType {n : Nat} {environment : GlobalEnv} {context : Context n}
