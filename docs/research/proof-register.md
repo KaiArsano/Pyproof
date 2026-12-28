@@ -1,12 +1,12 @@
 # USDT and PyProof Proof Register
 
 **Document ID:** REG-PYP-PROOFS-001  
-**Version:** 0.2.6  
+**Version:** 0.3.1  
 **Status:** Draft  
 **Owner:** Project Maintainer  
 **Scope:** Mandatory mathematical, semantic, program-verification, and kernel-assurance obligations  
 **Created:** 2026-12-12  
-**Updated:** 2026-12-27
+**Updated:** 2026-12-28
 
 ## 1. Purpose
 
@@ -31,9 +31,9 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | ID | Claim / obligation | Phase | Dependencies | Required evidence | Artifact / reviewer | Status |
 |---|---|---:|---|---|---|---|
 | USDT-M001 | Syntax, contexts, declarations, and judgments are well formed under the selected grammar. | 01 | Phase 00 requirements | Complete shared term grammar, formal syntax, declaration lookup, mandatory judgment interfaces, and formation evidence | Lean 4.37.0; exact code/specification revision 0a5227eb1acc22313fb1a69f871aeb8d5d238212; Lean run #52085309358; second reviewer pending | Mechanized metatheory |
-| USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Formal theorem statements and proofs | TBD | Not started |
-| USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules and metatheory | TBD | Not started |
-| USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal admissibility proof | TBD | Not started |
+| USDT-M002 | Typing judgments satisfy the selected context and substitution properties. | 02 | M001, M017, M018 | Complete context-indexed derivation rules and general weakening/substitution preservation for the declared Phase 02 judgments | Phase02Rules.Derives encodes the declared judgments. A general-type variable-rule weakening case is proved assuming weakened type formation, and newest/older variable substitution cases are proved assuming the required type-substitution equality; closed-Nat instances discharge these premises. The inductions over all derivation constructors and type-formation judgments remain absent | In progress |
+| USDT-M003 | The selected universe hierarchy satisfies its stated consistency/admissibility conditions. | 02 | M001, M021 | Exact universe rules plus object-level admissibility/consistency metatheory for the integrated calculus | Object-level sort inversion, strict non-self-formation, and local parameter-level bounds in the restricted family checker are mechanized. Integrated calculus consistency/admissibility and ADR-PYP-003 disposition remain open | In progress |
+| USDT-M004 | Inductive definitions and eliminators satisfy positivity, formation, and admissibility conditions. | 02 | M001, M021 | Formal general positivity/admissibility result for the declared inductive language and generated eliminators | The fixed six-family checker now validates family-tag-specific parameter/index signatures, parameter/result universe levels, uniform recursive parameters, typed recursive indices, left-to-right field telescopes, strict positivity, unique constructor names, Empty-only nullary policy, and branch-binder arity; it has proof-relevant soundness and negative regression cases. List/Vec/Identity are checked at arbitrary Type levels. Generated-eliminator derivability/type safety and arbitrary user-defined families remain open | In progress |
 | USDT-M005 | The selected STT embedding preserves typing and derivations. | 03 | M001–M004, M020 | Embedding and preservation proof | TBD | Not started |
 | USDT-M006 | The selected STT fragment is conservative under the declared translation/logic, or its precise limitation/counter-result is documented. | 03 | M005, M020 | Formal proof or explicit counter-result and scope | TBD | Not started |
 | USDT-M007 | State-independent dynamic refinement is justified by valid runtime evidence. | 04 | M001–M004 | Typing and operational safety proof for the immutable/state-independent fragment | TBD | Not started |
@@ -46,11 +46,11 @@ Status must identify the artifact commit, checker/tool version, assumptions, and
 | USDT-M014 | Reduction is confluent or the named alternative conversion-correctness property holds. | 07 | M010–M011 | Formal proof | TBD | Not started |
 | USDT-M015 | The selected logical foundation is consistent under explicitly stated assumptions. This is distinct from universe admissibility. | 07 | M003, M020 | Relative/absolute consistency argument with assumption register | TBD | Not started |
 | USDT-M016 | The integrated dynamic extension is sound for the exact adopted rules and semantics. | 07 | M007–M009, M022, M023 | Formal proof over integrated operational semantics | TBD | Not started |
-| USDT-M017 | Weakening is admissible for the specified judgments. | 02/07 | M001 | Separate theorem and proof | TBD | Not started |
-| USDT-M018 | Substitution preserves well-formedness and typing for the specified judgments. | 02/07 | M001, M017 | Separate theorem and proof | TBD | Not started |
+| USDT-M017 | Weakening is admissible for the specified judgments. | 02/07 | M001 | Separate theorem and proof for type formation and typing across all Phase 02 constructors | m017WeakeningVariableRule proves the Derives variable constructor for an arbitrary type when its weakened type-formation judgment is supplied; m017WeakeningNaturalVariable derives this premise for closed Nat. The type-formation weakening induction and all other typing constructors/binders/eliminators remain unproved | In progress |
+| USDT-M018 | Substitution preserves well-formedness and typing for the specified judgments. | 02/07 | M001, M017 | Separate theorem and proof for type formation and typing across all Phase 02 constructors | m018SubstitutionNewestVariableRule and m018SubstitutionOlderVariableRule prove the arbitrary-type variable cases under an explicit type-substitution equality premise; the closed-Nat instances discharge that premise. The equality for arbitrary dependent types and substitution induction across all typing/type-formation constructors and binders remain unproved | In progress |
 | USDT-M019 | Canonical forms holds for each relevant type/value constructor and permitted runtime outcome. | 07 | M001–M004, M007, M009 | Constructor-by-constructor theorem family | TBD | Not started |
 | USDT-M020 | Classical principles and extensions preserve the declared logical properties under their explicit assumptions. | 03/07 | Selected STT/logical policy | Separate soundness/consistency result per adopted extension | TBD | Not started |
-| USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe metatheory | TBD | Not started |
+| USDT-M021 | Universe formation, cumulativity, impredicativity, and inductive closure are admissible for the selected hierarchy. | 02 | M001 | Exact rule inventory and universe admissibility metatheory | Strict object-level sort formation and the restricted initial-family parameter/result-level bounds are mechanized; the full integrated hierarchy, cumulativity/impredicativity admissibility, and inductive-closure admissibility/consistency remain open | In progress |
 | USDT-M022 | Runtime refinement evidence remains valid or is invalidated soundly across heap updates, aliases, and state transitions. | 05/07 | M007, M009, heap/alias semantics | State-aware preservation/refinement proof | TBD | Not started |
 | USDT-M023 | Exception and dynamic-failure transitions preserve the declared typing and progress outcomes. | 05/07 | M007, M009, M019 | Formal operational result | TBD | Not started |
 | USDT-M024 | Context extension, declaration formation, and environment well-formedness are preserved by the core judgments. | 01/02 | M001 | Separate formation and preservation lemmas | Lean 4.37.0; exact code/specification revision 0a5227eb1acc22313fb1a69f871aeb8d5d238212; Lean run #52085309358; conditional structural scope; second reviewer pending | Mechanized metatheory |
@@ -142,3 +142,106 @@ The second independent verification confirmed that the prior global lookup, iden
 The motive and branch contexts are indexed by their binder arities; renameExpr and substituteExpr traverse these constructors with the matching lifts. The exact code/specification revision is 0a5227eb1acc22313fb1a69f871aeb8d5d238212. Its exact-head CI passed: Lean 4.37.0 [#52085309358](https://github.com/KaiArsano/Pyproof/actions/runs/52085309358), documentation validation [#52085309377](https://github.com/KaiArsano/Pyproof/actions/runs/52085309377), and PR audit [#52085309407](https://github.com/KaiArsano/Pyproof/actions/runs/52085309407).
 
 This is a syntax-completeness correction, not a claim that the new constructors' typing, computation, or admissibility rules are complete. Those rules remain allocated to Phases 02/03. USDT-M001/M024 remain mechanized structural evidence at their stated scope; independent review, Phase 00 disposition, and maintainer approval remain pending. USDT-M017/M018 remain open.
+
+
+## 12. Phase 02 candidate reference formalization update (2026-12-27)
+
+The Phase 02 branch adds `formalization/lean/PyProof/DependentCore.lean` under Lean 4.37.0. It checks a proposed sort-algebra encoding, selected host-level Π/Σ/identity and indexed-vector examples, a restricted strict-positivity certificate language, a well-foundedness-certificate interface, and a few syntax-level de Bruijn weakening/substitution equations. `PyProof.lean` reports the axiom dependencies of the named reference results. The artifact does not encode a context-indexed USDT derivation system, a complete object-level universe calculus, or a general inductive declaration checker.
+
+Accordingly, M002/M003/M004/M017/M018/M021 are **In progress**, not Mechanized metatheory. A successful Lean build will establish only that the stated Lean declarations type-check under the pinned toolchain. It will not establish object-level USDT consistency, general positivity/admissibility, or judgment-wide weakening/substitution. The Phase 02 specification and gate report contain the claim-by-claim limitations and required closure evidence. Independent review and maintainer disposition remain pending.
+
+
+## 13. Phase 02 object-level rule and bounded metatheory update (2026-12-28)
+
+The earlier candidate-only Phase 02 entry is superseded by the formalization source revision 41fa68ce71227a24459a6f35d5aadd559970c42f. The final full-repository verification snapshot was PR head 7d02079c3aaa807c64e7cef6a3360e521241d1a1. The branch now contains:
+
+- formalization/lean/PyProof/Phase02Rules.lean: a context-indexed object-level Judgment/Derives relation for the declared Phase 02 initial fragment, plus the listed one-step Computation rules.
+- formalization/lean/PyProof/Phase02Meta.lean: proofs of strict universe-sort growth, no Type/Prop self-formation, finite initial-family positivity certificates, and Nat/List/Vec structural-decrease properties.
+- formalization/lean/PyProof.lean: an expanded axiom-dependency inventory for these named results.
+
+The exact-head runs all passed: Phase 02 Lean [#52243443875](https://github.com/KaiArsano/Pyproof/actions/runs/52243443875), Phase 01 regression [#52243443961](https://github.com/KaiArsano/Pyproof/actions/runs/52243443961), documentation validation [#52243443862](https://github.com/KaiArsano/Pyproof/actions/runs/52243443862), and PR audit [#52243443879](https://github.com/KaiArsano/Pyproof/actions/runs/52243443879).
+
+The named Phase 02 results noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, and the Nat/List/Vec strict-decrease theorems report no Lean axiom dependencies. The Type-cumulativity transitivity theorem reports built-in propext and Classical.choice. These results are bounded and do not prove full integrated calculus consistency, general inductive declaration admissibility, derivation-preserving weakening/substitution, or full normalization.
+
+Accordingly, USDT-M002/M003/M004/M017/M018/M021 remain **In progress**. The object-level derivation relation is now present, but M017/M018/M002 require separate proofs for every applicable judgment constructor. M003/M021 require full accepted-universe admissibility/consistency; M004 requires the general supported declaration language and generated-eliminator admissibility. Independent review and maintainer acceptance remain pending. The earlier Phase 02 exact-head note is retained below as historical evidence and is not the current-head record.
+
+## 16. Phase 02 final documentation/CI snapshot (2026-12-28)
+
+Full repository snapshot `78a77eb546be5fbee7ec659cea08a97e36b3a05f` passed all four exact-head checks:
+- Phase 02 Lean 4.37.0: [#52278085981](https://github.com/KaiArsano/Pyproof/actions/runs/52278085981) — success.
+- Phase 01 regression: [#52278085921](https://github.com/KaiArsano/Pyproof/actions/runs/52278085921) — success.
+- Documentation validation: [#52278085884](https://github.com/KaiArsano/Pyproof/actions/runs/52278085884) — success.
+- PR audit: [#52278085971](https://github.com/KaiArsano/Pyproof/actions/runs/52278085971) — success.
+
+This snapshot includes the fixed six-family universe-aware declaration checker, family-tag-specific parameter/index signatures, parameter/result universe bounds, the Empty-only nullary policy, negative declaration tests, all-level List/Vec/Identity admission, generic variable-rule M017/M018 cases with explicit premises, the expanded Lean axiom report, and synchronized Phase 02 specification, TODO, README, open-question register, and gate report.
+
+All six mandatory theorem IDs M002, M003, M004, M017, M018, and M021 remain In progress. Independent mathematical review and maintainer acceptance remain pending. The CI result is not an acceptance decision.
+
+## 15. Phase 02 universe-aware fixed-family checker and rule-case update (2026-12-28)
+
+The current full PR/repository head at the time of this note is `a77c99102acacb202eb0b891ddefa8201430cbfa`. All four exact-head workflows passed:
+
+- Phase 02 Lean 4.37.0: [#52276679391](https://github.com/KaiArsano/Pyproof/actions/runs/52276679391) — success.
+- Phase 01 regression: [#52276679358](https://github.com/KaiArsano/Pyproof/actions/runs/52276679358) — success.
+- Documentation validation: [#52276679386](https://github.com/KaiArsano/Pyproof/actions/runs/52276679386) — success.
+- PR audit: [#52276679447](https://github.com/KaiArsano/Pyproof/actions/runs/52276679447) — success.
+
+The declaration checker now tags the six supported built-in families and rejects declarations whose parameter/index telescope disagrees with that tag. It checks parameter-level telescope arity and upper bounds against the family result level, requires an empty constructor list exactly for the Type-valued Empty family, rejects duplicate constructor names, and retains the recursive-parameter/index/telescope/positivity/branch checks. List, Vec, and Type-valued Identity declarations are accepted at every natural-number Type level; Empty, Unit and Nat remain at Type₀. Negative examples exercise malformed family signatures, parameter levels, constructor names, recursive arguments, positivity positions, branch arities, and Empty policy.
+
+The M017/M018 progress is now more accurately decomposed:
+- m017WeakeningVariableRule is a derivation rule case for arbitrary variable types, provided the weakened type-formation judgment is supplied. m017WeakeningNaturalVariable is the closed-Nat instance.
+- m018SubstitutionNewestVariableRule and m018SubstitutionOlderVariableRule are arbitrary-type variable rule cases, provided the required equality between the substituted type and target type is supplied. The closed-Nat examples discharge that equality.
+These do not prove the supplied premises generally and do not supply the induction over the full Derives relation. M002, M017 and M018 remain In progress.
+
+The current exact-head axiom output reports built-in dependencies:
+- parameter-level checker soundness, family/index/telescope/declaration checker soundness, and index-argument checker soundness use propext and/or Classical.choice as emitted by Lean;
+- universe-polymorphic initial declaration admission reports propext, Classical.choice, and Quot.sound;
+- universe-polymorphic motive/branch profile checking reports propext;
+- malformed-declaration rejection reports propext and Classical.choice;
+- generic M017/M018 variable-rule cases report propext;
+- no project-declared axiom or unfinished-proof placeholder is introduced.
+The authoritative per-theorem inventory is formalization/lean/PyProof.lean and the current Phase 02 CI log.
+
+M004 remains incomplete because the checker is for a fixed initial-family set, not arbitrary user-defined/mutual/nested declarations; more importantly, motive/branch binder profiles do not prove every generated eliminator is derivable and type-safe in Derives. M003/M021 remain incomplete because this bounded family-level policy and local sort inversion are not integrated consistency/admissibility proofs. Independent review, Phase 00/01 gate disposition, ADR-PYP-003 maintainer disposition, and Phase 02 acceptance remain pending.
+
+## 14. Phase 02 typed inductive checker and preservation base-case update (2026-12-28)
+
+The current proof-bearing formalization source revision is c5d03661f2f305b8d09518c684009fd029b33683. Exact-head CI passed on that source revision:
+
+- Phase 02 Lean 4.37.0: [#52271203625](https://github.com/KaiArsano/Pyproof/actions/runs/52271203625) — success.
+- Phase 01 regression: [#52271203619](https://github.com/KaiArsano/Pyproof/actions/runs/52271203619) — success.
+- Documentation validation: [#52271203602](https://github.com/KaiArsano/Pyproof/actions/runs/52271203602) — success.
+- PR inventory and evidence audit: [#52271203618](https://github.com/KaiArsano/Pyproof/actions/runs/52271203618) — success.
+
+Phase02Meta now contains a typed restricted declaration language, executable checks for family parameters/index types, constructor-local index binders, uniform recursive parameters, recursive index argument typing, left-to-right field telescopes, result-index typing, strict positivity, and branch-binder arity. Proof-relevant relations connect these checks to soundness theorems. The six named initial declarations (Empty, Unit, Nat, List, Vec, and Type-valued Identity) pass this checker and their motive/branch binder profiles are verified. The Empty motive has one scrutinee binder despite an empty constructor-branch list.
+
+M017/M018 are advanced by the following checked Nat variable-rule base cases:
+- m017WeakeningNaturalVariable — one-step context extension for a Nat variable.
+- m018SubstitutionNewestNaturalVariable and m018SubstitutionOlderNaturalVariable — substitution of/around newest and older Nat variables.
+These are not the general M017/M018 preservation inductions over all Phase 02 constructors. M002 consequently remains open.
+
+The expanded axiom report shows that these new results do depend on Lean built-ins: the typed index/telescope/declaration soundness theorems report propext and Classical.choice; recursor-profile soundness reports propext; the Nat M017/M018 base cases report propext. The initial motive-profile result and Empty scrutinee-motive theorem report no axioms. The full axiom inventory is in formalization/lean/PyProof.lean and the exact-head Phase 02 workflow log. No project-declared axiom or unfinished proof placeholder is added.
+
+M003/M021 remain open because integrated universe/inductive-closure admissibility and consistency are not established. M004 remains open because this is a restricted finite declaration grammar and profile binder-count checking, not yet a proof that each generated dependent eliminator is derivable and admissible in Derives for every declaration in the language. M017/M018/M002 remain In progress pending the general inductions. Independent review, ADR-PYP-003 disposition, Phase 00/01 entry-gate disposition, and maintainer acceptance remain pending.
+
+Phase 02 exact-head check note (2026-12-27): On PR #9 head `2134b18a5d359f0f6de997277b4d6604a27f9f60`, Lean 4.37.0 workflow #52088690965 passed `lake build`, the no-`sorry`/`admit` guard, and the expanded `#print axioms` report. Documentation validation #52088691099, PR audit #52088690997, and the Phase 01 formalization regression #52088690968 also passed. The detailed Phase 02 axiom inventory is in [the Phase 02 gate report](../math/phase-02/phase-report.md). These are reproducibility checks, not independent verification or discharge of the open theorem obligations.
+
+## 17. Phase 02 canonical-family and validated-environment update (2026-12-28)
+
+This entry supersedes earlier Phase 02 notes where the fixed-family checker was described as binding only the family parameter/index telescope, and where Phase 00/01 maintainer dispositions were described as outstanding entry prerequisites.
+
+The Phase 02 declaration checker now fixes the **exact canonical constructor list** for each of Empty, Unit, Nat, List, Vec, and Type-valued Identity. The checker and the six reference declarations share `initialConstructorDeclarations`, avoiding separate constructor inventories. It also enforces the chosen universe policy: Empty, Unit, and Nat remain at Type₀; List, Vec, and Identity have their one parameter at exactly the family result level. Negative regression cases reject altered constructor sets, a List parameter/result-level mismatch, and a Nat declaration placed above Type₀. The theorem `InductiveDeclaration.familySignatureCanonicalConstructors` extracts the canonical-list invariant and reports the Lean built-in dependency `propext`.
+
+The object-level rule system now includes `Judgment.environmentWF` and incremental `Derives` environment constructors. The empty environment is the base; each declaration is checked against the already validated preceding environment, with namespace freshness and declaration-specific formation/typing premises. Type parameters and term parameters require non-empty source references; assumptions require a non-empty assumption identifier; definitions require a typed value; theorem declarations require a Prop-formed proposition and a proof. The local-context base rule requires `Derives (.environmentWF environment)`, and `contextWFImpliesEnvironmentWF` proves every derivable local context is backed by a validated global environment.
+
+The context-invariant theorem reports Lean built-in dependencies `propext`, `Classical.choice`, and `Quot.sound`. It does not use a project-declared axiom. The exact Phase 02 build also passed the no-`sorry`/`admit` guard.
+
+Exact code-and-axiom-head verification on `12f4245c5e230ee7f76a2e491c7eb880e16fb788` passed:
+- Phase 02 Lean 4.37.0: [#52281388600](https://github.com/KaiArsano/Pyproof/actions/runs/52281388600) — success.
+- Phase 01 regression: [#52281388443](https://github.com/KaiArsano/Pyproof/actions/runs/52281388443) — success.
+- Documentation validation: [#52281388465](https://github.com/KaiArsano/Pyproof/actions/runs/52281388465) — success.
+- PR audit: [#52281388452](https://github.com/KaiArsano/Pyproof/actions/runs/52281388452) — success.
+
+The Project Maintainer confirmed on 2026-12-28 that Phase 00 and Phase 01 are complete and maintainer-reviewed. That entry prerequisite is treated as satisfied; the older repository status labels are synchronization work and not a Phase 02 entry blocker. This does not decide ADR-PYP-003, independently verify Phase 02, or accept Phase 02.
+
+USDT-M002, M003, M004, M017, M018, and M021 remain In progress. In particular, the complete weakening/substitution inductions, integrated universe/inductive-closure admissibility and consistency, and generated-eliminator typing are not established by these bounded additions.

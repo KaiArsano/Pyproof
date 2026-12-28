@@ -1,4 +1,7 @@
 import PyProof.CoreSyntax
+import PyProof.DependentCore
+import PyProof.Phase02Rules
+import PyProof.Phase02Meta
 
 #print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
 #print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
@@ -14,3 +17,79 @@ import PyProof.CoreSyntax
 #print axioms PyProof.CoreSyntax.usdtM024_assumptionFormation
 #print axioms PyProof.CoreSyntax.usdtM024_theoremDeclarationFormation
 #print axioms PyProof.CoreSyntax.usdtM024_environmentExtensionPreservesWF
+
+#print axioms PyProof.DependentCore.propFormsAtTypeZero
+#print axioms PyProof.DependentCore.typeFormsAtSuccessor
+#print axioms PyProof.DependentCore.typeUniverseStrictlyIncreases
+#print axioms PyProof.DependentCore.piIntoPropIsImpredicative
+#print axioms PyProof.DependentCore.piIntoTypeUsesMaximum
+#print axioms PyProof.DependentCore.sigmaTypeClosure
+#print axioms PyProof.DependentCore.sigmaDoesNotClosePropDomain
+#print axioms PyProof.DependentCore.sigmaDoesNotClosePropCodomain
+#print axioms PyProof.DependentCore.identityStaysInCarrierUniverse
+#print axioms PyProof.DependentCore.identityDoesNotUsePropCarrier
+#print axioms PyProof.DependentCore.typeCumulativity
+#print axioms PyProof.DependentCore.typeCumulativityTransitive
+#print axioms PyProof.DependentCore.propDoesNotCumulativelyEnterType
+
+#print axioms PyProof.DependentCore.piBeta
+#print axioms PyProof.DependentCore.sigmaFirstProjectionBeta
+#print axioms PyProof.DependentCore.sigmaSecondProjectionBeta
+#print axioms PyProof.DependentCore.identityTransportRefl
+#print axioms PyProof.DependentCore.identityJBeta
+#print axioms PyProof.DependentCore.Vec.mapIdentity
+#print axioms PyProof.DependentCore.Vec.mapComposition
+#print axioms PyProof.DependentCore.recursionFreeExcludesOccurrence
+#print axioms PyProof.DependentCore.recursiveFunctionDomainIsRejected
+#print axioms PyProof.DependentCore.terminationCertificateIsWellFounded
+#print axioms PyProof.DependentCore.weakenVariable
+#print axioms PyProof.DependentCore.substituteNewestVariable
+#print axioms PyProof.DependentCore.substituteOlderVariable
+
+#print axioms PyProof.Phase02Meta.InductiveDeclaration.parameterLevelsAreAdmissibleSound
+#print axioms PyProof.Phase02Meta.natUniverseLevelBoundReflexive
+#print axioms PyProof.Phase02Meta.levelPolymorphicInitialDeclarationsAdmissible
+#print axioms PyProof.Phase02Meta.levelPolymorphicInitialProfilesAdmissible
+#print axioms PyProof.Phase02Meta.restrictedDeclarationCheckerRejectsMalformedExamples
+#print axioms PyProof.Phase02Meta.IndexType.isWellFormedSound
+#print axioms PyProof.Phase02Meta.m017WeakeningVariableRule
+#print axioms PyProof.Phase02Meta.m018SubstitutionNewestVariableRule
+#print axioms PyProof.Phase02Meta.m018SubstitutionOlderVariableRule
+#print axioms PyProof.Phase02Meta.indexTermsHaveTypesSound
+#print axioms PyProof.Phase02Meta.indexTermsHaveTypesComplete
+#print axioms PyProof.Phase02Meta.fieldTypeIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.fieldsAreAdmissibleSound
+#print axioms PyProof.Phase02Meta.constructorDeclarationIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.inductiveDeclarationIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.InductiveDeclaration.familySignatureCanonicalConstructors
+#print axioms PyProof.Phase02Rules.contextWFImpliesEnvironmentWF
+#print axioms PyProof.Phase02Meta.eliminatorProfileIsAdmissibleSound
+#print axioms PyProof.Phase02Meta.topSubstitutionNewest
+#print axioms PyProof.Phase02Meta.topSubstitutionOlder
+#print axioms PyProof.Phase02Meta.substituteTopNewestVariable
+#print axioms PyProof.Phase02Meta.substituteTopOlderVariable
+#print axioms PyProof.Phase02Meta.substituteTypeTopWeakenedNatural
+#print axioms PyProof.Phase02Meta.m017WeakeningNaturalVariable
+#print axioms PyProof.Phase02Meta.m018SubstitutionNewestNaturalVariable
+#print axioms PyProof.Phase02Meta.m018SubstitutionOlderNaturalVariable
+#print axioms PyProof.Phase02Meta.derivesSortFormation
+#print axioms PyProof.Phase02Meta.derivesNoTypeSelfFormation
+#print axioms PyProof.Phase02Meta.derivesNoPropSelfFormation
+#print axioms PyProof.Phase02Meta.derivesPropFormationTarget
+#print axioms PyProof.Phase02Meta.derivesTypeFormationTarget
+#print axioms PyProof.Phase02Meta.recFreeShapeCheckSound
+#print axioms PyProof.Phase02Meta.positiveShapeCheckSound
+#print axioms PyProof.Phase02Meta.initialMotiveBinderCounts
+#print axioms PyProof.Phase02Meta.emptyEliminatorMotiveHasScrutineeBinder
+#print axioms PyProof.Phase02Meta.initialDeclarationsAdmissible
+#print axioms PyProof.Phase02Meta.initialEliminatorProfilesAdmissible
+#print axioms PyProof.Phase02Meta.initialFamilyDeclarationAndEliminatorAdmissible
+#print axioms PyProof.Phase02Meta.noTypeSelfFormation
+#print axioms PyProof.Phase02Meta.noPropSelfFormation
+#print axioms PyProof.Phase02Meta.sortFormationStrictGrowth
+#print axioms PyProof.Phase02Meta.typeCumulativeTransitive
+#print axioms PyProof.Phase02Meta.initialFamiliesStrictlyPositive
+#print axioms PyProof.Phase02Meta.initialFamilyAdmissible
+#print axioms PyProof.Phase02Meta.natPredecessorStrictlySmaller
+#print axioms PyProof.Phase02Meta.listTailStrictlySmaller
+#print axioms PyProof.Phase02Meta.vectorPredecessorIndexStrictlySmaller

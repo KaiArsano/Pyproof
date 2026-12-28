@@ -12,7 +12,11 @@
 
 - [Phase 01 — Unified syntax and judgments](phase-01/unified-calculus.md): common syntax, contexts, declarations, judgment signatures, structural rules, binding, and source-correspondence boundaries.
 - [Phase 01 completion and gate report](phase-01/phase-report.md): required results, theorem evidence, acceptance status, and remaining obligations.
-- [Phase 01 TODO](../plans/phase-01-todo.md): authoritative work checklist.
+- [Phase 01 TODO](../plans/phase-01-todo.md): Phase 01 work checklist.
+- [Phase 02 — Dependent type foundation](phase-02/dependent-core.md): candidate universe hierarchy, Π/Σ/identity rules, initial inductive families, eliminators, computation, positivity, and termination policy.
+- [Phase 02 completion and gate report](phase-02/phase-report.md): required-result assessment, formalization evidence, limitations, and acceptance status.
+- [Phase 02 TODO](../plans/phase-02-todo.md): authoritative Phase 02 work tracker.
+- [ADR-PYP-003 — Proposed universe hierarchy](../decisions/ADR-PYP-003-universe-hierarchy.md): pending maintainer decision.
 - [Lean 4 research formalization](../../formalization/lean/README.md): pinned toolchain, syntax, judgment interfaces, and theorem boundaries.
 
 ## Status discipline
