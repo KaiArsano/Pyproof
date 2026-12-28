@@ -839,4 +839,76 @@ theorem positiveShapeCheckSound {shape : ConstructorShape}
       exact StrictlyPositive.vector (ih h)
 
 
+
+/-! ## Verified base cases for Phase 02 weakening and substitution -/
+
+/--
+M017 variable case for Nat: a derivable Nat variable remains derivable after
+one well-formed context extension. This proves the variable rule's weakening
+case for the closed Nat type; it is not the induction over every Derives rule.
+-/
+theorem m017WeakeningNaturalVariable
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {index : Fin n} {hint : Name} {addedDomain : TypeExpr n}
+    {addedSort : UniverseSort}
+    (hAddedDomain : Derives
+      (.typeFormation environment context addedDomain addedSort))
+    (hSource : Derives
+      (.typing environment context (.variable index) .naturalType)) :
+    Derives (.typing environment
+      (Context.extend context hint addedDomain)
+      (.variable (Fin.succ index)) .naturalType) := by
+  cases hSource with
+  | variable hContext hLookup _ =>
+      have hExtendedContext : Derives
+          (.contextWF environment (Context.extend context hint addedDomain)) :=
+        Derives.contextExtend hContext hAddedDomain
+      have hNaturalFormation : Derives
+          (.typeFormation environment
+            (Context.extend context hint addedDomain)
+            .naturalType (.type 0)) :=
+        Derives.naturalFormation hExtendedContext
+      exact Derives.variable hExtendedContext
+        (ContextLookup.there hLookup) (by
+          simpa [weakenType, renameType] using hNaturalFormation)
+
+/--
+M018 newest-variable case for Nat: substituting a well-typed Nat term for
+the newest Nat variable yields a derivable typing judgment.
+-/
+theorem m018SubstitutionNewestNaturalVariable
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {replacement : Expr n}
+    (hReplacement : Derives
+      (.typing environment context replacement .naturalType)) :
+    Derives (.typing environment context
+      (substituteTop (.variable 0) replacement)
+      (substituteTypeTop (weakenType .naturalType) replacement)) := by
+  simpa [substituteTop, substituteTypeTop, topSubstitution,
+    substituteExpr, substituteType, weakenType, renameType] using hReplacement
+
+/--
+M018 older-variable case for Nat: substituting for the newest variable leaves
+an older Nat variable typable at its shifted-back index.
+-/
+theorem m018SubstitutionOlderNaturalVariable
+    {n : Nat} {environment : GlobalEnv} {context : Context n}
+    {index : Fin n} {replacement : Expr n}
+    (hContext : Derives (.contextWF environment context))
+    (hLookup : ContextLookup context index .naturalType)
+    (_hReplacement : Derives
+      (.typing environment context replacement .naturalType)) :
+    Derives (.typing environment context
+      (substituteTop (.variable (Fin.succ index)) replacement)
+      (substituteTypeTop (weakenType .naturalType) replacement)) := by
+  have hNaturalFormation : Derives
+      (.typeFormation environment context .naturalType (.type 0)) :=
+    Derives.naturalFormation hContext
+  have hOlderVariable : Derives
+      (.typing environment context (.variable index) .naturalType) :=
+    Derives.variable hContext hLookup hNaturalFormation
+  simpa [substituteTop, substituteTypeTop, topSubstitution,
+    substituteExpr, substituteType, weakenType, renameType] using hOlderVariable
+
+
 end PyProof.Phase02Meta
