@@ -37,7 +37,17 @@ def motiveAt {n : Nat} (motive : TypeExpr (n + 1))
     (value : Expr n) : TypeExpr n :=
   substituteTypeTop motive value
 
-/-- Instantiate a one-variable motive while retaining one new newest variable. -/
+/-- Instantiate a motive at the predecessor in a one-binder context. -/
+def motiveAtPredecessor {n : Nat} (motive : TypeExpr (n + 1))
+    (predecessor : Expr (n + 1)) : TypeExpr (n + 1) :=
+  substituteType
+    (fun
+      | ⟨0, _⟩ => predecessor
+      | ⟨Nat.succ k, hk⟩ =>
+          Expr.variable (Fin.succ ⟨k, Nat.lt_of_succ_lt_succ hk⟩))
+    motive
+
+/-- Instantiate a one-variable motive while retaining two new context variables. -/
 def motiveAtOlder {n : Nat} (motive : TypeExpr (n + 1))
     (value : Expr (n + 2)) : TypeExpr (n + 2) :=
   substituteType
@@ -84,7 +94,7 @@ def vectorMotiveAtTail {n : Nat} (motive : TypeExpr (n + 2))
           Expr.variable
             (Fin.succ (Fin.succ (Fin.succ ⟨k,
               Nat.lt_of_succ_lt_succ
-                (Nat.lt_of_succ_lt_succ hk)⟩)))
+                (Nat.lt_of_succ_lt_succ hk)⟩))))
     motive
 
 /-- Instantiate a vector motive in the four-slot cons branch context. -/
@@ -98,7 +108,7 @@ def vectorMotiveAtCons {n : Nat} (motive : TypeExpr (n + 2))
           Expr.variable
             (Fin.succ (Fin.succ (Fin.succ (Fin.succ ⟨k,
               Nat.lt_of_succ_lt_succ
-                (Nat.lt_of_succ_lt_succ hk)⟩))))
+                (Nat.lt_of_succ_lt_succ hk)⟩)))))
     motive
 
 /-- Instantiate the three-binder identity motive at the reflexivity branch. -/
@@ -110,10 +120,10 @@ def identityMotiveAtRefl {n : Nat} (motive : TypeExpr (n + 3)) :
       | ⟨1, _⟩ => Expr.variable 0
       | ⟨2, _⟩ => Expr.variable 0
       | ⟨Nat.succ (Nat.succ (Nat.succ k)), hk⟩ =>
-          Expr.variable ⟨k,
+          Expr.variable (Fin.succ ⟨k,
             Nat.lt_of_succ_lt_succ
               (Nat.lt_of_succ_lt_succ
-                (Nat.lt_of_succ_lt_succ hk))⟩)
+                (Nat.lt_of_succ_lt_succ hk))⟩))
     motive
 
 /-- Instantiate the identity motive at endpoints and a proof. -/
