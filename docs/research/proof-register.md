@@ -225,3 +225,23 @@ The expanded axiom report shows that these new results do depend on Lean built-i
 M003/M021 remain open because integrated universe/inductive-closure admissibility and consistency are not established. M004 remains open because this is a restricted finite declaration grammar and profile binder-count checking, not yet a proof that each generated dependent eliminator is derivable and admissible in Derives for every declaration in the language. M017/M018/M002 remain In progress pending the general inductions. Independent review, ADR-PYP-003 disposition, Phase 00/01 entry-gate disposition, and maintainer acceptance remain pending.
 
 Phase 02 exact-head check note (2026-12-27): On PR #9 head `2134b18a5d359f0f6de997277b4d6604a27f9f60`, Lean 4.37.0 workflow #52088690965 passed `lake build`, the no-`sorry`/`admit` guard, and the expanded `#print axioms` report. Documentation validation #52088691099, PR audit #52088690997, and the Phase 01 formalization regression #52088690968 also passed. The detailed Phase 02 axiom inventory is in [the Phase 02 gate report](../math/phase-02/phase-report.md). These are reproducibility checks, not independent verification or discharge of the open theorem obligations.
+
+## 17. Phase 02 canonical-family and validated-environment update (2026-12-28)
+
+This entry supersedes earlier Phase 02 notes where the fixed-family checker was described as binding only the family parameter/index telescope, and where Phase 00/01 maintainer dispositions were described as outstanding entry prerequisites.
+
+The Phase 02 declaration checker now fixes the **exact canonical constructor list** for each of Empty, Unit, Nat, List, Vec, and Type-valued Identity. The checker and the six reference declarations share `initialConstructorDeclarations`, avoiding separate constructor inventories. It also enforces the chosen universe policy: Empty, Unit, and Nat remain at Type₀; List, Vec, and Identity have their one parameter at exactly the family result level. Negative regression cases reject altered constructor sets, a List parameter/result-level mismatch, and a Nat declaration placed above Type₀. The theorem `InductiveDeclaration.familySignatureCanonicalConstructors` extracts the canonical-list invariant and reports the Lean built-in dependency `propext`.
+
+The object-level rule system now includes `Judgment.environmentWF` and incremental `Derives) environment constructors. The empty environment is the base; each declaration is checked against the already validated preceding environment, with namespace freshness and declaration-specific formation/typing premises. Type parameters and term parameters require non-empty source references; assumptions require a non-empty assumption identifier; definitions require a typed value; theorem declarations require a Prop-formed proposition and a proof. The local-context base rule requires `Derives (.environmentWF environment)`, and `contextWFImpliesEnvironmentWF` proves every derivable local context is backed by a validated global environment.
+
+The context-invariant theorem reports Lean built-in dependencies `propext`, `Classical.choice`, and `Quot.sound`. It does not use a project-declared axiom. The exact Phase 02 build also passed the no-`sorry`/`admit` guard.
+
+Exact code-and-axiom-head verification on `12f4245c5e230ee7f76a2e491c7eb880e16fb788` passed:
+- Phase 02 Lean 4.37.0: [#52281388600](https://github.com/KaiArsano/Pyproof/actions/runs/52281388600) — success.
+- Phase 01 regression: [#52281388443](https://github.com/KaiArsano/Pyproof/actions/runs/52281388443) — success.
+- Documentation validation: [#52281388465](https://github.com/KaiArsano/Pyproof/actions/runs/52281388465) — success.
+- PR audit: [#52281388452](https://github.com/KaiArsano/Pyproof/actions/runs/52281388452) — success.
+
+The Project Maintainer confirmed on 2026-12-28 that Phase 00 and Phase 01 are complete and maintainer-reviewed. That entry prerequisite is treated as satisfied; the older repository status labels are synchronization work and not a Phase 02 entry blocker. This does not decide ADR-PYP-003, independently verify Phase 02, or accept Phase 02.
+
+USDT-M002, M003, M004, M017, M018, and M021 remain In progress. In particular, the complete weakening/substitution inductions, integrated universe/inductive-closure admissibility and consistency, and generated-eliminator typing are not established by these bounded additions.
