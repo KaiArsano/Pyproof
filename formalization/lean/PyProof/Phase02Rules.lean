@@ -453,7 +453,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         (listMotiveAtCons motive
           (.listCons
             (weakenType (weakenType (weakenType element)))
-            (.variable 2) (.variable 1))) →
+            (.variable 2) (.variable 1)))) →
       Derives (.typing environment context value (.listType element)) →
       Derives (.typing environment context
         (.listElim element motive nilCase consCase value)
