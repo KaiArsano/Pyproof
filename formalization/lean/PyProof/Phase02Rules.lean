@@ -53,7 +53,7 @@ def sigmaEliminateTerm {n : Nat} (branch : Expr (n + 2))
 /-- Result motive of the derived dependent Sigma eliminator. -/
 def sigmaEliminateType {n : Nat} (motive : TypeExpr (n + 1))
     (pair : Expr n) : TypeExpr n :=
-  motiveAt motive
+  substituteTypeTop motive
     (.pair (.firstProjection pair) (.secondProjection pair))
 
 /-- Instantiate a one-variable motive in the current context. -/
