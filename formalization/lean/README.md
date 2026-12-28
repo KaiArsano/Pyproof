@@ -78,14 +78,14 @@ Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProo
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-**CI-verified full repository snapshot:** 7cfa7611fef5280f680ed8341f0b96c18e4aa67e.
+**CI-verified full repository snapshot:** 0696952a0ba1f0f3294da2305545d97a2e364365.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52277429840](https://github.com/KaiArsano/Pyproof/actions/runs/52277429840) | Success |
-| Phase 01 regression | [#52277429791](https://github.com/KaiArsano/Pyproof/actions/runs/52277429791) | Success |
-| Documentation validation | [#52277429741](https://github.com/KaiArsano/Pyproof/actions/runs/52277429741) | Success |
-| PR audit | [#52277429766](https://github.com/KaiArsano/Pyproof/actions/runs/52277429766) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52277807586](https://github.com/KaiArsano/Pyproof/actions/runs/52277807586) | Success |
+| Phase 01 regression | [#52277807418](https://github.com/KaiArsano/Pyproof/actions/runs/52277807418) | Success |
+| Documentation validation | [#52277807434](https://github.com/KaiArsano/Pyproof/actions/runs/52277807434) | Success |
+| PR audit | [#52277807483](https://github.com/KaiArsano/Pyproof/actions/runs/52277807483) | Success |
 
 The Phase 02 workflow verifies the pinned Lean 4.37.0 toolchain, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the full axiom-dependency report.
 
