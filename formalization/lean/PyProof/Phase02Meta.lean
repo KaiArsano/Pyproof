@@ -29,11 +29,13 @@ theorem typeUniverseNotInOrBelow
     (hFormation :
       Derives (.typeFormation environment context
         (.sort (.type universeLevel)) (.type lower))) : False := by
-  induction hFormation generalizing lower with
+  cases hFormation with
   | typeFormation =>
       omega
-  | typeCumulativity hCumulative _ ih =>
-      exact ih (Nat.le_trans hCumulative hLower)
+  | typeCumulativity hCumulative hPrevious =>
+      exact typeUniverseNotInOrBelow
+        (Nat.le_trans hCumulative hLower) hPrevious
+termination_by hFormation
 
 /-- The object-level derivation rules cannot derive Typeᵢ : Typeᵢ. -/
 theorem noTypeSelfFormation
