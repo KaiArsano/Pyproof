@@ -654,9 +654,7 @@ structure EliminatorProfile where
 /-- The generic dependent motive binds all indices followed by the scrutinee. -/
 def InductiveDeclaration.eliminatorProfile
     (declaration : InductiveDeclaration) : EliminatorProfile :=
-  { motiveBinderCount :=
-      if declaration.constructors.isEmpty then 0
-      else declaration.indexTypes.length + 1
+  { motiveBinderCount := declaration.indexTypes.length + 1
     , branchBinderCounts :=
       declaration.constructors.map ConstructorDeclaration.branchBinderCount }
 
@@ -670,9 +668,7 @@ def InductiveDeclaration.profileIsAdmissible
   profile.branchBinderCounts =
       declaration.constructors.map
         ConstructorDeclaration.branchBinderCount &&
-  profile.motiveBinderCount =
-    (if declaration.constructors.isEmpty then 0
-     else declaration.indexTypes.length + 1)
+  profile.motiveBinderCount = declaration.indexTypes.length + 1
 
 /-- The recursor-profile checker enforces motive and every branch binder arity. -/
 theorem eliminatorProfileIsAdmissibleSound
@@ -684,9 +680,7 @@ theorem eliminatorProfileIsAdmissibleSound
     profile.branchBinderCounts =
         declaration.constructors.map
           ConstructorDeclaration.branchBinderCount ∧
-    profile.motiveBinderCount =
-      (if declaration.constructors.isEmpty then 0
-       else declaration.indexTypes.length + 1) := by
+    profile.motiveBinderCount = declaration.indexTypes.length + 1 := by
   unfold InductiveDeclaration.profileIsAdmissible at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   rcases h with ⟨⟨hBranches, hArity⟩, hMotive⟩
@@ -729,6 +723,17 @@ def initialDeclaration : InitialFamily → InductiveDeclaration
         constructors :=
           [ mkConstructor "refl" [] [.parameter 0]
               [.field 0, .field 0] 1 ] }
+
+/-- Even a nullary family such as Empty has a motive binder for its scrutinee. -/
+theorem initialMotiveBinderCounts (family : InitialFamily) :
+    (initialDeclaration family).eliminatorProfile.motiveBinderCount =
+      (initialDeclaration family).indexTypes.length + 1 := by
+  cases family <;> rfl
+
+/-- The Type-valued Empty recursor motive binds its scrutinee. -/
+theorem emptyEliminatorMotiveHasScrutineeBinder :
+    (initialDeclaration .empty).eliminatorProfile.motiveBinderCount = 1 := by
+  rfl
 
 /-- Every initial declaration passes the generic telescope/positivity checker. -/
 theorem initialDeclarationsAdmissible (family : InitialFamily) :
