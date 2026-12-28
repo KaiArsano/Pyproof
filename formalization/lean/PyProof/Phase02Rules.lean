@@ -181,7 +181,6 @@ def identityMotiveContext {n : Nat} (context : Context n)
       (weakenType (weakenType carrier))
       (Expr.variable 1) (Expr.variable 0))
 
-/-- Context for a Nat successor branch: predecessor, then induction hypothesis. -/
 /-- Context used by propositional equality elimination (left, right, proof). -/
 def propositionalEqualityMotiveContext {n : Nat} (context : Context n)
     (carrier : TypeExpr n) : Context (n + 3) :=
@@ -194,6 +193,7 @@ def propositionalEqualityMotiveContext {n : Nat} (context : Context n)
       (weakenType (weakenType carrier))
       (.variable 1) (.variable 0))
 
+/-- Context for a Nat successor branch: predecessor, then induction hypothesis. -/
 def natStepContext {n : Nat} (context : Context n)
     (motive : TypeExpr (n + 1)) : Context (n + 2) :=
   Context.extend
@@ -778,10 +778,12 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         motive .prop) →
       Derives (.typing environment
         (Context.extend context "left-proof" left) leftCase
-        (motiveAt (weakenType motive) (.disjunctionLeft (weakenType right) (.variable 0)))) →
+        (motiveAt (weakenType motive)
+          (.disjunctionLeft (weakenType right) (.variable 0))) →
       Derives (.typing environment
         (Context.extend context "right-proof" right) rightCase
-        (motiveAt (weakenType motive) (.disjunctionRight (weakenType left) (.variable 0)))) →
+        (motiveAt (weakenType motive)
+          (.disjunctionRight (weakenType left) (.variable 0))) →
       Derives (.typing environment context proof (.disjunction left right)) →
       Derives (.typing environment context
         (.disjunctionElim motive leftCase rightCase proof) (motiveAt motive proof))
