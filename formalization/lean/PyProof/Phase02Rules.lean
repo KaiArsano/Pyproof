@@ -738,6 +738,26 @@ inductive Computation : {n : Nat} → Expr n → Expr n → Prop where
   | booleanFalseIota {n : Nat} {yesBranch noBranch : Expr n} :
       Computation (.conditional .falseLiteral yesBranch noBranch) noBranch
 
+  -- Propositional eliminator reductions. Existential elimination is reduced
+  -- through its derived Sigma eliminator and the existing beta/projection rules.
+  | truthIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {truthCase : Expr n} :
+      Computation (.truthElim motive truthCase .truthIntro) truthCase
+  | disjunctionLeftIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {leftCase rightCase : Expr (n + 1)} {rightType : TypeExpr n}
+      {proof : Expr n} :
+      Computation
+        (.disjunctionElim motive leftCase rightCase
+          (.disjunctionLeft rightType proof))
+        (substituteTop leftCase proof)
+  | disjunctionRightIota {n : Nat} {motive : TypeExpr (n + 1)}
+      {leftCase rightCase : Expr (n + 1)} {leftType : TypeExpr n}
+      {proof : Expr n} :
+      Computation
+        (.disjunctionElim motive leftCase rightCase
+          (.disjunctionRight leftType proof))
+        (substituteTop rightCase proof)
+
 
   /-! ## Phase 03 — proposition formation and higher-order logic -/
 
