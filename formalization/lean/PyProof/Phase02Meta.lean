@@ -801,6 +801,54 @@ def initialDeclaration : InitialFamily → InductiveDeclaration
               [.field 0, .field 0] 1 ]
         allowEmptyConstructors := false }
 
+/--
+Universe-polymorphic initial declarations. List, Vec, and the Type-valued
+identity family carry their element/carrier parameter at the requested Type
+level and return a family in that same Type level. Empty, Unit and Nat retain
+their fixed Type₀ declarations.
+-/
+def initialDeclarationAtLevel (level : Nat) : InitialFamily → InductiveDeclaration
+  | .empty => initialDeclaration .empty
+  | .unit => initialDeclaration .unit
+  | .natural => initialDeclaration .natural
+  | .list =>
+      { parameterCount := 1, parameterLevels := [level], resultLevel := level
+        indexTypes := []
+        constructors :=
+          [ mkConstructor "nil" [] [] [] 0
+          , mkConstructor "cons" []
+              [.parameter 0, .recursive [0] []] [] 3 ]
+        allowEmptyConstructors := false }
+  | .vector =>
+      { parameterCount := 1, parameterLevels := [level], resultLevel := level
+        indexTypes := [.natural]
+        constructors :=
+          [ mkConstructor "nil" [] [] [.zero] 0
+          , mkConstructor "cons" [.natural]
+              [.parameter 0, .recursive [0] [.localIndex 0]]
+              [.successor (.localIndex 0)] 4 ]
+        allowEmptyConstructors := false }
+  | .identity =>
+      { parameterCount := 1, parameterLevels := [level], resultLevel := level
+        indexTypes := [.parameter 0, .parameter 0]
+        constructors :=
+          [ mkConstructor "refl" [] [.parameter 0]
+              [.field 0, .field 0] 1 ]
+        allowEmptyConstructors := false }
+
+/-- The initial declarations are admissible at every supported Type level. -/
+theorem levelPolymorphicInitialDeclarationsAdmissible
+    (level : Nat) (family : InitialFamily) :
+    (initialDeclarationAtLevel level family).isAdmissible = true := by
+  cases family <;> decide
+
+/-- Their generated binder-count profiles remain admissible at every level. -/
+theorem levelPolymorphicInitialProfilesAdmissible
+    (level : Nat) (family : InitialFamily) :
+    (initialDeclarationAtLevel level family).profileIsAdmissible
+      (initialDeclarationAtLevel level family).eliminatorProfile = true := by
+  cases family <;> decide
+
 /-- Even a nullary family such as Empty has a motive binder for its scrutinee. -/
 theorem initialMotiveBinderCounts (family : InitialFamily) :
     (initialDeclaration family).eliminatorProfile.motiveBinderCount =
@@ -882,6 +930,16 @@ def invalidBranchBinderCount : InductiveDeclaration :=
     constructors := [mkConstructor "unit" [] [] [] 1]
     allowEmptyConstructors := false }
 
+/-- Parameter telescope length must equal the declared parameter arity. -/
+def invalidParameterTelescopeArity : InductiveDeclaration :=
+  { parameterCount := 1, parameterLevels := [], resultLevel := 0
+    indexTypes := [], constructors := [], allowEmptyConstructors := true }
+
+/-- A parameter universe may not exceed its family result universe. -/
+def invalidParameterUniverseBound : InductiveDeclaration :=
+  { parameterCount := 1, parameterLevels := [2], resultLevel := 1
+    indexTypes := [], constructors := [], allowEmptyConstructors := true }
+
 /-- The checker rejects every malformed declaration in the negative suite. -/
 theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidUnpermittedEmptyDeclaration.isAdmissible = false ∧
@@ -889,7 +947,9 @@ theorem restrictedDeclarationCheckerRejectsMalformedExamples :
     invalidNonuniformRecursiveParameter.isAdmissible = false ∧
     invalidRecursiveIndexType.isAdmissible = false ∧
     invalidNegativeRecursiveField.isAdmissible = false ∧
-    invalidBranchBinderCount.isAdmissible = false := by
+    invalidBranchBinderCount.isAdmissible = false ∧
+    invalidParameterTelescopeArity.isAdmissible = false ∧
+    invalidParameterUniverseBound.isAdmissible = false := by
   decide
 
 /-! ## Soundness of the structural positivity decision procedure -/
