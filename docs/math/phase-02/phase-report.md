@@ -149,19 +149,17 @@ This provides substantial bounded M004 evidence for the six fixed initial famili
 
 ### 5.4 Exact-head verification and axiom dependencies
 
-**CI-verified full repository snapshot:** 7cfa7611fef5280f680ed8341f0b96c18e4aa67e.
-**Phase02Meta source and axiom inventory are included in this snapshot.**
+**CI-verified full repository snapshot:** 0696952a0ba1f0f3294da2305545d97a2e364365.
+**The Phase 02 source, axiom inventory, and governing documents are included in this snapshot.**
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52277429840](https://github.com/KaiArsano/Pyproof/actions/runs/52277429840) | **Success** |
-| Phase 01 structural formalization regression | [#52277429791](https://github.com/KaiArsano/Pyproof/actions/runs/52277429791) | **Success** |
-| Controlled documentation validation | [#52277429741](https://github.com/KaiArsano/Pyproof/actions/runs/52277429741) | **Success** |
-| PR inventory and evidence audit | [#52277429766](https://github.com/KaiArsano/Pyproof/actions/runs/52277429766) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52277807586](https://github.com/KaiArsano/Pyproof/actions/runs/52277807586) | **Success** |
+| Phase 01 structural formalization regression | [#52277807418](https://github.com/KaiArsano/Pyproof/actions/runs/52277807418) | **Success** |
+| Controlled documentation validation | [#52277807434](https://github.com/KaiArsano/Pyproof/actions/runs/52277807434) | **Success** |
+| PR inventory and evidence audit | [#52277807483](https://github.com/KaiArsano/Pyproof/actions/runs/52277807483) | **Success** |
 
 The Phase 02 workflow checked the pinned Lean 4.37.0 toolchain, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules and Phase02Meta, and emitted the axiom-dependency inventory in formalization/lean/PyProof.lean.
-
-The relevant new theorem dependencies reported by Lean include:
 
 | Theorem(s) | Lean-reported dependencies |
 |---|---|
@@ -176,9 +174,9 @@ The relevant new theorem dependencies reported by Lean include:
 | noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Empty motive-arity theorems, Nat/List/Vec decrease results | No Lean axiom dependencies |
 | typeCumulativeTransitive | propext, Classical.choice |
 
-These dependencies are Lean built-ins. The repository adds no project-declared axiom or unfinished-proof placeholder in this formalization. The full declaration inventory is in formalization/lean/PyProof.lean and the exact workflow log. A successful Lean build validates these declarations under Lean 4.37.0; it does not establish the soundness or consistency of the complete USDT calculus.
+These are Lean built-in dependencies. No project-declared axiom or unfinished-proof placeholder is added by the Phase 02 formalization. A successful Lean build validates the named declarations under Lean 4.37.0; it does not establish soundness or consistency of the complete USDT calculus.
 
-The four runs verify the stated source/repository snapshot only. They are not an independent mathematical review, a maintainer approval, or a Phase 02 acceptance decision.
+The four checks verify the stated repository snapshot. They are reproducibility, regression, documentation, and repository-audit evidence—not an independent mathematical review, maintainer approval, or Phase 02 acceptance decision.
 
 ## 6. Dependencies, assumptions, and exclusions
 
@@ -212,7 +210,7 @@ Until those conditions are met, this specification and Lean artifact are provisi
 - Baseline: `360c2cfc1eb1c6a93c38cf144d05645afcc09219`.
 - Branch: `research/phase02-dependent-foundation-2026-12`.
 - Formalization: `formalization/lean/PyProof/DependentCore.lean`, `formalization/lean/PyProof/Phase02Rules.lean`, and `formalization/lean/PyProof/Phase02Meta.lean`.
-- CI-verified full PR/repository snapshot: `7cfa7611fef5280f680ed8341f0b96c18e4aa67e`; exact-head checks are listed in Section 5.4.
+- CI-verified full PR/repository snapshot: `0696952a0ba1f0f3294da2305545d97a2e364365`; exact-head checks are listed in Section 5.4.
 - Specification: `docs/math/phase-02/dependent-core.md`.
 - Decision proposal: `docs/decisions/ADR-PYP-003-universe-hierarchy.md`.
 - Work tracker: `docs/plans/phase-02-todo.md`.
