@@ -169,6 +169,18 @@ def identityMotiveAt {n : Nat} (motive : TypeExpr (n + 3))
                 (Nat.lt_of_succ_lt_succ hk))⟩)
     motive
 
+/-- Instantiate a disjunction motive in the left-injection branch context. -/
+def disjunctionLeftBranchMotive {n : Nat} (motive : TypeExpr (n + 1))
+    (right : TypeExpr n) : TypeExpr (n + 1) :=
+  motiveAt (weakenType motive)
+    (Expr.disjunctionLeft (weakenType right) (Expr.variable 0))
+
+/-- Instantiate a disjunction motive in the right-injection branch context. -/
+def disjunctionRightBranchMotive {n : Nat} (motive : TypeExpr (n + 1))
+    (left : TypeExpr n) : TypeExpr (n + 1) :=
+  motiveAt (weakenType motive)
+    (Expr.disjunctionRight (weakenType left) (Expr.variable 0))
+
 /-- Context in which the J motive is checked: x, y, then p : Id x y. -/
 def identityMotiveContext {n : Nat} (context : Context n)
     (carrier : TypeExpr n) : Context (n + 3) :=
@@ -778,12 +790,10 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         motive .prop) →
       Derives (.typing environment
         (Context.extend context "left-proof" left) leftCase
-        (motiveAt (weakenType motive)
-          (Expr.disjunctionLeft (weakenType right) (Expr.variable 0))) →
+        (disjunctionLeftBranchMotive motive right)) →
       Derives (.typing environment
         (Context.extend context "right-proof" right) rightCase
-        (motiveAt (weakenType motive)
-          (Expr.disjunctionRight (weakenType left) (Expr.variable 0))) →
+        (disjunctionRightBranchMotive motive left)) →
       Derives (.typing environment context proof (.disjunction left right)) →
       Derives (.typing environment context
         (.disjunctionElim motive leftCase rightCase proof) (motiveAt motive proof))
@@ -881,7 +891,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
         (Context.extend
           (Context.extend context "exists-witness" domain)
           "exists-proof" body)
-        branch (sigmaMotiveAtPair motive (.variable 1) (.variable 0))) →
+        branch (sigmaMotiveAtPair motive (Expr.variable 1) (Expr.variable 0))) →
       Derives (.typing environment context package (.existential domain body)) →
       Derives (.typing environment context (sigmaEliminateTerm branch package)
         (sigmaEliminateType motive package))
