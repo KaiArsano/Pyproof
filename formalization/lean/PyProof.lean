@@ -62,6 +62,7 @@ import PyProof.Phase02Meta
 #print axioms PyProof.Phase02Meta.constructorDeclarationIsAdmissibleSound
 #print axioms PyProof.Phase02Meta.inductiveDeclarationIsAdmissibleSound
 #print axioms PyProof.Phase02Meta.InductiveDeclaration.familySignatureCanonicalConstructors
+#print axioms PyProof.Phase02Rules.contextWFImpliesEnvironmentWF
 #print axioms PyProof.Phase02Meta.eliminatorProfileIsAdmissibleSound
 #print axioms PyProof.Phase02Meta.topSubstitutionNewest
 #print axioms PyProof.Phase02Meta.topSubstitutionOlder
