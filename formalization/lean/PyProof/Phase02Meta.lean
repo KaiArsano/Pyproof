@@ -523,6 +523,17 @@ inductive AdmissibleFieldTelescope (parameterCount : Nat)
       AdmissibleFieldTelescope parameterCount familyIndexTypes localIndexTypes
         (field :: rest) priorFields
 
+/-- Fields are checked left-to-right, so later fields cannot occur in earlier types. -/
+def fieldsAreAdmissible
+    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType) :
+    List FieldType → List FieldType → Bool
+  | [], _ => true
+  | field :: rest, priorFields =>
+      field.isAdmissible parameterCount familyIndexTypes
+        localIndexTypes priorFields &&
+      fieldsAreAdmissible parameterCount familyIndexTypes localIndexTypes
+        rest (priorFields ++ [field])
+
 /-- The executable field-telescope checker is sound. -/
 theorem fieldsAreAdmissibleSound
     (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType)
@@ -539,17 +550,6 @@ theorem fieldsAreAdmissibleSound
         (fieldTypeIsAdmissibleSound parameterCount familyIndexTypes
           localIndexTypes priorFields field h.1)
         (ih (priorFields ++ [field]) h.2)
-
-/-- Fields are checked left-to-right, so later fields cannot occur in earlier types. -/
-def fieldsAreAdmissible
-    (parameterCount : Nat) (familyIndexTypes localIndexTypes : List IndexType) :
-    List FieldType → List FieldType → Bool
-  | [], _ => true
-  | field :: rest, priorFields =>
-      field.isAdmissible parameterCount familyIndexTypes
-        localIndexTypes priorFields &&
-      fieldsAreAdmissible parameterCount familyIndexTypes localIndexTypes
-        rest (priorFields ++ [field])
 
 /-- A generic constructor signature in the restricted Phase 02 declaration language. -/
 structure ConstructorDeclaration where
