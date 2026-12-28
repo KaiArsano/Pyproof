@@ -1,6 +1,7 @@
 import PyProof.CoreSyntax
 import PyProof.DependentCore
 import PyProof.Phase02Rules
+import PyProof.Phase02Meta
 
 #print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
 #print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
@@ -44,3 +45,12 @@ import PyProof.Phase02Rules
 #print axioms PyProof.DependentCore.weakenVariable
 #print axioms PyProof.DependentCore.substituteNewestVariable
 #print axioms PyProof.DependentCore.substituteOlderVariable
+
+#print axioms PyProof.Phase02Meta.noTypeSelfFormation
+#print axioms PyProof.Phase02Meta.noPropSelfFormation
+#print axioms PyProof.Phase02Meta.typeCumulativeTransitive
+#print axioms PyProof.Phase02Meta.initialFamiliesStrictlyPositive
+#print axioms PyProof.Phase02Meta.initialFamilyAdmissibilityDecidable
+#print axioms PyProof.Phase02Meta.natPredecessorStrictlySmaller
+#print axioms PyProof.Phase02Meta.listTailStrictlySmaller
+#print axioms PyProof.Phase02Meta.vectorPredecessorIndexStrictlySmaller
