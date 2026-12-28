@@ -314,10 +314,28 @@ def FieldType.recursiveCount : FieldType → Nat
   | .list element => element.recursiveCount
   | .vector element => element.recursiveCount
 
-/-- A parameter index type must refer to a declared family type parameter. -/
+/-- Proof-relevant well-formedness of an index type. -/
+inductive WellFormedIndexType (parameterCount : Nat) : IndexType → Prop where
+  | natural : WellFormedIndexType parameterCount .natural
+  | parameter {index : Nat} :
+      index < parameterCount →
+      WellFormedIndexType parameterCount (.parameter index)
+
+/-- The executable index-type check. -/
 def IndexType.isWellFormed (parameterCount : Nat) : IndexType → Bool
   | .natural => true
   | .parameter index => decide (index < parameterCount)
+
+/-- The executable index-type check is sound. -/
+theorem IndexType.isWellFormedSound
+    (parameterCount : Nat) (indexType : IndexType)
+    (h : indexType.isWellFormed parameterCount = true) :
+    WellFormedIndexType parameterCount indexType := by
+  cases indexType with
+  | natural => exact .natural
+  | parameter index =>
+      simp only [IndexType.isWellFormed, decide_eq_true_eq] at h
+      exact .parameter h
 
 /-- Values of parameter and natural fields may be used as family indices. -/
 def FieldType.indexValueType : FieldType → Option IndexType
@@ -593,6 +611,7 @@ structure InductiveDeclaration where
   parameterCount : Nat
   indexTypes : List IndexType
   constructors : List ConstructorDeclaration
+  allowEmptyConstructors : Bool
   deriving DecidableEq, Repr
 
 /--
@@ -604,6 +623,8 @@ are permitted for Type-valued Empty.
 def InductiveDeclaration.isAdmissible
     (declaration : InductiveDeclaration) : Bool :=
   declaration.indexTypes.all (IndexType.isWellFormed declaration.parameterCount) &&
+  (declaration.allowEmptyConstructors || !declaration.constructors.isEmpty) &&
+  decide ((declaration.constructors.map ConstructorDeclaration.name).Nodup) &&
   (declaration.constructors.all
     (ConstructorDeclaration.isAdmissible
       declaration.parameterCount declaration.indexTypes))
@@ -630,20 +651,26 @@ theorem inductiveDeclarationIsAdmissibleSound
     (declaration : InductiveDeclaration)
     (h : declaration.isAdmissible = true) :
     (∀ index, index ∈ declaration.indexTypes →
-      IndexType.isWellFormed declaration.parameterCount index = true) ∧
+      WellFormedIndexType declaration.parameterCount index) ∧
+    (declaration.allowEmptyConstructors = true ∨
+      declaration.constructors ≠ []) ∧
+    (declaration.constructors.map ConstructorDeclaration.name).Nodup ∧
     (∀ constructor, constructor ∈ declaration.constructors →
       constructor.isAdmissible declaration.parameterCount
         declaration.indexTypes = true) := by
   unfold InductiveDeclaration.isAdmissible at h
-  simp only [Bool.and_eq_true] at h
-  exact
-    ⟨listAllTrueForall
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  refine ⟨?_, ?_, h.2.1, h.2.2.1, ?_⟩
+  · intro index hmem
+    exact IndexType.isWellFormedSound declaration.parameterCount index
+      (listAllTrueForall
         (IndexType.isWellFormed declaration.parameterCount)
-        declaration.indexTypes h.1,
-      listAllTrueForall
-        (ConstructorDeclaration.isAdmissible
-          declaration.parameterCount declaration.indexTypes)
-        declaration.constructors h.2⟩
+        declaration.indexTypes h.1 index hmem)
+  · exact h.2.1
+  · exact listAllTrueForall
+      (ConstructorDeclaration.isAdmissible
+        declaration.parameterCount declaration.indexTypes)
+      declaration.constructors h.2.2.2
 
 /-- A derived profile for the motive and constructor branches of a recursor. -/
 structure EliminatorProfile where
@@ -695,34 +722,40 @@ def mkConstructor (name : Name) (localIndexTypes : List IndexType)
 
 def initialDeclaration : InitialFamily → InductiveDeclaration
   | .empty =>
-      { parameterCount := 0, indexTypes := [], constructors := [] }
+      { parameterCount := 0, indexTypes := [], constructors := []
+        allowEmptyConstructors := true }
   | .unit =>
       { parameterCount := 0, indexTypes := []
-        constructors := [mkConstructor "unit" [] [] [] 0] }
+        constructors := [mkConstructor "unit" [] [] [] 0]
+        allowEmptyConstructors := false }
   | .natural =>
       { parameterCount := 0, indexTypes := []
         constructors :=
           [ mkConstructor "zero" [] [] [] 0
-          , mkConstructor "successor" [] [.recursive [] []] [] 2 ] }
+          , mkConstructor "successor" [] [.recursive [] []] [] 2 ]
+        allowEmptyConstructors := false }
   | .list =>
       { parameterCount := 1, indexTypes := []
         constructors :=
           [ mkConstructor "nil" [] [] [] 0
           , mkConstructor "cons" []
-              [.parameter 0, .recursive [0] []] [] 3 ] }
+              [.parameter 0, .recursive [0] []] [] 3 ]
+        allowEmptyConstructors := false }
   | .vector =>
       { parameterCount := 1, indexTypes := [.natural]
         constructors :=
           [ mkConstructor "nil" [] [] [.zero] 0
           , mkConstructor "cons" [.natural]
               [.parameter 0, .recursive [0] [.localIndex 0]]
-              [.successor (.localIndex 0)] 4 ] }
+              [.successor (.localIndex 0)] 4 ]
+        allowEmptyConstructors := false }
   | .identity =>
       { parameterCount := 1
         indexTypes := [.parameter 0, .parameter 0]
         constructors :=
           [ mkConstructor "refl" [] [.parameter 0]
-              [.field 0, .field 0] 1 ] }
+              [.field 0, .field 0] 1 ]
+        allowEmptyConstructors := false }
 
 /-- Even a nullary family such as Empty has a motive binder for its scrutinee. -/
 theorem initialMotiveBinderCounts (family : InitialFamily) :
