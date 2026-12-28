@@ -78,14 +78,14 @@ Lean 4.37.0 is a research checker for these artifacts only. It is not the PyProo
 
 ## Phase 02 exact-head verification and axiom dependencies (2026-12-28)
 
-**CI-verified full repository snapshot:** 0696952a0ba1f0f3294da2305545d97a2e364365.
+**CI-verified full repository snapshot:** 78a77eb546be5fbee7ec659cea08a97e36b3a05f.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52277807586](https://github.com/KaiArsano/Pyproof/actions/runs/52277807586) | Success |
-| Phase 01 regression | [#52277807418](https://github.com/KaiArsano/Pyproof/actions/runs/52277807418) | Success |
-| Documentation validation | [#52277807434](https://github.com/KaiArsano/Pyproof/actions/runs/52277807434) | Success |
-| PR audit | [#52277807483](https://github.com/KaiArsano/Pyproof/actions/runs/52277807483) | Success |
+| Phase 02 Lean 4.37.0 formalization | [#52278085981](https://github.com/KaiArsano/Pyproof/actions/runs/52278085981) | Success |
+| Phase 01 regression | [#52278085921](https://github.com/KaiArsano/Pyproof/actions/runs/52278085921) | Success |
+| Documentation validation | [#52278085884](https://github.com/KaiArsano/Pyproof/actions/runs/52278085884) | Success |
+| PR audit | [#52278085971](https://github.com/KaiArsano/Pyproof/actions/runs/52278085971) | Success |
 
 The Phase 02 workflow verifies the pinned Lean 4.37.0 toolchain, rejects unfinished proof placeholders, builds CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emits the full axiom-dependency report.
 
@@ -102,4 +102,4 @@ The Phase 02 workflow verifies the pinned Lean 4.37.0 toolchain, rejects unfinis
 | noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Empty motive-arity results and Nat/List/Vec decrease | No Lean axiom dependencies |
 | typeCumulativeTransitive | propext, Classical.choice |
 
-These are Lean built-in axiom dependencies. No project-declared axiom or unfinished proof placeholder is introduced. A successful build checks the named declarations under Lean 4.37.0; it does not prove full USDT calculus soundness/consistency or phase acceptance. The exact per-theorem output is in formalization/lean/PyProof.lean and the linked Phase 02 workflow log.
+These are Lean built-in axiom dependencies. No project-declared axiom or unfinished proof placeholder is introduced. A successful build checks the named declarations under Lean 4.37.0; it does not prove full USDT calculus soundness/consistency or phase acceptance.
