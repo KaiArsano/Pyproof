@@ -497,7 +497,7 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context value (.vectorType element length)) →
       Derives (.typing environment context
         (.vectorElim element motive nilCase consCase value)
-        (vectorMotiveAt motive length value)))
+        (vectorMotiveAt motive length value))
 
   -- Boolean and integer primitives from the shared Phase 01 syntax.
   | trueIntroduction {n : Nat} {environment : GlobalEnv} {context : Context n} :
