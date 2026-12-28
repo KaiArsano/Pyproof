@@ -85,12 +85,12 @@ The distinction in this table is deliberate: “specified” means a candidate r
 
 | Theorem ID | Required result | Current submission evidence | Current status |
 |---|---|---|---|
-| USDT-M002 | Context and substitution properties for typing judgments | Candidate rules and syntax functions only; no general derivation preservation | In progress |
-| USDT-M003 | Universe hierarchy consistency/admissibility | Candidate hierarchy and bounded sort algebra only | In progress |
-| USDT-M004 | Inductive positivity, formation and admissibility | Restricted positivity certificates only | In progress |
-| USDT-M017 | Weakening | Syntax-level variable weakening equation only | In progress |
-| USDT-M018 | Substitution preservation | Syntax-level newest/older variable equations only | In progress |
-| USDT-M021 | Universe formation, cumulativity, impredicativity and inductive closure admissibility | Candidate rule inventory and bounded sort algebra only | In progress |
+| USDT-M002 | Context and substitution properties for typing judgments | Derives now defines the object-level judgments; general derivation preservation remains unproved | In progress |
+| USDT-M003 | Universe hierarchy consistency/admissibility | Strict sort-growth and no-self-formation results are proved; integrated calculus consistency/admissibility remains open | In progress |
+| USDT-M004 | Inductive positivity, formation and admissibility | Finite initial-family constructor-field certificates are proved; general declaration and eliminator admissibility remain open | In progress |
+| USDT-M017 | Weakening | Derives is available; no derivation-preserving type-formation/typing weakening theorem is proved | In progress |
+| USDT-M018 | Substitution preservation | Derives is available; no derivation-preserving type-formation/typing substitution theorem is proved | In progress |
+| USDT-M021 | Universe formation, cumulativity, impredicativity and inductive closure admissibility | Sort formation and local closure policies are encoded; full integrated universe and inductive-closure admissibility remains open | In progress |
 
 None of these rows is promoted to Mechanized metatheory by this submission. The exact requirements and dependencies remain in [Proof Register](../../research/proof-register.md).
 
