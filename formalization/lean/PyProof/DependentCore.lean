@@ -28,6 +28,9 @@ inductive SortFormation : UniverseSort → UniverseSort → Prop where
   | prop : SortFormation .prop (.type 0)
   | type (level : Nat) :
       SortFormation (.type level) (.type (Nat.succ level))
+  | typeCumulative {lower upper : Nat} :
+      lower < upper →
+      SortFormation (.type lower) (.type upper)
 
 /-- The rank used only in predicative Π-closure. Prop has rank zero. -/
 def sortRank : UniverseSort → Nat
