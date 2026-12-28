@@ -18,17 +18,17 @@ open PyProof.Phase02Rules
 /-! ## Universe stratification and cumulative-sort algebra -/
 
 /--
-A Type universe is never an inhabitant of itself or of any lower Type
-universe. This is proved by induction over the object-level formation
+A Type universeLevel is never an inhabitant of itself or of any lower Type
+universeLevel. This is proved by induction over the object-level formation
 derivation, including the cumulativity rule.
 -/
 theorem typeUniverseNotInOrBelow
     {n : Nat} {environment : GlobalEnv} {context : Context n}
-    {universe lower : Nat}
-    (hLower : lower ≤ universe)
+    {universeLevel lower : Nat}
+    (hLower : lower ≤ universeLevel)
     (hFormation :
       Derives (.typeFormation environment context
-        (.sort (.type universe)) (.type lower))) : False := by
+        (.sort (.type universeLevel)) (.type lower))) : False := by
   induction hFormation generalizing lower with
   | typeFormation =>
       omega
@@ -82,7 +82,7 @@ theorem sigmaClosurePolicy (domain codomain : UniverseSort) :
       | _, _ => none := by
   cases domain <;> cases codomain <;> rfl
 
-/-- Identity remains in the universe of a Type-valued carrier. -/
+/-- Identity remains in the universeLevel of a Type-valued carrier. -/
 theorem identityClosurePolicy (level : Nat) :
     identityResultSort (.type level) = some (.type level) := rfl
 
