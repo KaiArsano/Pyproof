@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE02-REPORT-001 |
-| Version | 0.4.1 |
+| Version | 0.4.2 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-28 |
@@ -158,7 +158,6 @@ This provides substantial bounded M004 evidence for the six fixed initial famili
 | Controlled documentation validation | [#52281388465](https://github.com/KaiArsano/Pyproof/actions/runs/52281388465) | **Success** |
 | PR inventory and evidence audit | [#52281388452](https://github.com/KaiArsano/Pyproof/actions/runs/52281388452) | **Success** |
 
-A subsequent documentation-only synchronization is being run against the final PR head; this snapshot records the verified code and axiom inventory.
 
 The Phase 02 workflow checked the pinned Lean 4.37.0 toolchain, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules and Phase02Meta, and emitted the axiom-dependency inventory in formalization/lean/PyProof.lean.
 
@@ -228,3 +227,4 @@ Until those conditions are met, this specification and Lean artifact are provisi
 | 0.3.1 | 2026-12-28 | Corrected traceability: separated proof-bearing module/audit revisions from the full exact PR head |
 | 0.4.0 | 2026-12-28 | Recorded the fixed family-tag signatures, parameter/result universe checks, all-level initial family results, negative tests, generalized variable-rule cases, and their exact claim boundaries |
 | 0.4.1 | 2026-12-28 | Added incremental global-environment formation and its context invariant; recorded canonical constructor signatures, exact initial-family universe levels, and the maintainer-confirmed Phase 00/01 entry disposition |
+| 0.4.2 | 2026-12-28 | Finalized the report's CI status wording after the synchronized full-head workflows completed |
