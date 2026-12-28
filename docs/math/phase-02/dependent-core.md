@@ -15,9 +15,9 @@
 
 Phase 02 supplies the dependent core of the single USDT syntax defined in [Phase 01](../phase-01/unified-calculus.md). It does not create a separate DTT kernel: the same TypeExpr, Expr, Context, de Bruijn discipline, global environment, and ordinary typing relation remain authoritative.
 
-**Disposition: candidate specification, object-level rule formalization, and bounded metatheory submitted for review; Phase 02 is not accepted.** The shared Phase 01 AST is equipped with a context-indexed Judgment/Derives relation and a one-step Computation relation. Lean 4.37.0 also proves object-level sort inversion/non-self-formation, typed declaration-checker soundness for a restricted inductive grammar, declaration and eliminator binder-profile checks for the six named initial families, and Nat-variable weakening/substitution base cases. General weakening/substitution preservation, integrated universe consistency/admissibility, and generated-eliminator typing/admissibility remain unproved.
+**Disposition: candidate specification, object-level rule formalization, and bounded metatheory submitted for review; Phase 02 is not accepted.** The shared Phase 01 AST is equipped with a context-indexed Judgment/Derives relation, one-step Computation, and incremental global-environment formation. Every local context is rooted in a validated global environment; declarations are checked against the preceding validated environment. Lean 4.37.0 also proves object-level sort inversion/non-self-formation, typed declaration-checker soundness for a restricted inductive grammar, exact canonical constructor and universe signatures for the six named initial families, declaration and eliminator binder-profile checks, and Nat-variable weakening/substitution base cases. General weakening/substitution preservation, integrated universe consistency/admissibility, and generated-eliminator typing/admissibility remain unproved.
 
-The phase is being advanced provisionally because the repository's Phase 00 and Phase 01 reports remain In Review and the Phase Acceptance Criteria require Phase 01 to be accepted before Phase 02 acceptance. Their merged PRs are not silently treated as accepted mathematical gates.
+The Project Maintainer confirmed on 2026-12-28 that Phase 00 and Phase 01 are complete and maintainer-reviewed. Their merged PRs and that maintainer disposition satisfy the Phase 02 entry foundation; stale In Review labels in historical reports are a records-synchronization issue, not an outstanding Phase 02 entry blocker.
 
 ## 2. Design decisions proposed for review
 
@@ -159,7 +159,15 @@ These are algebraic consequences of the proposed rules. They are **not** by them
 
 ## 4. Type formation and term typing
 
-Fix a checked global environment Δ and a well-formed local context Γ. The common judgments are those of Phase 01:
+### Global environment formation and context entry
+
+The Phase 02 derivation relation includes an explicit judgment \(\operatorname{EnvWF}(\Delta)\). The empty environment is valid. A non-empty environment is validated from its tail, and each new declaration is checked only against that already-validated preceding environment. Namespace-qualified global names must be fresh.
+
+Type parameters carry a non-empty source reference and a formed sort; type definitions carry a body formed in the preceding environment; term parameters carry a formed type and source reference; definitions carry a formed type and a value typed in the preceding environment; assumptions carry a formed type and an explicit non-empty assumption identifier; and theorem declarations require a proposition formed in Prop together with a proof typed in the preceding environment. Assumptions remain explicit trusted premises rather than definitions with fabricated proofs.
+
+The local-context base rule requires \(\operatorname{EnvWF}(\Delta)\). Every non-empty local context is then derived by extending a validated context with a well-formed domain. The theorem `contextWFImpliesEnvironmentWF` extracts this invariant from any context-formation derivation. Consequently, a raw or malformed global environment cannot be used as the basis of a Phase 02 typing derivation merely because a matching name appears in its lookup relation.
+
+Fix a validated global environment Δ and a well-formed local context Γ. The common judgments are those of Phase 01:
 
 \[
 \Delta;\Gamma\vdash A:s
@@ -594,12 +602,13 @@ An admissible declaration must record:
 
 Parameters must be uniform across recursive constructor occurrences in the initial fragment. Index arguments must have the declared index types. Constructor-local index binders may be used only in their own scope; earlier constructor fields may be referenced by later field types and result indices, but later fields may not be used prematurely. A constructor may not smuggle in an unrelated result family or ill-typed index.
 
-The executable checker now formalizes a restricted version of this record in Phase02Meta.lean: IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile.
+The executable checker now formalizes a restricted version of this record in Phase02Meta.lean: IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile. The canonical constructor telescopes are defined once by initialConstructorDeclarations and reused by both the checker and the six reference declarations, preventing the examples and admission policy from drifting apart.
 
 The InductiveDeclaration record includes a fixed InitialFamily tag, parameter arity, parameter universe levels, result universe level, index telescope, constructor telescope, and constructor branch data. The checker verifies:
 
-- the parameter-level telescope length equals the parameter arity and every parameter level is no greater than the declared family result level;
+- parameter-level telescope arity and the exact universe policy: Empty, Unit, and Nat are fixed at Type₀; List, Vec, and Identity have their single parameter at exactly the family result level;
 - the family tag fixes the supported parameter and index arities/types: Empty, Unit, and Nat have no parameters or indices; List has one parameter and no indices; Vec has one parameter and one Nat index; Identity has one carrier parameter and two endpoints indexed by that carrier;
+- each family tag fixes its exact canonical constructor telescope. Constructor names, field types, recursive arguments, result indices, and branch binder counts cannot be changed while retaining the same family tag;
 - the constructor list is empty if and only if the family tag is Type-valued Empty, so the exception cannot be enabled by an arbitrary caller Boolean;
 - constructor names are unique;
 - recursive occurrences use the complete uniform parameter telescope and typed index arguments;
@@ -609,7 +618,7 @@ Proof-relevant TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescop
 
 initialDeclarationAtLevel provides universe-polymorphic List, Vec, and Type-valued Identity declarations for every natural-number Type level u; their family result level and carrier/element parameter level are both u. Empty, Unit, and Nat remain at Type₀. levelPolymorphicInitialDeclarationsAdmissible and levelPolymorphicInitialProfilesAdmissible prove that these examples pass the checker and binder-profile check at every u.
 
-This is an explicit finite built-in-family language, not an extensible parser for arbitrary USDT declarations. It currently supports natural-number and declared-parameter index types, local-index/earlier-field/zero/successor index expressions, and the field constructors listed in Phase02Meta.lean. Arbitrary dependent index expressions, mutually recursive or nested families, and richer variance declarations remain excluded. Negative regression examples reject nonuniform recursive parameters, ill-typed recursive indices, negative recursive positions, bad branch arities, duplicate constructor names, wrong family/index signatures, invalid parameter-universe metadata, and invalid Empty constructor configurations.
+This is an explicit finite built-in-family language, not an extensible parser for arbitrary USDT declarations. It currently supports natural-number and declared-parameter index types, local-index/earlier-field/zero/successor index expressions, and the field constructors listed in Phase02Meta.lean. Arbitrary dependent index expressions, mutually recursive or nested families, and richer variance declarations remain excluded. Negative regression examples reject nonuniform recursive parameters, ill-typed recursive indices, negative recursive positions, bad branch arities, duplicate constructor names, noncanonical constructor sets, wrong family/index signatures, parameter/result universe mismatches, invalid fixed-family result levels, and invalid Empty constructor configurations.
 
 ### 7.2 Strict positivity
 
