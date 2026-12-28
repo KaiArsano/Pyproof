@@ -46,6 +46,16 @@ import PyProof.Phase02Meta
 #print axioms PyProof.DependentCore.substituteNewestVariable
 #print axioms PyProof.DependentCore.substituteOlderVariable
 
+#print axioms PyProof.Phase02Meta.derivesSortFormation
+#print axioms PyProof.Phase02Meta.derivesNoTypeSelfFormation
+#print axioms PyProof.Phase02Meta.derivesNoPropSelfFormation
+#print axioms PyProof.Phase02Meta.derivesPropFormationTarget
+#print axioms PyProof.Phase02Meta.derivesTypeFormationTarget
+#print axioms PyProof.Phase02Meta.recFreeShapeCheckSound
+#print axioms PyProof.Phase02Meta.positiveShapeCheckSound
+#print axioms PyProof.Phase02Meta.initialDeclarationsAdmissible
+#print axioms PyProof.Phase02Meta.initialEliminatorProfilesAdmissible
+#print axioms PyProof.Phase02Meta.initialFamilyDeclarationAndEliminatorAdmissible
 #print axioms PyProof.Phase02Meta.noTypeSelfFormation
 #print axioms PyProof.Phase02Meta.noPropSelfFormation
 #print axioms PyProof.Phase02Meta.sortFormationStrictGrowth
