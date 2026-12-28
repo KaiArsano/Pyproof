@@ -25,12 +25,15 @@ namespace PyProof.Phase02Rules
 open PyProof.CoreSyntax
 open PyProof.DependentCore
 
-inductive Judgment (n : Nat) : Type where
-  | contextWF (environment : GlobalEnv) (context : Context n)
-  | typeFormation (environment : GlobalEnv) (context : Context n)
-      (type : TypeExpr n) (sort : UniverseSort)
-  | typing (environment : GlobalEnv) (context : Context n)
-      (term : Expr n) (type : TypeExpr n)
+inductive Judgment : Nat → Type where
+  /-- A global environment is validated before it may support any context. -/
+  | environmentWF (environment : GlobalEnv) : Judgment 0
+  | contextWF {n : Nat} (environment : GlobalEnv) (context : Context n) :
+      Judgment n
+  | typeFormation {n : Nat} (environment : GlobalEnv) (context : Context n)
+      (type : TypeExpr n) (sort : UniverseSort) : Judgment n
+  | typing {n : Nat} (environment : GlobalEnv) (context : Context n)
+      (term : Expr n) (type : TypeExpr n) : Judgment n
 
 /-- Instantiate a Sigma motive with the pair of two branch variables. -/
 def sigmaMotiveAtPair {n : Nat} (motive : TypeExpr (n + 1))
@@ -225,8 +228,71 @@ term typing are judgments in one relation, so their mutual dependencies are
 explicit rather than supplied by uninterpreted fields of JudgmentFamily.
 -/
 inductive Derives : {n : Nat} → Judgment n → Prop where
+  /- Global environments are built newest-first and each declaration is checked
+     against the already-validated environment that precedes it. -/
+  | environmentEmpty :
+      Derives (.environmentWF ([] : GlobalEnv))
+  | environmentTypeParameter {environment : GlobalEnv}
+      {name : Name} {sort : UniverseSort} {sourceRef : String} {sortType : UniverseSort} :
+      Derives (.environmentWF environment) →
+      GlobalName.typeName name ∉ declaredGlobalNames environment →
+      sourceRef.length > 0 →
+      Derives (.typeFormation environment Context.empty (.sort sort) sortType) →
+      Derives (.environmentWF
+        (Declaration.typeParameter name sort sourceRef :: environment))
+  | environmentTypeDefinition {environment : GlobalEnv}
+      {name : Name} {sort : UniverseSort} {body : TypeExpr 0} :
+      Derives (.environmentWF environment) →
+      GlobalName.typeName name ∉ declaredGlobalNames environment →
+      Derives (.typeFormation environment Context.empty body sort) →
+      Derives (.environmentWF
+        (Declaration.typeDefinition name sort body :: environment))
+  | environmentTermParameter {environment : GlobalEnv}
+      {name : Name} {type : TypeExpr 0} {sourceRef : String} {sort : UniverseSort} :
+      Derives (.environmentWF environment) →
+      GlobalName.termName name ∉ declaredGlobalNames environment →
+      sourceRef.length > 0 →
+      Derives (.typeFormation environment Context.empty type sort) →
+      Derives (.environmentWF
+        (Declaration.termParameter name type sourceRef :: environment))
+  | environmentDefinition {environment : GlobalEnv}
+      {name : Name} {type : TypeExpr 0} {value : Expr 0} {sort : UniverseSort} :
+      Derives (.environmentWF environment) →
+      GlobalName.termName name ∉ declaredGlobalNames environment →
+      Derives (.typeFormation environment Context.empty type sort) →
+      Derives (.typing environment Context.empty value type) →
+      Derives (.environmentWF
+        (Declaration.definition name type value :: environment))
+  | environmentAssumption {environment : GlobalEnv}
+      {name : Name} {type : TypeExpr 0} {assumptionId : String} {sort : UniverseSort} :
+      Derives (.environmentWF environment) →
+      GlobalName.termName name ∉ declaredGlobalNames environment →
+      assumptionId.length > 0 →
+      Derives (.typeFormation environment Context.empty type sort) →
+      Derives (.environmentWF
+        (Declaration.assumption name type assumptionId :: environment))
+  | environmentTheorem {environment : GlobalEnv}
+      {name : Name} {proposition : TypeExpr 0} {proof : Expr 0} :
+      Derives (.environmentWF environment) →
+      GlobalName.termName name ∉ declaredGlobalNames environment →
+      Derives (.typeFormation environment Context.empty proposition .prop) →
+      Derives (.typing environment Context.empty proof proposition) →
+      Derives (.environmentWF
+        (Declaration.theorem name proposition proof :: environment))
+
   | contextEmpty {environment : GlobalEnv} :
+      Derives (.environmentWF environment) →
       Derives (.contextWF environment Context.empty)
+/-- Any derivable local context is backed by a validated global environment. -/
+theorem contextWFImpliesEnvironmentWF {n : Nat}
+    {environment : GlobalEnv} {context : Context n}
+    (h : Derives (.contextWF environment context)) :
+    Derives (.environmentWF environment) := by
+  cases h with
+  | contextEmpty hEnvironment => exact hEnvironment
+  | contextExtend hPrior _ =>
+      exact contextWFImpliesEnvironmentWF hPrior
+
   | contextExtend {n : Nat} {environment : GlobalEnv}
       {context : Context n} {hint : Name} {domain : TypeExpr n}
       {sort : UniverseSort} :
