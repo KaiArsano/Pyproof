@@ -930,11 +930,6 @@ theorem topSubstitutionOlder
 /-! ## Verified base cases for Phase 02 weakening and substitution -/
 
 /--
-M017 variable case for Nat: a derivable Nat variable remains derivable after
-one well-formed context extension. This proves the variable rule's weakening
-case for the closed Nat type; it is not the induction over every Derives rule.
--/
-/--
 M017 variable-rule case for arbitrary types. This isolates the variable
 constructor of Derives: the weakening theorem for type formation is supplied
 as an explicit premise, while the context and lookup are weakened here.
