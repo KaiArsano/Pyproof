@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE02-TODO-001 |
-| Version | 0.4.2 |
+| Version | 0.4.3 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I / Mathematics Phase 02 work tracker |
@@ -24,6 +24,8 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Specify the Type-valued Empty, Unit, Nat, List, and indexed Vec constructors, dependent eliminators, and computation rules; distinguish Type-valued Empty from proposition-valued Falsity and record Bool/Int primitive boundaries.
 - [x] State the restricted strict-positivity discipline, initial-family parameter/index policy, and structural termination boundary.
 - [x] Add the context-indexed object-level Judgment and Derives relations over the shared Phase 01 TypeExpr, Expr, Context, and global environment syntax.
+- [x] Add explicit global-environment well-formedness rules for type/term parameters, definitions, assumptions, and theorems; require the checked environment before deriving an empty local context.
+- [x] Prove and axiom-audit `contextWFImpliesEnvironmentWF`, extracting validated global-environment formation from every derivable local context.
 - [x] Encode the declared Phase 02 formation and typing rules for universes, base data types, Π, Σ, identity/J, global references, variables, functions, pairs/projections, Empty/Unit/Nat/List/Vec, and Bool/Int.
 - [x] Add an object-level one-step Computation relation for Π β, Σ projections/η, identity J, Unit/Nat/List/Vec iota, and Boolean conditional reduction.
 - [x] Encode derived dependent Σ elimination using the existing projection and capture-avoiding substitution operations; keep its η conversion boundary explicit.
@@ -60,6 +62,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 - [x] Update the Lean research README and Phase 02 evidence report to distinguish rule mechanization from metatheory and acceptance.
 - [x] Run exact-head Lean 4.37.0 Phase 02, Phase 01 regression, documentation-validation, and PR-audit workflows successfully on full repository snapshot 78a77eb546be5fbee7ec659cea08a97e36b3a05f (Phase 02 #52278085981; Phase 01 #52278085921; docs #52278085884; PR audit #52278085971).
 - [x] Enforce canonical constructor telescopes and exact initial-family universe-level policy; exact-head CI passed on `bd9367bddaab39b709551769640c55d4f89c0ed5` (Phase 02 #52280293638; Phase 01 #52280293650; docs #52280293634; PR audit #52280293675).
+- [x] Require validated global environments before context formation; exact code/axiom-head CI passed on `12f4245c5e230ee7f76a2e491c7eb880e16fb788` (Phase 02 #52281388600; Phase 01 #52281388443; docs #52281388465; PR audit #52281388452).
 
 ## Remaining mandatory mathematical work
 
@@ -76,7 +79,7 @@ This tracker is subordinate to the [Mathematical Work Plan](mathematical-work-pl
 
 ## Result boundary
 
-The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. The new bounded metatheory includes object-level sort inversion; a universe-aware fixed-family declaration checker with exact family-tag constructor signatures, exact parameter/result universe policy, typed telescopes, positivity, unique names and the Empty-only nullary policy; negative checker tests; all-level admission checks for List/Vec/Identity; and arbitrary-type variable-rule cases for M017/M018 under explicit premises, alongside closed-Nat instances.
+The declared initial Phase 02 rules are represented by an object-level context-indexed Derives relation and a one-step Computation relation. `Derives.environmentWF` validates global declarations incrementally, and `contextEmpty` requires that validated environment; `contextWFImpliesEnvironmentWF` proves the resulting context invariant. The new bounded metatheory includes object-level sort inversion; a universe-aware fixed-family declaration checker with exact family-tag constructor signatures, exact parameter/result universe policy, typed telescopes, positivity, unique names and the Empty-only nullary policy; negative checker tests; all-level admission checks for List/Vec/Identity; and arbitrary-type variable-rule cases for M017/M018 under explicit premises, alongside closed-Nat instances.
 
 This is not a general user-defined inductive declaration system; it does not prove generated-eliminator typing. The generic M017/M018 variable-rule theorems do not prove their type-formation/substitution premises in general and do not constitute induction over all Derives constructors. The universe non-self-containment results and family-level checks are not a consistency proof for the integrated USDT calculus. Lean is a research checker for these artifacts, not the PyProof product kernel.
 
