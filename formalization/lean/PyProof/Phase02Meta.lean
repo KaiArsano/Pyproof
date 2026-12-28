@@ -625,41 +625,6 @@ theorem listAllTrueForall {α : Type} (predicate : α → Bool)
         exact h.1
       · exact ih h.2 value hTail
 
-/--
-Soundness of constructor admission: accepted declarations have well-formed
-local-index types, a left-to-right admissible field telescope, correctly typed
-result indices, positive constructor fields, and the stated branch arity.
--/
-theorem constructorDeclarationIsAdmissibleSound
-    (parameterCount : Nat) (familyIndexTypes : List IndexType)
-    (constructor : ConstructorDeclaration)
-    (h : constructor.isAdmissible parameterCount familyIndexTypes = true) :
-    (∀ index, index ∈ constructor.localIndexTypes →
-      IndexType.isWellFormed parameterCount index = true) ∧
-    AdmissibleFieldTelescope parameterCount familyIndexTypes
-      constructor.localIndexTypes constructor.fields [] ∧
-    TypedIndexArguments constructor.localIndexTypes constructor.fields
-      familyIndexTypes constructor.resultIndices ∧
-    (∀ field, field ∈ constructor.fields →
-      StrictlyPositive field.toConstructorShape) ∧
-    constructor.branchBinderCount =
-      constructor.expectedBranchBinderCount := by
-  unfold ConstructorDeclaration.isAdmissible at h
-  simp only [Bool.and_eq_true] at h
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · exact listAllTrueForall (IndexType.isWellFormed parameterCount)
-      constructor.localIndexTypes h.1
-  · exact fieldsAreAdmissibleSound parameterCount familyIndexTypes
-      constructor.localIndexTypes constructor.fields [] h.2.1
-  · exact indexTermsHaveTypesSound constructor.localIndexTypes
-      constructor.fields familyIndexTypes constructor.resultIndices h.2.2.1
-  · intro field hmem
-    exact positiveShapeCheckSound
-      (listAllTrueForall
-        (fun item => positiveShapeCheck item.toConstructorShape)
-        constructor.fields h.2.2.2.1 field hmem)
-  · exact of_decide_eq_true h.2.2.2.2
-
 /-- Soundness of declaration admission for every constructor in a family. -/
 theorem inductiveDeclarationIsAdmissibleSound
     (declaration : InductiveDeclaration)
@@ -723,7 +688,8 @@ theorem eliminatorProfileIsAdmissibleSound
       (if declaration.constructors.isEmpty then 0
        else declaration.indexTypes.length + 1) := by
   unfold InductiveDeclaration.profileIsAdmissible at h
-  exact Bool.and_eq_true.mp h
+  simp only [Bool.and_eq_true] at h
+  exact h
 
 /-! ## Exact signatures of the supported initial families -/
 
@@ -839,6 +805,62 @@ theorem positiveShapeCheckSound {shape : ConstructorShape}
       exact StrictlyPositive.vector (ih h)
 
 
+/--
+Soundness of constructor admission: accepted declarations have well-formed
+local-index types, a left-to-right admissible field telescope, correctly typed
+result indices, positive constructor fields, and the stated branch arity.
+-/
+theorem constructorDeclarationIsAdmissibleSound
+    (parameterCount : Nat) (familyIndexTypes : List IndexType)
+    (constructor : ConstructorDeclaration)
+    (h : constructor.isAdmissible parameterCount familyIndexTypes = true) :
+    (∀ index, index ∈ constructor.localIndexTypes →
+      IndexType.isWellFormed parameterCount index = true) ∧
+    AdmissibleFieldTelescope parameterCount familyIndexTypes
+      constructor.localIndexTypes constructor.fields [] ∧
+    TypedIndexArguments constructor.localIndexTypes constructor.fields
+      familyIndexTypes constructor.resultIndices ∧
+    (∀ field, field ∈ constructor.fields →
+      StrictlyPositive field.toConstructorShape) ∧
+    constructor.branchBinderCount =
+      constructor.expectedBranchBinderCount := by
+  unfold ConstructorDeclaration.isAdmissible at h
+  simp only [Bool.and_eq_true] at h
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact listAllTrueForall (IndexType.isWellFormed parameterCount)
+      constructor.localIndexTypes h.1
+  · exact fieldsAreAdmissibleSound parameterCount familyIndexTypes
+      constructor.localIndexTypes constructor.fields [] h.2.1
+  · exact indexTermsHaveTypesSound constructor.localIndexTypes
+      constructor.fields familyIndexTypes constructor.resultIndices h.2.2.1
+  · intro field hmem
+    exact positiveShapeCheckSound
+      (listAllTrueForall
+        (fun item => positiveShapeCheck item.toConstructorShape)
+        constructor.fields h.2.2.2.1 field hmem)
+  · exact of_decide_eq_true h.2.2.2.2
+
+
+
+
+/-- Substituting the newest variable returns the replacement term. -/
+@[simp] theorem substituteTopNewestVariable
+    {n : Nat} (replacement : Expr n) :
+    substituteTop (.variable 0) replacement = replacement := by
+  simp [substituteTop, topSubstitution, substituteExpr]
+
+/-- Substituting for the newest variable leaves an older variable at its shifted-back index. -/
+@[simp] theorem substituteTopOlderVariable
+    {n : Nat} (replacement : Expr n) (index : Fin n) :
+    substituteTop (.variable (Fin.succ index)) replacement =
+      .variable index := by
+  simp [substituteTop, topSubstitution, substituteExpr]
+
+/-- The closed Nat type is invariant under substitution for a newest variable. -/
+@[simp] theorem substituteTypeTopWeakenedNatural
+    {n : Nat} (replacement : Expr n) :
+    substituteTypeTop (weakenType .naturalType) replacement = .naturalType := by
+  rfl
 
 /-! ## Verified base cases for Phase 02 weakening and substitution -/
 
@@ -859,7 +881,7 @@ theorem m017WeakeningNaturalVariable
       (Context.extend context hint addedDomain)
       (.variable (Fin.succ index)) .naturalType) := by
   cases hSource with
-  | variable hContext hLookup _ =>
+  | «variable» hContext hLookup _ =>
       have hExtendedContext : Derives
           (.contextWF environment (Context.extend context hint addedDomain)) :=
         Derives.contextExtend hContext hAddedDomain
@@ -884,8 +906,7 @@ theorem m018SubstitutionNewestNaturalVariable
     Derives (.typing environment context
       (substituteTop (.variable 0) replacement)
       (substituteTypeTop (weakenType .naturalType) replacement)) := by
-  simpa [substituteTop, substituteTypeTop, topSubstitution,
-    substituteExpr, substituteType, weakenType, renameType] using hReplacement
+  simpa using hReplacement
 
 /--
 M018 older-variable case for Nat: substituting for the newest variable leaves
@@ -907,8 +928,7 @@ theorem m018SubstitutionOlderNaturalVariable
   have hOlderVariable : Derives
       (.typing environment context (.variable index) .naturalType) :=
     Derives.variable hContext hLookup hNaturalFormation
-  simpa [substituteTop, substituteTypeTop, topSubstitution,
-    substituteExpr, substituteType, weakenType, renameType] using hOlderVariable
+  simpa using hOlderVariable
 
 
 end PyProof.Phase02Meta
