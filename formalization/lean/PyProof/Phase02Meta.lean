@@ -260,7 +260,7 @@ constructor field; index refers to a constructor-local index binder.
 -/
 inductive IndexTerm where
   | parameter (index : Nat)
-  | index (index : Nat)
+  | localIndex (index : Nat)
   | field (index : Nat)
   | zero
   | successor (predecessor : IndexTerm)
@@ -270,7 +270,7 @@ inductive IndexTerm where
 def IndexTerm.isScoped (parameterCount indexBinderCount priorFieldCount : Nat) :
     IndexTerm → Bool
   | .parameter index => decide (index < parameterCount)
-  | .index index => decide (index < indexBinderCount)
+  | .localIndex index => decide (index < indexBinderCount)
   | .field index => decide (index < priorFieldCount)
   | .zero => true
   | .successor predecessor =>
@@ -369,8 +369,9 @@ structure ConstructorDeclaration where
 
 /-- Compute the result-index scoping condition for a constructor. -/
 def ConstructorDeclaration.resultIndicesAreScoped
-    (parameterCount : Nat) (constructor : ConstructorDeclaration) : Bool :=
-  decide (constructor.resultIndices.length = constructor.indexBinderCount) &&
+    (parameterCount indexCount : Nat)
+    (constructor : ConstructorDeclaration) : Bool :=
+  decide (constructor.resultIndices.length = indexCount) &&
   constructor.resultIndices.all
     (fun index =>
       index.isScoped parameterCount constructor.indexBinderCount
@@ -394,8 +395,8 @@ def ConstructorDeclaration.isAdmissible
     (constructor : ConstructorDeclaration) : Bool :=
   decide (constructor.indexBinderCount ≤ indexCount) &&
   decide (constructor.resultIndices.length = indexCount) &&
-  fieldsAreScoped parameterCount indexCount 0 constructor.fields &&
-  constructor.resultIndicesAreScoped parameterCount constructor &&
+  fieldsAreScoped parameterCount constructor.indexBinderCount 0 constructor.fields &&
+  ConstructorDeclaration.resultIndicesAreScoped parameterCount indexCount constructor &&
   constructor.fields.all
     (fun field => positiveShapeCheck field.toConstructorShape) &&
   decide (constructor.branchBinderCount =
@@ -477,8 +478,8 @@ def initialDeclaration : InitialFamily → InductiveDeclaration
         constructors :=
           [ mkConstructor "nil" 0 [] [.zero] 0
           , mkConstructor "cons" 1
-              [.parameter 0, .recursive [0] [.index 0]]
-              [.successor (.index 0)] 4 ] }
+              [.parameter 0, .recursive [0] [.localIndex 0]]
+              [.successor (.localIndex 0)] 4 ] }
   | .identity =>
       { parameterCount := 1, indexCount := 2
         constructors :=
