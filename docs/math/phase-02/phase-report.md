@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE02-REPORT-001 |
-| Version | 0.3.0 |
+| Version | 0.3.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-28 |
@@ -144,25 +144,18 @@ This is a meaningful bounded M004 result, but it is not a general user-defined i
 - TerminationCertificate and the Nat/List/Vec decrease lemmas: bounded evidence, not a general recursion checker or normalization proof.
 - Lean 4.37.0 is a research checker only, not the PyProof product kernel.
 
-**Proof-bearing formalization source revision:** c5d03661f2f305b8d09518c684009fd029b33683.
+**Proof-bearing Phase02Meta source revision:** c5d03661f2f305b8d09518c684009fd029b33683.
+**Expanded axiom-audit source revision:** 2ef99c074cad13595470bd69bc0e53e9c2c31a5f.
+**Full repository PR head independently CI-verified:** f31ec9e0949972e3e23dc76bda38288ba1b58bf7.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52271203625](https://github.com/KaiArsano/Pyproof/actions/runs/52271203625) | **Success** |
-| Phase 01 structural formalization regression | [#52271203619](https://github.com/KaiArsano/Pyproof/actions/runs/52271203619) | **Success** |
-| Controlled documentation validation | [#52271203602](https://github.com/KaiArsano/Pyproof/actions/runs/52271203602) | **Success** |
-| PR inventory and evidence audit | [#52271203618](https://github.com/KaiArsano/Pyproof/actions/runs/52271203618) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52272231312](https://github.com/KaiArsano/Pyproof/actions/runs/52272231312) | **Success** |
+| Phase 01 structural formalization regression | [#52272231371](https://github.com/KaiArsano/Pyproof/actions/runs/52272231371) | **Success** |
+| Controlled documentation validation | [#52272231311](https://github.com/KaiArsano/Pyproof/actions/runs/52272231311) | **Success** |
+| PR inventory and evidence audit | [#52272231378](https://github.com/KaiArsano/Pyproof/actions/runs/52272231378) | **Success** |
 
-The Phase 02 workflow verified Lean 4.37.0, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emitted the expanded axiom report. Selected exact dependencies are:
-- noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, initialEliminatorProfilesAdmissible, the Empty motive-arity results, and the Nat/List/Vec decrease results report no Lean axiom dependencies.
-- indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, and inductiveDeclarationIsAdmissibleSound report Lean built-ins propext and Classical.choice.
-- m017WeakeningNaturalVariable and the two m018 Nat substitution base cases report Lean built-in propext.
-- typeCumulativeTransitive continues to report Lean built-ins propext and Classical.choice.
-- Other named object-level inversion/decision-soundness results report propext as recorded by the workflow.
-
-The complete named theorem inventory is printed in formalization/lean/PyProof.lean and the linked job log. These are Lean built-in axiom dependencies; no project-declared axiom or unfinished proof placeholder was added. A successful build establishes type-checking of the stated declarations, not soundness or consistency of the full calculus.
-
-All four checks above passed on the stated source revision. They establish reproducible compilation, regression compatibility, documentation validation, and repository audit consistency. They are not independent mathematical review or Phase 02 acceptance.
+These four workflows passed on exact full-repository head f31ec9e0949972e3e23dc76bda38288ba1b58bf7. The Phase 02 workflow verified Lean 4.37.0, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emitted the expanded axiom report.
 
 ## 6. Dependencies, assumptions, and exclusions
 
@@ -196,7 +189,7 @@ Until those conditions are met, this specification and Lean artifact are provisi
 - Baseline: `360c2cfc1eb1c6a93c38cf144d05645afcc09219`.
 - Branch: `research/phase02-dependent-foundation-2026-12`.
 - Formalization: `formalization/lean/PyProof/DependentCore.lean`, `formalization/lean/PyProof/Phase02Rules.lean`, and `formalization/lean/PyProof/Phase02Meta.lean`.
-- Verified code head: `41fa68ce71227a24459a6f35d5aadd559970c42f`; exact-head checks are listed in Section 5.
+- Verified full PR/repository head: `f31ec9e0949972e3e23dc76bda38288ba1b58bf7`; exact-head checks are listed in Section 5.
 - Specification: `docs/math/phase-02/dependent-core.md`.
 - Decision proposal: `docs/decisions/ADR-PYP-003-universe-hierarchy.md`.
 - Work tracker: `docs/plans/phase-02-todo.md`.
@@ -208,4 +201,5 @@ Until those conditions are met, this specification and Lean artifact are provisi
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial Phase 02 proposal, gate report, and bounded host-level formalization |
 | 0.2.0 | 2026-12-28 | Added object-level context-indexed derivation and computation relations and bounded universe/initial-family metatheory |
-| 0.3.0 | 2026-12-28 | Added typed restricted inductive declarations and checker soundness, correct Empty motive arity, Nat-variable M017/M018 base cases, expanded axiom inventory, and exact-head CI; kept universal preservation, integrated consistency, generated-eliminator typing, independent review, and governance gates open |
+| 0.3.0 | 2026-12-28 | Added typed restricted inductive declarations and checker soundness, correct Empty motive arity, Nat-variable M017/M018 base cases, and expanded axiom inventory |
+| 0.3.1 | 2026-12-28 | Corrected traceability: separated proof-bearing module/audit revisions from the full exact PR head and recorded the latest four successful workflows |
