@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE02-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Candidate universe hierarchy, Π/Σ/identity rules, initial inductive families, computation, admissibility, and Phase 02 proof obligations |
@@ -594,9 +594,22 @@ An admissible declaration must record:
 
 Parameters must be uniform across recursive constructor occurrences in the initial fragment. Index arguments must have the declared index types. Constructor-local index binders may be used only in their own scope; earlier constructor fields may be referenced by later field types and result indices, but later fields may not be used prematurely. A constructor may not smuggle in an unrelated result family or ill-typed index.
 
-The executable checker now formalizes a restricted version of this record in Phase02Meta.lean: IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile. It checks uniform recursive parameter arguments, typed index arguments, left-to-right field scopes, result-index typing, positivity, and expected branch-binder arity. Proof-relevant TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescope relations are linked to the executable tests by soundness/completeness results.
+The executable checker now formalizes a restricted version of this record in Phase02Meta.lean: IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile.
 
-This is an explicit finite language, not an extensible parser for arbitrary USDT declarations. It currently supports natural-number and declared-parameter index types, local-index/earlier-field/zero/successor index expressions, and the field constructors listed in Phase02Meta.lean. Arbitrary dependent index expressions, mutually recursive or nested families, and richer variance declarations remain excluded.
+The InductiveDeclaration record includes a fixed InitialFamily tag, parameter arity, parameter universe levels, result universe level, index telescope, constructor telescope, and constructor branch data. The checker verifies:
+
+- the parameter-level telescope length equals the parameter arity and every parameter level is no greater than the declared family result level;
+- the family tag fixes the supported parameter and index arities/types: Empty, Unit, and Nat have no parameters or indices; List has one parameter and no indices; Vec has one parameter and one Nat index; Identity has one carrier parameter and two endpoints indexed by that carrier;
+- the constructor list is empty if and only if the family tag is Type-valued Empty, so the exception cannot be enabled by an arbitrary caller Boolean;
+- constructor names are unique;
+- recursive occurrences use the complete uniform parameter telescope and typed index arguments;
+- field scopes are checked left-to-right; result indices have the declared types; recursive occurrences satisfy the strict-positivity checker; and branch-binder counts agree with the constructor fields and recursive induction hypotheses.
+
+Proof-relevant TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescope relations are linked to the executable tests by soundness/completeness results. inductiveDeclarationIsAdmissibleSound additionally extracts the parameter-universe bounds, the family-tag signature condition, the Empty-only nullary policy, constructor-name uniqueness, and constructor admission from a successful declaration check.
+
+initialDeclarationAtLevel provides universe-polymorphic List, Vec, and Type-valued Identity declarations for every natural-number Type level u; their family result level and carrier/element parameter level are both u. Empty, Unit, and Nat remain at Type₀. levelPolymorphicInitialDeclarationsAdmissible and levelPolymorphicInitialProfilesAdmissible prove that these examples pass the checker and binder-profile check at every u.
+
+This is an explicit finite built-in-family language, not an extensible parser for arbitrary USDT declarations. It currently supports natural-number and declared-parameter index types, local-index/earlier-field/zero/successor index expressions, and the field constructors listed in Phase02Meta.lean. Arbitrary dependent index expressions, mutually recursive or nested families, and richer variance declarations remain excluded. Negative regression examples reject nonuniform recursive parameters, ill-typed recursive indices, negative recursive positions, bad branch arities, duplicate constructor names, wrong family/index signatures, invalid parameter-universe metadata, and invalid Empty constructor configurations.
 
 ### 7.2 Strict positivity
 
@@ -673,6 +686,8 @@ For a well-formed context extension and a derivable judgment:
 
 The corresponding type-formation weakening result is required as well. This is a theorem about all specified Phase 02 judgments, not merely the fact that the syntax-renaming function exists.
 
+The current mechanization includes m017WeakeningVariableRule: the variable constructor is preserved for an arbitrary type when its weakened type-formation judgment is supplied. m017WeakeningNaturalVariable derives that premise for the closed Nat type and gives a concrete instance. These are variable-rule cases only; they are not an induction over every Derives constructor or the full M017 theorem.
+
 ### 9.2 Substitution (USDT-M018)
 
 For a well-formed context and a typed replacement:
@@ -690,11 +705,13 @@ For a well-formed context and a typed replacement:
 
 The type-formation version must also be proved. The proof must cover dependent codomains, pair components, identity motives, indexed motive/branch binders, and recursive eliminators. The result is not established by testing a few substitutions or by defining the substitution function.
 
+The current mechanization includes m018SubstitutionNewestVariableRule and m018SubstitutionOlderVariableRule for arbitrary variable types, but each assumes the exact type-substitution equality needed for the target typing judgment. The closed Nat type has the required equality by computation, giving m018SubstitutionNewestNaturalVariable and m018SubstitutionOlderNaturalVariable. These remain variable-rule cases; the side condition is not yet proved for all types and the derivation induction across every Phase 02 constructor remains open.
+
 ### 9.3 Combined context/substitution property (USDT-M002)
 
 USDT-M002 is the summary obligation that the selected typing judgments satisfy their context and substitution properties. It is discharged only when the required weakening and substitution families (including the type-formation cases and all Phase 02 constructors) are proved and cross-referenced. M017 and M018 remain separately tracked obligations.
 
-The object-level Derives relation is now formalized, but its judgment-preservation theorems are not. The current weakenVariable and substituteNewestVariable/substituteOlderVariable results remain syntax-level equations; M017, M018, and M002 are still open.
+The object-level Derives relation is formalized, and bounded variable-rule preservation cases are now checked. General judgment-preserving weakening/substitution across every formation and typing constructor—including dependent motives, eliminators, and context-validity premises—has not been proved. M017, M018, and M002 therefore remain open.
 
 ## 10. Formalization and evidence boundary
 
@@ -731,10 +748,10 @@ Lean is an external research checker for these artifacts only. It is not the PyP
 | Dependent Π | Sections 3.3 and 4.2; Derives formation/introduction/application and Computation β rule | Object-level rules compiled; M002/M017/M018 and computation soundness pending |
 | Dependent Σ | Sections 3.4 and 4.3; Derives formation/pair/projections/derived eliminator and Computation projection/η rules | Object-level rules compiled; η as full conversion and derivation preservation remain open |
 | Identity and J | Sections 3.5 and 4.4; Derives identity formation/reflexivity/J and Computation J rule | Object-level rules compiled; preservation and Phase 03 equality integration remain open |
-| Inductive types and indexed families | Sections 5 and 7; Derives rules, restricted typed declaration checker, checker soundness, initial declarations, and motive/branch binder profiles | Six named declarations pass the checker; arbitrary declaration support and generated-eliminator typing/admissibility remain incomplete |
+| Inductive types and indexed families | Sections 5 and 7; Derives rules, universe-aware fixed-family checker, proof-relevant checker soundness, negative tests, and initial motive/branch profiles | Six fixed family tags pass at stated universe levels; arbitrary declarations and generated-eliminator typing/admissibility remain incomplete |
 | Introduction/elimination/computation | Sections 4–6; Derives and Computation relations | Declared rules are mechanized; full soundness, confluence, and conversion remain later metatheory |
-| Substitution and context rules | Section 9; Derives judgments, syntax operations, and Nat variable-rule M017/M018 base cases | Universal M017/M018 induction over all Phase 02 constructors remains open |
-| Positivity/admissibility | Section 7; typed field/index telescope checks and strict-positivity checker soundness | Restricted grammar and named initial families are checked; generated-eliminator typing and general declaration admissibility remain open (M004) |
+| Substitution and context rules | Section 9; Derives judgments, syntax operations, arbitrary-type variable-rule cases with explicit premises, and closed-Nat M017/M018 instances | Universal M017/M018 induction over all Phase 02 constructors remains open |
+| Positivity/admissibility | Section 7; universe-aware family metadata, typed field/index telescope checks, family-tag signature, Empty-only nullary rule, negative tests, and positivity soundness | Fixed built-in family grammar is checked; generated-eliminator typing and arbitrary family declarations remain open (M004) |
 | Type-level termination | Section 8 and TerminationCertificate | Structural/well-founded conditions specified; normalization proof is Phase 06 |
 
 Mandatory proof-register rows are USDT-M002, M003, M004, M017, M018, and M021. Their statuses are updated in the Proof Register; none is promoted to Mechanized metatheory merely because the reference module builds.
@@ -775,4 +792,5 @@ The current submission supplies item 3 and bounded subresults for items 4 and 6,
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial Phase 02 dependent-core proposal, rule inventory, bounded Lean reference model, theorem mapping, and explicit acceptance boundary |
 | 0.2.0 | 2026-12-28 | Added object-level derivation/computation relations and bounded universe/initial-family metatheory |
-| 0.3.0 | 2026-12-28 | Added typed restricted declaration/index checking, checker soundness, initial recursor profiles including Empty motive arity, and bounded Nat-variable preservation cases; clarified generated-eliminator and universal preservation obligations |
+| 0.3.0 | 2026-12-28 | Added typed restricted declaration/index checking, checker soundness, initial recursor profiles including Empty motive arity, and bounded Nat-variable preservation cases |
+| 0.4.0 | 2026-12-28 | Added family parameter/result universe metadata, universe-polymorphic initial List/Vec/Identity declarations, exact family-tag/index signatures, Empty-only nullary policy, negative checker tests, and arbitrary-type variable-rule subcases with explicit premises |
