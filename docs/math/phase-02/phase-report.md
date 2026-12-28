@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE02-REPORT-001 |
-| Version | 0.4.0 |
+| Version | 0.4.1 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-28 |
@@ -15,13 +15,13 @@
 
 ## 1. Executive disposition
 
-This submission provides the candidate dependent-core specification, a proposed universe-hierarchy decision record, an object-level context-indexed derivation relation for the declared Phase 02 fragment, bounded metatheory for universe stratification and the initial built-in families, an axiom-dependency report, a theorem/requirement crosswalk, and a Phase 02 work tracker.
+This submission provides the candidate dependent-core specification, a proposed universe-hierarchy decision record, an object-level context-indexed derivation relation for the declared Phase 02 fragment, incremental validation of global environments, bounded metatheory for universe stratification and the initial built-in families, an axiom-dependency report, a theorem/requirement crosswalk, and a Phase 02 work tracker.
 
 **Disposition: Phase 02 deliverables submitted for review; Phase 02 is not Accepted and is not Conditionally Accepted.**
 
-The object-level rule-system gap identified by the review has been addressed for the explicitly declared Phase 02 fragment: PyProof.Phase02Rules.Derives now encodes context formation, type formation, typing, Π/Σ/identity, the named initial inductives and their dependent eliminators; Computation records the listed one-step computation rules. Phase02Meta proves strict sort-formation growth, exclusion of self-containing Type/Prop sorts, positivity certificates for the finite initial-family constructor shapes, and structural decrease for Nat/List/Vec. These are genuine mechanized results over the repository's object-level rule relation or its explicitly bounded finite certificate language. They do not prove derivation-preserving weakening/substitution (M017/M018/M002), full integrated universe consistency/admissibility (M003/M021), or a general user-defined inductive declaration checker and generated-eliminator admissibility theorem (M004). The Phase 02 gate therefore remains In Review.
+The object-level rule-system gap identified by the review has been addressed for the explicitly declared Phase 02 fragment: PyProof.Phase02Rules.Derives now encodes incremental global-environment formation, context formation rooted in validated environments, type formation, typing, Π/Σ/identity, the named initial inductives and their dependent eliminators; Computation records the listed one-step computation rules. Phase02Meta proves strict sort-formation growth, exclusion of self-containing Type/Prop sorts, positivity certificates for the finite initial-family constructor shapes, and structural decrease for Nat/List/Vec. These are genuine mechanized results over the repository's object-level rule relation or its explicitly bounded finite certificate language. They do not prove derivation-preserving weakening/substitution (M017/M018/M002), full integrated universe consistency/admissibility (M003/M021), or a general user-defined inductive declaration checker and generated-eliminator admissibility theorem (M004). The Phase 02 gate therefore remains In Review.
 
-Phase 00 and Phase 01 PRs #7 and #8 are merged, but their repository gate reports and the governing plan/criteria remain In Review with maintainer dispositions pending. Phase 02 is therefore advanced as provisional research only. This report does not override the Phase Acceptance Criteria entry gate that Phase 01 must be accepted before Phase 02 acceptance.
+The Project Maintainer confirmed on 2026-12-28 that Phase 00 and Phase 01 are complete and maintainer-reviewed. Their entry foundation is therefore treated as satisfied for Phase 02. Historical report/status fields that still show In Review need records synchronization, but they are not an outstanding Phase 02 entry blocker.
 
 ## 2. Scope and deliverables
 
@@ -30,7 +30,7 @@ The branch adds or updates:
 - `docs/math/phase-02/dependent-core.md`: candidate universe rules, Π/Σ/identity formation and typing, eliminators, computation equations, initial inductive families, positivity restrictions, termination policy, and theorem assessment.
 - `docs/decisions/ADR-PYP-003-universe-hierarchy.md`: proposed universe and closure policy; decision disposition remains Pending.
 - `formalization/lean/PyProof/DependentCore.lean`: proposed sort algebra, host Π/Σ/identity and indexed-vector examples, positivity certificate grammar, and termination-certificate interface.
-- `formalization/lean/PyProof/Phase02Rules.lean`: context-indexed object-level Judgment, Derives, and one-step Computation relations over the Phase 01 AST, including dependent Σ elimination via projections/substitution and Vec-cons computation.
+- `formalization/lean/PyProof/Phase02Rules.lean`: context-indexed object-level Judgment, Derives, incremental global-environment formation, and one-step Computation relations over the Phase 01 AST, including dependent Σ elimination via projections/substitution and Vec-cons computation.
 - `formalization/lean/PyProof/Phase02Meta.lean`: bounded proofs for strict universe growth/no self-containing sorts, positivity of the finite initial-family constructor inventory, and Nat/List/Vec structural decrease.
 - `formalization/lean/PyProof.lean`: expanded axiom-dependency report for the Phase 01 structural, Phase 02 rule, and bounded metatheory modules.
 - `docs/plans/phase-02-todo.md`: work tracker with outstanding proof and acceptance tasks.
@@ -96,7 +96,7 @@ None of these rows is promoted to Mechanized metatheory by this submission. The 
 
 ## 5. Formalization and verification evidence
 
-The Phase 02 research formalization uses Lean 4.37.0, Lean core/Std only, and the shared Phase 01 syntax. It is not the PyProof product kernel and does not decide the project-wide research proof-assistant choice in OPEN-PYP-004.
+The Phase 02 research formalization uses Lean 4.37.0, Lean core/Std only, and the shared Phase 01 syntax. It is not the PyProof product kernel and does not decide the project-wide research proof-assistant choice in OPEN-PYP-004. `contextWFImpliesEnvironmentWF` establishes that every derivable local context is rooted in a validated global environment.
 
 ### 5.1 Object-level rule relation
 
@@ -111,17 +111,17 @@ PyProof/Phase02Meta.lean contains the following checked results.
 **Universe inversion and stratification**
 - derivesSortFormation extracts the proposed SortFormation rule from an object-level Derives judgment about a sort expression.
 - derivesNoTypeSelfFormation, derivesNoPropSelfFormation, derivesPropFormationTarget, and derivesTypeFormationTarget establish the corresponding object-level restrictions.
-- Parameter-level checking requires exact parameter telescope arity and parameter levels no greater than the declared family result level. natUniverseLevelBoundReflexive supports the all-level List/Vec/Identity instances.
+- The family declaration checker enforces exact universe policy: Empty/Unit/Nat are fixed at Type₀; List/Vec/Identity have one parameter whose universe level equals the family result level. natUniverseLevelBoundReflexive supports the all-level List/Vec/Identity instances.
 - These are local stratification and metadata checks, not an integrated consistency or admissibility theorem for the calculus.
 
 **Universe-aware fixed-family declaration checker**
 - IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile specify the restricted initial-family language.
-- Each declaration carries a fixed InitialFamily tag. The tag fixes the parameter/index signature: Empty, Unit, Nat have zero parameters and no indices; List has one parameter and no indices; Vec has one parameter and one Nat index; Identity has one carrier parameter and two indices of that carrier type.
-- The checker verifies parameter-level arity/bounds, index-type well-formedness, family-tag signature agreement, recursive-parameter uniformity, typed recursive index arguments, left-to-right field scopes, constructor result-index typing, strict positivity, unique constructor names, the exact Empty-only nullary-constructor policy, and branch-binder arity.
+- Each declaration carries a fixed InitialFamily tag. The tag fixes the parameter/index signature and the exact canonical constructor list: Empty, Unit, Nat have zero parameters and no indices; List has one parameter and no indices; Vec has one parameter and one Nat index; Identity has one carrier parameter and two indices of that carrier type. `initialConstructorDeclarations` is shared by the checker and the six reference declarations.
+- The checker verifies exact family-specific parameter/result universe levels, canonical constructor lists, index-type well-formedness, recursive-parameter uniformity, typed recursive index arguments, left-to-right field scopes, constructor result-index typing, strict positivity, unique constructor names, the exact Empty-only nullary-constructor policy, and branch-binder arity.
 - TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescope are proof-relevant relations. indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, inductiveDeclarationIsAdmissibleSound, and eliminatorProfileIsAdmissibleSound connect executable checks to those relations.
 - initialDeclaration and initialDeclarationAtLevel instantiate Empty, Unit, Nat, List, Vec, and Type-valued Identity. List, Vec, and Identity are checked at every Type level u with parameter/result level u; Empty, Unit, Nat remain at Type₀. levelPolymorphicInitialDeclarationsAdmissible and levelPolymorphicInitialProfilesAdmissible prove admission/profile checks for every u.
 - Empty has no constructors, but its eliminator motive still binds the scrutinee: initialMotiveBinderCounts and emptyEliminatorMotiveHasScrutineeBinder verify one motive binder and zero branches.
-- restrictedDeclarationCheckerRejectsMalformedExamples rejects nonuniform recursive parameters, ill-typed recursive indices, negative recursive positions, incorrect branch binder counts, duplicate constructor names, wrong family/index signatures, invalid parameter-level metadata, and invalid Empty constructor configurations.
+- restrictedDeclarationCheckerRejectsMalformedExamples rejects nonuniform recursive parameters, ill-typed recursive indices, negative recursive positions, incorrect branch binder counts, duplicate constructor names, noncanonical constructor lists, wrong family/index signatures, parameter/result-level mismatches, invalid fixed-family result levels, and invalid Empty constructor configurations.
 
 This provides substantial bounded M004 evidence for the six fixed initial families. It is not a user-extensible or arbitrary indexed/mutual inductive declaration theory. The profile checker validates binder counts; it does not construct each full dependent eliminator type or prove that each generated eliminator is derivable/type-safe in the full Derives relation. M004 remains In progress.
 
@@ -141,7 +141,7 @@ This provides substantial bounded M004 evidence for the six fixed initial famili
 - Derives: explicit object-level inference rules for the declared initial Phase 02 fragment; no general derivation-preserving weakening/substitution theorem or full rule-soundness theorem is supplied.
 - Computation: a one-step relation for the listed constructs; not contextual closure, a complete conversion relation, confluence, normalization, or a decidable conversion algorithm.
 - SortFormation inversion and family parameter/result level bounds: local restrictions on sort formation and the fixed family metadata; not consistency/admissibility of the integrated calculus.
-- InductiveDeclaration.isAdmissible: checker for six fixed family tags and a restricted constructor grammar; not arbitrary user-defined, mutual, nested, or higher-order family checking.
+- InductiveDeclaration.isAdmissible: checker for six fixed family tags, exact canonical constructor lists and the declared universe policy; not arbitrary user-defined, mutual, nested, or higher-order family checking.
 - EliminatorProfile: motive/branch binder-arity validation; not a proof that every generated eliminator is derivable and type-safe in Derives.
 - M017/M018 variable-rule lemmas: genuine derivation rule cases, but with explicit type-formation/substitution premises; not universal preservation inductions.
 - TerminationCertificate and the Nat/List/Vec decrease lemmas: bounded evidence, not a general recursion checker or normalization proof.
@@ -149,15 +149,16 @@ This provides substantial bounded M004 evidence for the six fixed initial famili
 
 ### 5.4 Exact-head verification and axiom dependencies
 
-**CI-verified full repository snapshot:** 78a77eb546be5fbee7ec659cea08a97e36b3a05f.
-**The Phase 02 source, axiom inventory, and current governing documents are included in this snapshot.**
+**CI-verified code-and-axiom snapshot:** `12f4245c5e230ee7f76a2e491c7eb880e16fb788`. The Phase 02 source, expanded axiom inventory, and global-environment invariant are included in this snapshot.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52278085981](https://github.com/KaiArsano/Pyproof/actions/runs/52278085981) | **Success** |
-| Phase 01 structural formalization regression | [#52278085921](https://github.com/KaiArsano/Pyproof/actions/runs/52278085921) | **Success** |
-| Controlled documentation validation | [#52278085884](https://github.com/KaiArsano/Pyproof/actions/runs/52278085884) | **Success** |
-| PR inventory and evidence audit | [#52278085971](https://github.com/KaiArsano/Pyproof/actions/runs/52278085971) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52281388600](https://github.com/KaiArsano/Pyproof/actions/runs/52281388600) | **Success** |
+| Phase 01 structural formalization regression | [#52281388443](https://github.com/KaiArsano/Pyproof/actions/runs/52281388443) | **Success** |
+| Controlled documentation validation | [#52281388465](https://github.com/KaiArsano/Pyproof/actions/runs/52281388465) | **Success** |
+| PR inventory and evidence audit | [#52281388452](https://github.com/KaiArsano/Pyproof/actions/runs/52281388452) | **Success** |
+
+A subsequent documentation-only synchronization is being run against the final PR head; this snapshot records the verified code and axiom inventory.
 
 The Phase 02 workflow checked the pinned Lean 4.37.0 toolchain, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules and Phase02Meta, and emitted the axiom-dependency inventory in formalization/lean/PyProof.lean.
 
@@ -169,7 +170,8 @@ The Phase 02 workflow checked the pinned Lean 4.37.0 toolchain, rejected unfinis
 | restrictedDeclarationCheckerRejectsMalformedExamples | propext, Classical.choice |
 | IndexType.isWellFormedSound | propext |
 | indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, inductiveDeclarationIsAdmissibleSound | propext, Classical.choice |
-| eliminatorProfileIsAdmissibleSound | propext |
+| eliminatorProfileIsAdmissibleSound, InductiveDeclaration.familySignatureCanonicalConstructors | propext |
+| PyProof.Phase02Rules.contextWFImpliesEnvironmentWF | propext, Classical.choice, Quot.sound |
 | m017WeakeningVariableRule, m018SubstitutionNewestVariableRule, m018SubstitutionOlderVariableRule | propext |
 | noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, Empty motive-arity theorems, Nat/List/Vec decrease results | No Lean axiom dependencies |
 | typeCumulativeTransitive | propext, Classical.choice |
@@ -180,7 +182,7 @@ The four checks verify the stated repository snapshot. They are reproducibility,
 
 ## 6. Dependencies, assumptions, and exclusions
 
-- Phase 00 and Phase 01 repository gate reports remain In Review. The user-provided statement that those phases are complete does not itself record the outstanding maintainer dispositions in the repository.
+- The Project Maintainer confirmed Phase 00 and Phase 01 complete and maintainer-reviewed on 2026-12-28. Historical Phase 00/01 report status fields still need synchronization, but that is not treated as an unsatisfied Phase 02 entry condition.
 - ADR-PYP-003 is In Review / Pending. OPEN-PYP-003 remains open.
 - OPEN-PYP-004 remains open; Lean 4.37.0 is pinned for this research artifact only.
 - The Phase 03 STT/HOL specification owns the Boolean/proposition relationship, Prop-valued inductives, classical assumptions, extensionality, and the logical equality relationship.
@@ -194,7 +196,7 @@ The four checks verify the stated repository snapshot. They are reproducibility,
 **Decision: In Review; not Accepted and not Conditionally Accepted.**
 
 Phase 02 can be accepted only after:
-1. the Phase 00/Phase 01 entry foundations and current governance documents are dispositioned under the Phase Acceptance Criteria;
+1. the Phase 00/Phase 01 entry foundation (confirmed complete and maintainer-reviewed on 2026-12-28) remains accurately recorded in project history;
 2. the maintainer accepts or rejects ADR-PYP-003;
 3. the new object-level derivation/computation relations are independently reviewed against the complete declared Phase 02 rule inventory;
 4. USDT-M002, M017, and M018 are proved for all applicable Phase 02 constructors and judgments;
@@ -210,7 +212,7 @@ Until those conditions are met, this specification and Lean artifact are provisi
 - Baseline: `360c2cfc1eb1c6a93c38cf144d05645afcc09219`.
 - Branch: `research/phase02-dependent-foundation-2026-12`.
 - Formalization: `formalization/lean/PyProof/DependentCore.lean`, `formalization/lean/PyProof/Phase02Rules.lean`, and `formalization/lean/PyProof/Phase02Meta.lean`.
-- CI-verified full PR/repository snapshot: `78a77eb546be5fbee7ec659cea08a97e36b3a05f`; exact-head checks are listed in Section 5.4.
+- CI-verified code-and-axiom snapshot: `12f4245c5e230ee7f76a2e491c7eb880e16fb788`; the full repository snapshot for the final PR head will be recorded after synchronized-documentation checks complete.
 - Specification: `docs/math/phase-02/dependent-core.md`.
 - Decision proposal: `docs/decisions/ADR-PYP-003-universe-hierarchy.md`.
 - Work tracker: `docs/plans/phase-02-todo.md`.
@@ -225,3 +227,4 @@ Until those conditions are met, this specification and Lean artifact are provisi
 | 0.3.0 | 2026-12-28 | Added typed restricted inductive declarations and checker soundness, correct Empty motive arity, Nat-variable M017/M018 base cases, and expanded axiom inventory |
 | 0.3.1 | 2026-12-28 | Corrected traceability: separated proof-bearing module/audit revisions from the full exact PR head |
 | 0.4.0 | 2026-12-28 | Recorded the fixed family-tag signatures, parameter/result universe checks, all-level initial family results, negative tests, generalized variable-rule cases, and their exact claim boundaries |
+| 0.4.1 | 2026-12-28 | Added incremental global-environment formation and its context invariant; recorded canonical constructor signatures, exact initial-family universe levels, and the maintainer-confirmed Phase 00/01 entry disposition |
