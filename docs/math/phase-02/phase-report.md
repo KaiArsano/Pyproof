@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE02-REPORT-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-28 |
@@ -85,12 +85,12 @@ The distinction in this table is deliberate: “specified” means a candidate r
 
 | Theorem ID | Required result | Current submission evidence | Current status |
 |---|---|---|---|
-| USDT-M002 | Context and substitution properties for typing judgments | Derives now defines the object-level judgments; general derivation preservation remains unproved | In progress |
+| USDT-M002 | Context and substitution properties for typing judgments | Derives now defines the object-level judgments; Nat variable-rule M017/M018 base cases are proved, but general derivation preservation remains unproved | In progress |
 | USDT-M003 | Universe hierarchy consistency/admissibility | Strict sort-growth and no-self-formation results are proved; integrated calculus consistency/admissibility remains open | In progress |
-| USDT-M004 | Inductive positivity, formation and admissibility | Finite initial-family constructor-field certificates are proved; general declaration and eliminator admissibility remain open | In progress |
-| USDT-M017 | Weakening | Derives is available; no derivation-preserving type-formation/typing weakening theorem is proved | In progress |
-| USDT-M018 | Substitution preservation | Derives is available; no derivation-preserving type-formation/typing substitution theorem is proved | In progress |
-| USDT-M021 | Universe formation, cumulativity, impredicativity and inductive closure admissibility | Sort formation and local closure policies are encoded; full integrated universe and inductive-closure admissibility remains open | In progress |
+| USDT-M004 | Inductive positivity, formation and admissibility | Typed restricted declaration/index checker, proof-relevant telescope and positivity soundness, six initial declarations, and binder profiles are mechanized; general declaration language and generated-eliminator typing/admissibility remain open | In progress |
+| USDT-M017 | Weakening | Nat variable-rule weakening under one well-formed context extension is proved; all other term/type formation constructors and binder cases remain unproved | In progress |
+| USDT-M018 | Substitution preservation | Newest/older Nat variable-rule substitution cases are proved; substitution preservation for all other typing/type-formation constructors and dependent binders remains unproved | In progress |
+| USDT-M021 | Universe formation, cumulativity, impredicativity and inductive closure admissibility | Object-level sort inversion and strict hierarchy facts are mechanized; full integrated universe and inductive-closure admissibility remains open | In progress |
 
 None of these rows is promoted to Mechanized metatheory by this submission. The exact requirements and dependencies remain in [Proof Register](../../research/proof-register.md).
 
@@ -106,48 +106,63 @@ The dependent Σ eliminator is represented as a derived term using the existing 
 
 ### 5.2 Bounded metatheory
 
-PyProof/Phase02Meta.lean proves:
+PyProof/Phase02Meta.lean now contains the following additional checked results.
 
-- sortFormationStrictGrowth, noTypeSelfFormation, and noPropSelfFormation: the object-level sort formation relation cannot form a Type universe in itself or any lower level and cannot form Prop in Prop.
-- initialFamiliesStrictlyPositive and initialFamilyAdmissible: the exact finite constructor-field shape inventory for Empty, Unit, Nat, List, Vec, and Type-valued Identity has certificates in the restricted StrictlyPositive grammar. This is not a parser, an executable decision procedure, or a general user-defined inductive declaration checker.
-- natPredecessorStrictlySmaller, listTailStrictlySmaller, and vectorPredecessorIndexStrictlySmaller: structural-decrease facts for the named host Nat/List/Vec measures. These facts support the stated structural policy but do not prove normalization of the object calculus.
+**Universe inversion and stratification**
+- derivesSortFormation extracts the proposed SortFormation rule from an object-level Derives judgment about a sort expression.
+- derivesNoTypeSelfFormation, derivesNoPropSelfFormation, derivesPropFormationTarget, and derivesTypeFormationTarget establish the corresponding object-level restrictions.
+- The local sort-growth and non-self-formation theorems remain necessary bounded facts, not an integrated consistency or admissibility theorem for the calculus.
+
+**Restricted inductive declaration checker**
+- IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile specify a decidable finite declaration language.
+- The checker validates family parameter indices, declared family index types, constructor-local index types, left-to-right field telescopes, uniform recursive family parameters, typed recursive index arguments, constructor result indices, positivity shape, and expected branch-binder counts.
+- TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescope are proof-relevant relations. indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, inductiveDeclarationIsAdmissibleSound, and eliminatorProfileIsAdmissibleSound connect executable checks to those relations.
+- initialDeclaration records the explicit signatures for Empty, Unit, Nat, List, Vec, and Type-valued Identity. initialDeclarationsAdmissible and initialEliminatorProfilesAdmissible prove that these six built-in declarations pass the restricted checker and that their branch/motive binder counts match the declared profile.
+- The Empty eliminator motive binds the scrutinee even though Empty has no constructors. initialMotiveBinderCounts and emptyEliminatorMotiveHasScrutineeBinder verify this arity. Empty has one motive binder and zero constructor branches.
+
+This is a meaningful bounded M004 result, but it is not a general user-defined inductive declaration theory. The grammar excludes arbitrary dependent index expressions, mutual/nested families, richer variance declarations, and other extensions not explicitly represented above. The recursor profile checks binder counts; they do not yet prove the typing/admissibility of every generated eliminator against the full Derives relation. M004 remains In progress.
+
+**Weakening/substitution base cases**
+- topSubstitutionNewest/Older and substituteTopNewestVariable/substituteTopOlderVariable prove the corresponding de Bruijn equations for the newest and older variables.
+- m017WeakeningNaturalVariable proves the variable-rule weakening case for the closed Nat type under one well-formed context extension.
+- m018SubstitutionNewestNaturalVariable and m018SubstitutionOlderNaturalVariable prove newest/older variable substitution cases for the closed Nat type.
+- These are base cases only. They do not constitute induction over all Derives constructors, do not cover type-formation preservation for all types, and do not establish M017, M018, or M002.
+
+**Positivity and structural decrease**
+- recFreeShapeCheckSound and positiveShapeCheckSound establish soundness of the restricted structural Boolean tests for their respective certificate relations.
+- initialFamiliesStrictlyPositive and initialFamilyAdmissible certify the finite initial constructor-shape inventory.
+- natPredecessorStrictlySmaller, listTailStrictlySmaller, and vectorPredecessorIndexStrictlySmaller remain bounded host-level structural-measure facts; they do not prove object-calculus normalization.
 
 ### 5.3 Claim boundaries
 
-- Derives: explicit object-level inference rules for the declared initial Phase 02 fragment; not proofs of weakening/substitution preservation or rule soundness.
-- Computation: a one-step relation for the listed constructs; not a complete conversion relation, closure algorithm, confluence theorem, or normalization proof.
-- SortFormation and the closure functions: the selected universe policy and local strict-growth properties; not consistency of the integrated calculus.
-- PiType, SigmaType, Identity, identityJ, and identityTransport: host-level reference constructions only.
-- ConstructorShape, RecFree, HasRecursiveOccurrence, StrictlyPositive, and InitialFamily: a finite certificate language for named built-ins, not a general inductive declaration language.
-- TerminationCertificate: a well-foundedness evidence interface, not a general object-language recursion checker or normalization proof.
-- weakenVariable, substituteNewestVariable, and substituteOlderVariable: syntax-level equations, not derivation-preserving weakening/substitution.
+- Derives: explicit object-level inference rules for the declared initial Phase 02 fragment; no general derivation-preserving weakening/substitution theorem or full rule-soundness theorem is supplied.
+- Computation: a one-step relation for the listed constructs; not contextual closure, a complete conversion relation, confluence, normalization, or a decidable conversion algorithm.
+- SortFormation inversion: object-level sort formation is constrained by the proposed strict hierarchy; not consistency/admissibility of the integrated calculus.
+- InductiveDeclaration.isAdmissible: executable admission for the specified restricted declaration language only; not arbitrary indexed, nested, mutual, or higher-order family checking.
+- EliminatorProfile: motive/branch binder-arity validation; not a proof that every generated eliminator is derivable and type-safe in Derives.
+- m017WeakeningNaturalVariable and m018SubstitutionNewestNaturalVariable/m018SubstitutionOlderNaturalVariable: genuine Nat variable-rule base cases; not the universal M017/M018 metatheorems.
+- TerminationCertificate and the Nat/List/Vec decrease lemmas: bounded evidence, not a general recursion checker or normalization proof.
+- Lean 4.37.0 is a research checker only, not the PyProof product kernel.
 
-**Verified exact PR head:** 41fa68ce71227a24459a6f35d5aadd559970c42f.
+**Proof-bearing formalization source revision:** c5d03661f2f305b8d09518c684009fd029b33683.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 formalization | [#52243443875](https://github.com/KaiArsano/Pyproof/actions/runs/52243443875) | **Success** |
-| Phase 01 structural formalization regression | [#52243443961](https://github.com/KaiArsano/Pyproof/actions/runs/52243443961) | **Success** |
-| Controlled documentation validation | [#52243443862](https://github.com/KaiArsano/Pyproof/actions/runs/52243443862) | **Success** |
-| PR inventory and evidence audit | [#52243443879](https://github.com/KaiArsano/Pyproof/actions/runs/52243443879) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52271203625](https://github.com/KaiArsano/Pyproof/actions/runs/52271203625) | **Success** |
+| Phase 01 structural formalization regression | [#52271203619](https://github.com/KaiArsano/Pyproof/actions/runs/52271203619) | **Success** |
+| Controlled documentation validation | [#52271203602](https://github.com/KaiArsano/Pyproof/actions/runs/52271203602) | **Success** |
+| PR inventory and evidence audit | [#52271203618](https://github.com/KaiArsano/Pyproof/actions/runs/52271203618) | **Success** |
 
-The Phase 02 workflow verified Lean 4.37.0, rejected unfinished proof placeholders, built all modules, and printed the named axiom dependencies. The current bounded Phase 02 axiom results are:
+The Phase 02 workflow verified Lean 4.37.0, rejected unfinished-proof placeholders, built CoreSyntax, DependentCore, Phase02Rules, and Phase02Meta, and emitted the expanded axiom report. Selected exact dependencies are:
+- noTypeSelfFormation, noPropSelfFormation, sortFormationStrictGrowth, initialFamiliesStrictlyPositive, initialFamilyAdmissible, initialEliminatorProfilesAdmissible, the Empty motive-arity results, and the Nat/List/Vec decrease results report no Lean axiom dependencies.
+- indexTermsHaveTypesSound/Complete, fieldTypeIsAdmissibleSound, fieldsAreAdmissibleSound, constructorDeclarationIsAdmissibleSound, and inductiveDeclarationIsAdmissibleSound report Lean built-ins propext and Classical.choice.
+- m017WeakeningNaturalVariable and the two m018 Nat substitution base cases report Lean built-in propext.
+- typeCumulativeTransitive continues to report Lean built-ins propext and Classical.choice.
+- Other named object-level inversion/decision-soundness results report propext as recorded by the workflow.
 
-| Theorem | Lean-reported dependencies |
-|---|---|
-| noTypeSelfFormation | None |
-| noPropSelfFormation | None |
-| sortFormationStrictGrowth | None |
-| initialFamiliesStrictlyPositive | None |
-| initialFamilyAdmissible | None |
-| natPredecessorStrictlySmaller | None |
-| listTailStrictlySmaller | None |
-| vectorPredecessorIndexStrictlySmaller | None |
-| typeCumulativeTransitive | propext, Classical.choice |
+The complete named theorem inventory is printed in formalization/lean/PyProof.lean and the linked job log. These are Lean built-in axiom dependencies; no project-declared axiom or unfinished proof placeholder was added. A successful build establishes type-checking of the stated declarations, not soundness or consistency of the full calculus.
 
-The report intentionally preserves the built-in dependencies reported by Lean. A successful build establishes that these declarations type-check under Lean 4.37.0; it does not establish the soundness or consistency of the full USDT calculus. No sorry, admit, or project-declared axiom was added by these modules.
-
-The four successful checks establish reproducibility, regression compatibility, documentation conventions, and repository audit consistency on the stated exact PR head. They are not an independent mathematical review or a Phase 02 acceptance decision.
+All four checks above passed on the stated source revision. They establish reproducible compilation, regression compatibility, documentation validation, and repository audit consistency. They are not independent mathematical review or Phase 02 acceptance.
 
 ## 6. Dependencies, assumptions, and exclusions
 
@@ -192,4 +207,5 @@ Until those conditions are met, this specification and Lean artifact are provisi
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial Phase 02 proposal, gate report, and bounded host-level formalization |
-| 0.2.0 | 2026-12-28 | Added object-level context-indexed derivation and computation relations, bounded universe/initial-family metatheory, and exact-head CI/axiom evidence; kept general preservation, full consistency, general inductive admissibility, independent review, and governance gates open |
+| 0.2.0 | 2026-12-28 | Added object-level context-indexed derivation and computation relations and bounded universe/initial-family metatheory |
+| 0.3.0 | 2026-12-28 | Added typed restricted inductive declarations and checker soundness, correct Empty motive arity, Nat-variable M017/M018 base cases, expanded axiom inventory, and exact-head CI; kept universal preservation, integrated consistency, generated-eliminator typing, independent review, and governance gates open |
