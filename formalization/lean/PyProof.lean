@@ -47,6 +47,7 @@ import PyProof.Phase02Meta
 #print axioms PyProof.DependentCore.substituteOlderVariable
 
 #print axioms PyProof.Phase02Meta.InductiveDeclaration.parameterLevelsAreAdmissibleSound
+#print axioms PyProof.Phase02Meta.natUniverseLevelBoundReflexive
 #print axioms PyProof.Phase02Meta.levelPolymorphicInitialDeclarationsAdmissible
 #print axioms PyProof.Phase02Meta.levelPolymorphicInitialProfilesAdmissible
 #print axioms PyProof.Phase02Meta.restrictedDeclarationCheckerRejectsMalformedExamples
