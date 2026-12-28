@@ -3,23 +3,23 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE02-REPORT-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Report date | 2026-12-27 |
+| Report date | 2026-12-28 |
 | Phase | Stage I / Phase 02 — Dependent type foundation |
 | Baseline commit | 360c2cfc1eb1c6a93c38cf144d05645afcc09219 |
 | Working branch | research/phase02-dependent-foundation-2026-12 |
-| Formalization source | formalization/lean/PyProof/DependentCore.lean; Lean 4.37.0 |
+| Formalization source | formalization/lean/PyProof/DependentCore.lean, Phase02Rules.lean, Phase02Meta.lean; Lean 4.37.0 |
 | Review PR | [#9 — Stage I Phase 02](https://github.com/KaiArsano/Pyproof/pull/9) |
 
 ## 1. Executive disposition
 
-This submission provides a detailed candidate specification for the dependent core of the unified USDT calculus, a proposed universe-hierarchy decision record, a bounded Lean 4.37.0 reference formalization, an axiom-dependency report, a theorem/requirement crosswalk, and a Phase 02 work tracker.
+This submission provides the candidate dependent-core specification, a proposed universe-hierarchy decision record, an object-level context-indexed derivation relation for the declared Phase 02 fragment, bounded metatheory for universe stratification and the initial built-in families, an axiom-dependency report, a theorem/requirement crosswalk, and a Phase 02 work tracker.
 
 **Disposition: Phase 02 deliverables submitted for review; Phase 02 is not Accepted and is not Conditionally Accepted.**
 
-The required mathematical outputs have not all been gained. In particular, the current Lean artifact does not encode the full context-indexed USDT formation/typing derivation system and does not prove the general weakening and substitution theorems, object-level universe consistency/admissibility, or general inductive-definition admissibility. It checks selected algebraic and host-theory reference constructions only. The specification deliberately records these gaps rather than describing compilation as proof of the proposed calculus.
+The object-level rule-system gap identified by the review has been addressed for the explicitly declared Phase 02 fragment: PyProof.Phase02Rules.Derives now encodes context formation, type formation, typing, Π/Σ/identity, the named initial inductives and their dependent eliminators; Computation records the listed one-step computation rules. Phase02Meta proves strict sort-formation growth, exclusion of self-containing Type/Prop sorts, positivity certificates for the finite initial-family constructor shapes, and structural decrease for Nat/List/Vec. These are genuine mechanized results over the repository's object-level rule relation or its explicitly bounded finite certificate language. They do not prove derivation-preserving weakening/substitution (M017/M018/M002), full integrated universe consistency/admissibility (M003/M021), or a general user-defined inductive declaration checker and generated-eliminator admissibility theorem (M004). The Phase 02 gate therefore remains In Review.
 
 Phase 00 and Phase 01 PRs #7 and #8 are merged, but their repository gate reports and the governing plan/criteria remain In Review with maintainer dispositions pending. Phase 02 is therefore advanced as provisional research only. This report does not override the Phase Acceptance Criteria entry gate that Phase 01 must be accepted before Phase 02 acceptance.
 
@@ -29,8 +29,10 @@ The branch adds or updates:
 
 - `docs/math/phase-02/dependent-core.md`: candidate universe rules, Π/Σ/identity formation and typing, eliminators, computation equations, initial inductive families, positivity restrictions, termination policy, and theorem assessment.
 - `docs/decisions/ADR-PYP-003-universe-hierarchy.md`: proposed universe and closure policy; decision disposition remains Pending.
-- `formalization/lean/PyProof/DependentCore.lean`: bounded reference formalization for the sort algebra, host Π/Σ/identity examples, indexed vectors, a strict-positivity certificate grammar, a well-foundedness certificate interface, and syntax-level de Bruijn equations.
-- `formalization/lean/PyProof.lean`: axiom-dependency report for the named Phase 01 structural and Phase 02 reference theorems.
+- `formalization/lean/PyProof/DependentCore.lean`: proposed sort algebra, host Π/Σ/identity and indexed-vector examples, positivity certificate grammar, and termination-certificate interface.
+- `formalization/lean/PyProof/Phase02Rules.lean`: context-indexed object-level Judgment, Derives, and one-step Computation relations over the Phase 01 AST, including dependent Σ elimination via projections/substitution and Vec-cons computation.
+- `formalization/lean/PyProof/Phase02Meta.lean`: bounded proofs for strict universe growth/no self-containing sorts, positivity of the finite initial-family constructor inventory, and Nat/List/Vec structural decrease.
+- `formalization/lean/PyProof.lean`: expanded axiom-dependency report for the Phase 01 structural, Phase 02 rule, and bounded metatheory modules.
 - `docs/plans/phase-02-todo.md`: work tracker with outstanding proof and acceptance tasks.
 - A Phase 02 Lean workflow, documentation-index updates, controlled-document validation coverage, and theorem/open-question register updates.
 
@@ -69,15 +71,15 @@ The distinction in this table is deliberate: “specified” means a candidate r
 
 | Plan requirement | Evidence in this submission | Result gained? |
 |---|---|---|
-| Universe hierarchy and universe formation rules | Explicit candidate Prop/Type hierarchy and formation policy; Lean sort algebra checks the encoded successor/closure functions | **Partially.** Candidate rules are specified and small algebraic consequences checked; object-level universe admissibility/consistency is not proved. |
-| Dependent Π types | Formation/intro/application rules and β equation; host-level Lean Π example and β lemma | **Partially.** Specification and host example exist; no complete object-level derivation system or soundness proof. |
-| Dependent Σ types | Predicative formation, introduction, projections, derived dependent elimination through projections/substitution, projection computation, and candidate Σ-η; host-level Lean Σ examples/projection lemmas | **Partially.** Candidate rules are specified and host projections checked; Σ-η/conversion and object-level derivation/metatheory are unproved. |
-| Identity types and eliminator | Type-valued identity formation, reflexivity, J, motive binder order and β equation; host-level transport/J examples | **Partially.** Host construction checks; object-level typing/derivation and interaction with Phase 03 equality are not proved. |
-| Inductive types and indexed families | Candidate rules for Empty, Unit, Nat, List and Vec; a host-level indexed Vec example | **Partially.** The finite family specification exists; a general object-level inductive declaration checker and indexed-family admissibility theorem do not. |
-| Introduction, elimination and computation rules | Candidate rules for the listed Phase 02 constructors/eliminators; β/projection/J/iota equations | **Specified, not fully mechanized.** Rules are not implemented as a complete derivation relation and not proved sound. |
-| Substitution and context rules | Phase 01 renaming/substitution functions reused; syntax-level weakening and newest/older-variable substitution equations checked | **Not gained as a theorem.** M017/M018 judgment-preservation is unproved. |
-| Positivity/admissibility conditions | Explicit restricted shape grammar and a Lean proof rejecting recursive occurrences in function domains | **Partially.** The certificate grammar is checked; general inductive admissibility and generated-eliminator soundness are unproved. |
-| Termination conditions for type-level recursion | Structural-recursion policy and a well-foundedness certificate interface; arbitrary fixpoints excluded | **Partially.** Conditions are specified; no general termination/normalization theorem or effective checker is provided. |
+| Universe hierarchy and universe formation rules | Object-level SortFormation is consumed by Derives.sortFormation; Lean proves strict sort growth and excludes Typeᵢ : Typeᵢ and Prop : Prop; Π/Σ/identity closure policies are encoded | **Partially mechanized.** The local stratification result is proved; integrated consistency/admissibility for all eliminators and later extensions remains open (M003/M021). |
+| Dependent Π types | Object-level formation, introduction and application are constructors of Derives; β is in Computation; host Π β example remains | **Rules mechanized; metatheory partial.** The rule relation compiles, but M002/M017/M018 and full computation soundness are not proved. |
+| Dependent Σ types | Object-level formation/introduction/projections and a derived dependent eliminator via projection expansion/substitution are in Derives; projection β and Σ-η steps are in Computation | **Rules mechanized; metatheory partial.** Σ-η remains a one-step candidate computation rule, not the Phase 06 conversion algorithm; general preservation remains open. |
+| Identity types and eliminator | Object-level identity formation, reflexivity and J are constructors of Derives; J computation is in Computation; host transport/J examples remain | **Rules mechanized; metatheory partial.** Preservation and Phase 03 equality integration remain open. |
+| Inductive types and indexed families | Object-level rules for Empty, Unit, Nat, List, and indexed Vec plus eliminators/computation; finite initial-family constructor-shape positivity proofs | **Initial fragment mechanized.** General declaration parsing, parameter/index uniformity checking, generated-eliminator admissibility, and arbitrary indexed/mutual family proofs remain open (M004). |
+| Introduction, elimination and computation rules | Derives encodes the declared formation/typing rules and Computation the listed β/projection/J/iota/Boolean steps | **Mechanized rule relations; soundness not proved.** The relation is explicit and compiled, but not yet a complete verified kernel or a decidable conversion system. |
+| Substitution and context rules | Derives supplies explicit context and typing judgments; Phase 01 capture-avoiding renaming/substitution operations are reused | **Preservation not gained.** M017/M018 remain unproved for all Phase 02 rules; the presence of the derivation relation does not establish admissibility. |
+| Positivity/admissibility conditions | StrictlyPositive certificate grammar plus axiom-free certificates for the exact finite Empty/Unit/Nat/List/Vec/Identity field inventory | **Bounded initial-family result.** It does not implement a general declaration checker or prove arbitrary indexed-family/eliminator admissibility (M004). |
+| Termination conditions for type-level recursion | Structural recursion policy, well-foundedness-certificate interface, and host Nat/List/Vec strict-decrease lemmas | **Bounded evidence only.** This is not a general object-language recursion checker or normalization theorem; Phase 06 remains responsible for normalization/decidability. |
 
 ### 4.1 Proof-register disposition
 
@@ -94,35 +96,58 @@ None of these rows is promoted to Mechanized metatheory by this submission. The 
 
 ## 5. Formalization and verification evidence
 
-The Phase 02 research module imports `PyProof.CoreSyntax` and uses the repository-pinned Lean 4.37.0 toolchain with Lean core/Std only. It is not the PyProof product kernel and does not settle the project-wide proof-assistant choice in OPEN-PYP-004.
+The Phase 02 research formalization uses Lean 4.37.0, Lean core/Std only, and the shared Phase 01 syntax. It is not the PyProof product kernel and does not decide the project-wide research proof-assistant choice in OPEN-PYP-004.
 
-The module's claim boundaries are:
+### 5.1 Object-level rule relation
 
-- `SortFormation`, `piResultSort`, `sigmaResultSort`, `identityResultSort`, and `CumulativeSort`: bounded formalization of the proposed sort algebra, not a consistency theorem for object-level USDT.
-- `PiType`, `SigmaType`, `Identity`, `identityJ`, and `identityTransport`: selected host-theory dependent constructions and computation examples, not a derivation-preserving interpretation of the full USDT rules. The candidate object-level Σ-η conversion and derived eliminator are not proved by these host examples.
-- `ConstructorShape`, `RecFree`, `HasRecursiveOccurrence`, and `StrictlyPositive`: a restricted certificate grammar, not a complete parser/admissibility checker.
-- `TerminationCertificate`: well-foundedness evidence interface, not a general object-language recursion mechanism or normalization proof.
-- `weakenVariable`, `substituteNewestVariable`, and `substituteOlderVariable`: syntax equations, not weakening/substitution preservation for typing judgments.
+PyProof/Phase02Rules.lean defines one indexed Judgment family for context well-formedness, type formation, and term typing, together with an inductive Derives relation over the existing TypeExpr, Expr, Context, GlobalEnv, and namespace-sensitive lookup relations. It covers the Phase 02 base fragment: sort formation, ordinary type cumulativity (restricted away from sort expressions), Π, Σ, identity/J, global declarations, variables, lambda/application, pairs/projections, Empty/Unit/Nat/List/Vec, and the existing Bool/Int primitives. The same module defines Computation for the listed β, projection, J, iota, and Boolean steps.
 
-**Verified exact PR head:** `2134b18a5d359f0f6de997277b4d6604a27f9f60`.
+The dependent Σ eliminator is represented as a derived term using the existing projection and capture-avoiding substitution syntax. Its result motive is instantiated at the projection-expanded pair; the Σ-η step is recorded separately in Computation. This is a candidate one-step computation relation, not a complete Phase 06 definitional-equality/conversion algorithm.
+
+### 5.2 Bounded metatheory
+
+PyProof/Phase02Meta.lean proves:
+
+- sortFormationStrictGrowth, noTypeSelfFormation, and noPropSelfFormation: the object-level sort formation relation cannot form a Type universe in itself or any lower level and cannot form Prop in Prop.
+- initialFamiliesStrictlyPositive and initialFamilyAdmissible: the exact finite constructor-field shape inventory for Empty, Unit, Nat, List, Vec, and Type-valued Identity has certificates in the restricted StrictlyPositive grammar. This is not a parser, an executable decision procedure, or a general user-defined inductive declaration checker.
+- natPredecessorStrictlySmaller, listTailStrictlySmaller, and vectorPredecessorIndexStrictlySmaller: structural-decrease facts for the named host Nat/List/Vec measures. These facts support the stated structural policy but do not prove normalization of the object calculus.
+
+### 5.3 Claim boundaries
+
+- Derives: explicit object-level inference rules for the declared initial Phase 02 fragment; not proofs of weakening/substitution preservation or rule soundness.
+- Computation: a one-step relation for the listed constructs; not a complete conversion relation, closure algorithm, confluence theorem, or normalization proof.
+- SortFormation and the closure functions: the selected universe policy and local strict-growth properties; not consistency of the integrated calculus.
+- PiType, SigmaType, Identity, identityJ, and identityTransport: host-level reference constructions only.
+- ConstructorShape, RecFree, HasRecursiveOccurrence, StrictlyPositive, and InitialFamily: a finite certificate language for named built-ins, not a general inductive declaration language.
+- TerminationCertificate: a well-foundedness evidence interface, not a general object-language recursion checker or normalization proof.
+- weakenVariable, substituteNewestVariable, and substituteOlderVariable: syntax-level equations, not derivation-preserving weakening/substitution.
+
+**Verified exact PR head:** 41fa68ce71227a24459a6f35d5aadd559970c42f.
 
 | Check | Run | Result |
 |---|---:|---|
-| Phase 02 Lean 4.37.0 research formalization | [#52088690965](https://github.com/KaiArsano/Pyproof/actions/runs/52088690965) | **Success** |
-| Phase 01 structural formalization regression | [#52088690968](https://github.com/KaiArsano/Pyproof/actions/runs/52088690968) | **Success** |
-| Controlled documentation validation | [#52088691099](https://github.com/KaiArsano/Pyproof/actions/runs/52088691099) | **Success** |
-| PR inventory and evidence audit | [#52088690997](https://github.com/KaiArsano/Pyproof/actions/runs/52088690997) | **Success** |
+| Phase 02 Lean 4.37.0 formalization | [#52242488939](https://github.com/KaiArsano/Pyproof/actions/runs/52242488939) | **Success** |
+| Phase 01 structural formalization regression | [#52242488890](https://github.com/KaiArsano/Pyproof/actions/runs/52242488890) | **Success** |
+| Controlled documentation validation | [#52242488875](https://github.com/KaiArsano/Pyproof/actions/runs/52242488875) | **Success** |
+| PR inventory and evidence audit | [#52242488945](https://github.com/KaiArsano/Pyproof/actions/runs/52242488945) | **Success** |
 
-The Lean job verified Lean 4.37.0, passed the unfinished-proof-placeholder guard, completed `lake build`, and ran `lake env lean PyProof.lean`. The expanded axiom report found:
+The Phase 02 workflow verified Lean 4.37.0, rejected unfinished proof placeholders, built all modules, and printed the named axiom dependencies. The current bounded Phase 02 axiom results are:
 
-- No Lean-reported axiom dependencies for the named sort-formation/successor/Π-closure lemmas; the Type-valued identity formation lemmas; the Π β, Σ projection β, identity transport/J β, strict-positivity exclusion, and well-foundedness-certificate theorems.
-- `propext` and `Classical.choice` on the three Sigma closure/no-Prop closure theorems and the Type cumulativity/Prop-exclusion theorems.
-- `propext` on the indexed-vector map identity/composition lemmas and syntax-level weakening/substitution equations.
-- The Phase 01 lookup/M001/M024 theorem outputs continue to report Lean built-ins `propext`, `Classical.choice`, and `Quot.sound` as listed in the earlier Phase 01 report.
+| Theorem | Lean-reported dependencies |
+|---|---|
+| noTypeSelfFormation | None |
+| noPropSelfFormation | None |
+| sortFormationStrictGrowth | None |
+| initialFamiliesStrictlyPositive | None |
+| initialFamilyAdmissible | None |
+| natPredecessorStrictlySmaller | None |
+| listTailStrictlySmaller | None |
+| vectorPredecessorIndexStrictlySmaller | None |
+| typeCumulativeTransitive | propext, Classical.choice |
 
-The placeholder scan found no `sorry` or `admit` in the `PyProof` formalization directory. The output is a tool-generated axiom dependency report, not a proof of the mathematical soundness of the candidate USDT rules. All listed dependencies are Lean's built-in axioms; this submission adds no project-declared axioms. The exact named theorem dependencies are preserved in the workflow log linked above.
+The report intentionally preserves the built-in dependencies reported by Lean. A successful build establishes that these declarations type-check under Lean 4.37.0; it does not establish the soundness or consistency of the full USDT calculus. No sorry, admit, or project-declared axiom was added by these modules.
 
-A successful build establishes reproducibility and type-checking of these Lean declarations only. It does not prove the outstanding USDT-M002/M003/M004/M017/M018/M021 obligations and is not independent mathematical review or phase acceptance.
+The four successful checks establish reproducibility, regression compatibility, documentation conventions, and repository audit consistency on the stated exact PR head. They are not an independent mathematical review or a Phase 02 acceptance decision.
 
 ## 6. Dependencies, assumptions, and exclusions
 
@@ -142,7 +167,7 @@ A successful build establishes reproducibility and type-checking of these Lean d
 Phase 02 can be accepted only after:
 1. the Phase 00/Phase 01 entry foundations and current governance documents are dispositioned under the Phase Acceptance Criteria;
 2. the maintainer accepts or rejects ADR-PYP-003;
-3. a context-indexed object-level typing/formation derivation system is supplied for the declared rules;
+3. the new object-level derivation/computation relations are independently reviewed against the complete declared Phase 02 rule inventory;
 4. USDT-M002, M017, and M018 are proved for all applicable Phase 02 constructors and judgments;
 5. USDT-M003 and M021 universe admissibility/consistency obligations are proved under explicit assumptions;
 6. USDT-M004 general inductive admissibility is proved for the declared family/constructor language;
@@ -155,7 +180,8 @@ Until those conditions are met, this specification and Lean artifact are provisi
 
 - Baseline: `360c2cfc1eb1c6a93c38cf144d05645afcc09219`.
 - Branch: `research/phase02-dependent-foundation-2026-12`.
-- Formalization: `formalization/lean/PyProof/DependentCore.lean`.
+- Formalization: `formalization/lean/PyProof/DependentCore.lean`, `formalization/lean/PyProof/Phase02Rules.lean`, and `formalization/lean/PyProof/Phase02Meta.lean`.
+- Verified code head: `41fa68ce71227a24459a6f35d5aadd559970c42f`; exact-head checks are listed in Section 5.
 - Specification: `docs/math/phase-02/dependent-core.md`.
 - Decision proposal: `docs/decisions/ADR-PYP-003-universe-hierarchy.md`.
 - Work tracker: `docs/plans/phase-02-todo.md`.
@@ -165,4 +191,5 @@ Until those conditions are met, this specification and Lean artifact are provisi
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-27 | Initial Phase 02 completion/gate report with requirement-by-requirement result assessment and evidence boundaries |
+| 0.1.0 | 2026-12-27 | Initial Phase 02 proposal, gate report, and bounded host-level formalization |
+| 0.2.0 | 2026-12-28 | Added object-level context-indexed derivation and computation relations, bounded universe/initial-family metatheory, and exact-head CI/axiom evidence; kept general preservation, full consistency, general inductive admissibility, independent review, and governance gates open |
