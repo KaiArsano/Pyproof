@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE02-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Candidate universe hierarchy, Π/Σ/identity rules, initial inductive families, computation, admissibility, and Phase 02 proof obligations |
@@ -15,7 +15,7 @@
 
 Phase 02 supplies the dependent core of the single USDT syntax defined in [Phase 01](../phase-01/unified-calculus.md). It does not create a separate DTT kernel: the same TypeExpr, Expr, Context, de Bruijn discipline, global environment, and ordinary typing relation remain authoritative.
 
-**Disposition: candidate specification, object-level rule formalization, and bounded metatheory submitted for review; Phase 02 is not accepted.** The shared Phase 01 AST is now equipped with a context-indexed Judgment/Derives relation for the declared Phase 02 fragment, and a one-step Computation relation for its listed computation rules. Lean 4.37.0 also proves strict sort-formation growth, excludes Typeᵢ : Typeᵢ and Prop : Prop, certifies positivity for the exact finite initial-family field inventory, and proves structural decrease for the named Nat/List/Vec measures. General weakening/substitution preservation, integrated universe consistency/admissibility, and general inductive declaration admissibility remain unproved.
+**Disposition: candidate specification, object-level rule formalization, and bounded metatheory submitted for review; Phase 02 is not accepted.** The shared Phase 01 AST is equipped with a context-indexed Judgment/Derives relation and a one-step Computation relation. Lean 4.37.0 also proves object-level sort inversion/non-self-formation, typed declaration-checker soundness for a restricted inductive grammar, declaration and eliminator binder-profile checks for the six named initial families, and Nat-variable weakening/substitution base cases. General weakening/substitution preservation, integrated universe consistency/admissibility, and generated-eliminator typing/admissibility remain unproved.
 
 The phase is being advanced provisionally because the repository's Phase 00 and Phase 01 reports remain In Review and the Phase Acceptance Criteria require Phase 01 to be accepted before Phase 02 acceptance. Their merged PRs are not silently treated as accepted mathematical gates.
 
@@ -380,6 +380,8 @@ There is no introduction rule for Type-valued Empty. Elimination is:
 
 The target may be a well-formed proposition or Type. The rule does not create an inhabitant of Empty.
 
+The dependent recursor motive binds the eliminated scrutinee even though Empty has no constructor branches. The formal eliminator profile therefore has one motive binder and an empty branch list; this arity is checked in Phase02Meta.
+
 ### 5.2 Unit
 
 \[
@@ -579,18 +581,22 @@ These are computation/conversion rules for the named constructs. In particular, 
 
 ### 7.1 Declaration shape
 
-An admissible initial declaration must record:
-
+An admissible declaration must record:
 - its name and result universe;
-- parameter arity and the scope/type of each parameter;
-- index arity and the type of each index;
-- constructor names and field types;
-- the result family and constructor result indices;
-- the generated introduction/elimination rules and their computation equations;
+- its uniform parameter arity and parameter types;
+- its index arity and declared index types;
+- constructor names and left-to-right field telescopes;
+- recursive family arguments and constructor result indices;
+- the constructor branch telescope and dependent motive binder count;
+- the generated introduction/elimination rules and computation equations;
 - the elimination universe policy;
 - the structural recursive argument(s) used by each recursor.
 
-Parameters must be uniform across recursive constructor occurrences in the initial fragment. Indices may vary, but every constructor result index must be well formed and belong to the declared index family. A constructor may not smuggle in an unrelated result family or an ill-scoped index.
+Parameters must be uniform across recursive constructor occurrences in the initial fragment. Index arguments must have the declared index types. Constructor-local index binders may be used only in their own scope; earlier constructor fields may be referenced by later field types and result indices, but later fields may not be used prematurely. A constructor may not smuggle in an unrelated result family or ill-typed index.
+
+The executable checker now formalizes a restricted version of this record in Phase02Meta.lean: IndexType, IndexTerm, FieldType, ConstructorDeclaration, InductiveDeclaration, and EliminatorProfile. It checks uniform recursive parameter arguments, typed index arguments, left-to-right field scopes, result-index typing, positivity, and expected branch-binder arity. Proof-relevant TypedIndexArguments, AdmissibleField, and AdmissibleFieldTelescope relations are linked to the executable tests by soundness/completeness results.
+
+This is an explicit finite language, not an extensible parser for arbitrary USDT declarations. It currently supports natural-number and declared-parameter index types, local-index/earlier-field/zero/successor index expressions, and the field constructors listed in Phase02Meta.lean. Arbitrary dependent index expressions, mutually recursive or nested families, and richer variance declarations remain excluded.
 
 ### 7.2 Strict positivity
 
@@ -605,28 +611,36 @@ For a function field D→C, the recursive family may not occur in D; it may occu
 
 A declaration with a recursive occurrence in a function domain is rejected. An occurrence under an unsupported type constructor is not presumed positive: that constructor needs an explicit variance/positivity rule and a corresponding proof.
 
-The Lean artifact defines ConstructorShape, RecFree, HasRecursiveOccurrence, and StrictlyPositive. It proves that a recursion-free domain cannot contain a recursive occurrence and that a function field with a recursive domain occurrence cannot receive a StrictlyPositive certificate. This is a syntax-directed certificate discipline for the declared shape grammar, not yet a general checker for arbitrary user-defined USDT declarations.
+The Lean artifact defines ConstructorShape, RecFree, HasRecursiveOccurrence, and StrictlyPositive. recFreeShapeCheckSound and positiveShapeCheckSound prove that successful structural Boolean checks entail the corresponding certificate predicates. This is a syntax-directed certificate discipline for the declared grammar, not a general checker for arbitrary USDT declarations.
 
-### 7.3 Initial family admissibility
+### 7.3 Initial family declarations and checked profiles
 
 The initial declarations have these shapes:
 
 | Family | Parameters / indices | Recursive occurrence | Admissibility condition |
 |---|---|---|---|
-| Empty | none | none | no constructors; elimination only |
-| Unit | none | none | one nullary constructor |
-| Nat | none | none | successor recurses on its predecessor |
-| List A | uniform parameter A | List A in the cons tail | tail is a strict subterm |
-| Vec A n | uniform A; Nat index n | Vec A n in the cons tail, result index succ n | recursive tail has predecessor index |
-| Identity A a b | Type-valued carrier and two endpoints | no recursive field | one reflexivity constructor at equal endpoints |
+| Empty | no parameters or indices | none | no constructors; elimination motive still binds the scrutinee |
+| Unit | no parameters or indices | none | one nullary constructor |
+| Nat | no parameters or indices | Nat in successor field | predecessor is the recursive argument |
+| List A | one uniform parameter A | List A in the cons tail | recursive occurrence uses the same A; tail is a strict subterm |
+| Vec A n | uniform A; one Nat index n | Vec A n in the cons tail | recursive occurrence uses uniform A and predecessor index; constructor result index is successor |
+| Identity A a b | carrier parameter A; two indices of type A | no recursive field | reflexivity constructor returns equal endpoints |
 
-The host Lean declarations in DependentCore.lean check representative Π/Σ/identity and indexed-vector constructions using Lean's own kernel. This does not prove the soundness of a future USDT declaration checker or the admissibility of every possible indexed family.
+The checked initialDeclaration function gives explicit constructor/parameter/index signatures for these six families. initialDeclarationsAdmissible proves that each passes the restricted declaration checker. initialEliminatorProfilesAdmissible proves that the profile's branch binder counts agree with the field and recursive-hypothesis telescopes and that the motive binds all family indices followed by the scrutinee.
 
-### 7.4 Elimination
+The Empty case is important: a family can have zero constructors while its eliminator still has a motive with one scrutinee binder. The checker now distinguishes an empty branch telescope from an empty motive telescope.
 
-The proposed Type-valued initial families (Empty, Unit, Nat, List, Vec, and the Type-valued identity family) have large elimination: their dependent motive may be formed in `Prop` or any `Type_j`, subject to the formation policy and the positivity/admissibility proof. Each constructor branch must inhabit the motive instantiated at that constructor. This policy is explicit; it is not inferred merely from host Lean examples.
+These results provide bounded M004 evidence for the six initial declarations and the specific restricted grammar. They do not establish arbitrary indexed-family admissibility or the typing/soundness of each generated eliminator in the full Derives relation.
 
-This is not permission to eliminate an arbitrary proof of a proposition into arbitrary data. The allowed elimination rules for inductive declarations whose result sort is `Prop`, including the Phase 01 Truth/Falsity/disjunction syntax, are allocated to Phase 03. Phase 03 must specify the exact Prop-elimination restriction and its interaction with the STT/HOL fragment, proof-irrelevance choices, and consistency obligations.
+### 7.4 Generated eliminators and remaining obligation
+
+The candidate large-elimination policy allows the motive for a Type-valued initial family to be formed in Prop or any Type_j, subject to the formation and positivity conditions. Each constructor branch must inhabit the motive instantiated at that constructor.
+
+The current mechanized EliminatorProfile checks only the motive/branch binder arities associated with the declaration. It does not yet construct the complete dependent eliminator type and prove that its motive, constructor branches, induction hypotheses, and computation equations are derivable in Derives. M004 therefore remains In progress until that generated-eliminator typing/admissibility result is proved for every declaration admitted by the final language.
+
+### 7.5 Phase 03 boundary
+
+This large-elimination policy is not permission to eliminate an arbitrary proof of a proposition into arbitrary data. The allowed elimination rules for inductive declarations whose result sort is Prop, including the Phase 01 Truth/Falsity/disjunction syntax, are allocated to Phase 03. Phase 03 must specify the exact Prop-elimination restriction and its interaction with the STT/HOL fragment, proof-irrelevance choices, and consistency obligations.
 
 ## 8. Termination of type-level recursive definitions
 
@@ -717,10 +731,10 @@ Lean is an external research checker for these artifacts only. It is not the PyP
 | Dependent Π | Sections 3.3 and 4.2; Derives formation/introduction/application and Computation β rule | Object-level rules compiled; M002/M017/M018 and computation soundness pending |
 | Dependent Σ | Sections 3.4 and 4.3; Derives formation/pair/projections/derived eliminator and Computation projection/η rules | Object-level rules compiled; η as full conversion and derivation preservation remain open |
 | Identity and J | Sections 3.5 and 4.4; Derives identity formation/reflexivity/J and Computation J rule | Object-level rules compiled; preservation and Phase 03 equality integration remain open |
-| Inductive types and indexed families | Section 5; Derives rules for Empty/Unit/Nat/List/Vec and finite initial-family positivity certificates | Initial fragment is mechanized; general declaration checker and indexed-family admissibility remain incomplete |
+| Inductive types and indexed families | Sections 5 and 7; Derives rules, restricted typed declaration checker, checker soundness, initial declarations, and motive/branch binder profiles | Six named declarations pass the checker; arbitrary declaration support and generated-eliminator typing/admissibility remain incomplete |
 | Introduction/elimination/computation | Sections 4–6; Derives and Computation relations | Declared rules are mechanized; full soundness, confluence, and conversion remain later metatheory |
-| Substitution and context rules | Section 9; Derives context/typing judgments plus syntax operations | M017/M018 judgment-preservation proofs remain open |
-| Positivity/admissibility | Section 7; finite initial-family positivity certificates | Named initial shapes are certified; general indexed-inductive admissibility remains open (M004) |
+| Substitution and context rules | Section 9; Derives judgments, syntax operations, and Nat variable-rule M017/M018 base cases | Universal M017/M018 induction over all Phase 02 constructors remains open |
+| Positivity/admissibility | Section 7; typed field/index telescope checks and strict-positivity checker soundness | Restricted grammar and named initial families are checked; generated-eliminator typing and general declaration admissibility remain open (M004) |
 | Type-level termination | Section 8 and TerminationCertificate | Structural/well-founded conditions specified; normalization proof is Phase 06 |
 
 Mandatory proof-register rows are USDT-M002, M003, M004, M017, M018, and M021. Their statuses are updated in the Proof Register; none is promoted to Mechanized metatheory merely because the reference module builds.
@@ -753,11 +767,12 @@ Acceptance requires, at minimum:
 7. eligible independent mathematical review of the exact PR head, source, assumptions, and axiom report;
 8. the maintainer's explicit phase decision.
 
-The current submission supplies item 3, but does not satisfy items 1, 4–7. Therefore it does not claim the required mathematical results have all been gained.
+The current submission supplies item 3 and bounded subresults for items 4 and 6, but does not satisfy items 1, 4–7. Therefore it does not claim the required mathematical results have all been gained.
 
 ## 14. Change history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-27 | Initial Phase 02 dependent-core proposal, rule inventory, bounded Lean reference model, theorem mapping, and explicit acceptance boundary |
-| 0.2.0 | 2026-12-28 | Added object-level derivation/computation relations and bounded universe/initial-family metatheory; clarified the remaining preservation, consistency, admissibility, and acceptance obligations |
+| 0.2.0 | 2026-12-28 | Added object-level derivation/computation relations and bounded universe/initial-family metatheory |
+| 0.3.0 | 2026-12-28 | Added typed restricted declaration/index checking, checker soundness, initial recursor profiles including Empty motive arity, and bounded Nat-variable preservation cases; clarified generated-eliminator and universal preservation obligations |
