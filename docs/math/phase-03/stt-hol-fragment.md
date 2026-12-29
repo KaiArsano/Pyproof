@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE03-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Selected simple type theory / higher-order logic fragment, its inclusion in USDT, logical assumptions, and theorem boundaries |
@@ -168,7 +168,7 @@ The M005 result now establishes derivation preservation for the independently ge
 - an explicit account of the added Prop rules and their elimination restrictions;
 - an independent conservativity argument or a counter-result.
 
-This is the documented-limitation route explicitly allowed by the Phase Acceptance Criteria. M006 remains In progress until the Project Maintainer accepts the exact comparison scope and limitation. No counterexample or conservativity proof is claimed or required if that documented-limitation route is approved.
+This is the documented-limitation route explicitly allowed by the Phase Acceptance Criteria. **The Project Maintainer approved this exact M006 scope and limitation on 2026-12-29.** M006 is therefore conditionally satisfied by the documented-limitation route; it is not a conservativity or reflection theorem. No counterexample or conservativity proof is claimed. The restriction is that neither this phase nor downstream documentation may claim conservativity without a separate theorem and review.
 
 ## 8. Theorem and requirement crosswalk
 
@@ -197,7 +197,7 @@ This is the documented-limitation route explicitly allowed by the Phase Acceptan
 
 **Phase 03: In Review; not Accepted and not Conditionally Accepted.**
 
-The phase-specific rules, specification, assumption policy, independent source calculus, and mechanized M005 preservation result are submitted. Acceptance remains gated by eligible independent mathematical review of the exact source/target rule mapping and axiom report; the Project Maintainer's disposition of ADR-PYP-004; and explicit acceptance of the exact documented-limitation route for M006 (a conservativity theorem is not mandatory if that route is approved). No classical extension is adopted, so M020 does not require an extension-soundness proof for this base fragment. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; stale historical labels are synchronization work only.
+The Project Maintainer has approved ADR-PYP-004 v0.2.0 and the exact documented-limitation route for M006 on 2026-12-29. These governance decisions settle the base logical policy and M006's bounded claim; they do not constitute independent verification of M005. **Phase 03 remains In Review, not Accepted**, because the mandatory eligible independent mathematical review of the exact source/target rule mapping and axiom report is still outstanding. No classical extension is adopted, so no extension-soundness theorem is due for this base fragment. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; stale historical labels are synchronization work only.
 
 ## 11. Change history
 
@@ -205,3 +205,4 @@ The phase-specific rules, specification, assumption policy, independent source c
 |---|---|---|
 | 0.1.0 | 2026-12-28 | Initial Phase 03 STT/HOL fragment, propositional rules, identity inclusion, assumption policy, and explicit conservativity boundary |
 | 0.2.0 | 2026-12-29 | Added independent `STTDerives`, sort-disciplined source classifiers, rule-by-rule typing/derivation preservation, source computation preservation, and maintainer-confirmed Phase 00–02 entry synchronization |
+| 0.3.0 | 2026-12-29 | Recorded Project Maintainer approval of ADR-PYP-004 and M006's documented-limitation route; retained the independent-review gate for Phase 03 acceptance |
