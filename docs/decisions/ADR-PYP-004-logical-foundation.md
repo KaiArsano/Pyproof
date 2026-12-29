@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document ID | DEC-PYP-ADR-004 |
-| Version | 0.1.0 |
-| Status | In Review |
-| Decision disposition | Pending |
+| Version | 0.2.0 |
+| Status | Approved |
+| Decision disposition | Approved by Project Maintainer |
 | Owner | Project Maintainer |
 | Approver | Project Maintainer |
-| Date | 2026-12-28 |
+| Date | 2026-12-29 |
 | Scope | Phase 03 source logic, classical principles, equality, and extensionality |
 
 ## 1. Context
@@ -45,11 +45,20 @@ The selected higher-order fragment may quantify over function types and use high
 - Phase 07 must prove soundness/consistency of any later adopted logical extension under its explicit assumptions.
 - This proposal does not itself prove consistency of the Phase 03/USDT calculus.
 
-## 6. Decision status and review
+## 6. Maintainer decision and review
 
-**Decision disposition: Pending.** The Project Maintainer must accept or reject this proposal, record the date and rationale, and synchronize the open-question register and specification. Until then, the rule set is a reviewable proposal, not approved governance.
+**Decision disposition: Approved by the Project Maintainer on 2026-12-29.** Option 1 is adopted: the mandatory Phase 03 base is intuitionistic and intensional. Excluded middle, choice, double-negation elimination, function extensionality, propositional extensionality, proof irrelevance, and UIP/K are not adopted as base assumptions or rules. The distinction between definitional equality, Type-valued identity, and Prop-valued equality is retained. Any future classical or extensional extension must be named, have its assumptions and semantic consequences recorded, and satisfy separate soundness/consistency obligations before use.
+
+This approval settles the governance choice for the Phase 03 base; it does not prove consistency of USDT, discharge M020 for any future extension, independently verify M005, or by itself accept Phase 03 as a whole. The mandatory independent mathematical review of the source-to-target preservation evidence remains outstanding.
 
 The authoring agent materially contributed this proposal and cannot count its own work as independent review.
+
+## 7. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0 | 2026-12-28 | Initial logical-foundation proposal |
+| 0.2.0 | 2026-12-29 | Project Maintainer approved the intuitionistic/intensional base and documented future-extension conditions |
 
 ## 7. Related records
 
