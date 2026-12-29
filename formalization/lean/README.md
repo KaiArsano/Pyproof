@@ -140,6 +140,6 @@ axioms. No conservativity theorem is claimed for M006; the specification
 records the permitted documented-limitation route, pending maintainer
 acceptance.
 
-The base logical policy is intuitionistic. Excluded middle and choice are
+The base logical policy is intuitionistic and intensional, adopted in approved ADR-PYP-004 v0.2.0 (2026-12-29). Excluded middle and choice are
 only candidates for future named extensions; function extensionality,
 propositional extensionality, proof irrelevance, and UIP/K are not adopted.
