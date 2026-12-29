@@ -161,10 +161,10 @@ This is no longer the previous conditional wrapper: a target typing derivation i
 
 No conservativity or reflection theorem is claimed.
 
-The current result establishes only that a derivation already represented in the selected shared-AST fragment remains a derivation under the identity inclusion. It does **not** establish that adding the Phase 03 logical constructors or other USDT features cannot prove new propositions expressible in an earlier DTT-only fragment. That stronger claim requires:
-- a precisely frozen source and target language;
+The M005 result now establishes derivation preservation for the independently generated source STT/HOL derivations. It does **not** establish conservativity: it does not show that adding the Phase 03 logical constructors or other USDT features cannot prove new propositions expressible in a frozen earlier DTT-only fragment. A stronger conservativity theorem would require:
+- a precisely frozen source and target comparison language;
 - a conversion/normalization theorem for the relevant fragment (Phase 06);
-- integrated logical and universe consistency/admissibility results (Phase 07 and unresolved Phase 02 obligations);
+- integrated logical and universe admissibility results under the selected foundation (Phase 07);
 - an explicit account of the added Prop rules and their elimination restrictions;
 - an independent conservativity argument or a counter-result.
 
@@ -174,7 +174,7 @@ This is the documented-limitation route explicitly allowed by the Phase Acceptan
 
 | Plan item | Artifact / rule | Evidence class | Result and limitation |
 |---|---|---|---|
-| Non-dependent functions/products | `TypeExpr.pi/sigma` with weakened constant codomain; `STTTypeFragment.function/product` | Formal specification and Lean type-level predicate | Defined as abbreviations; no separate constructors |
+| Non-dependent functions/products | `TypeExpr.pi/sigma` with weakened constant codomain; `STTDataTypeFragment.function/product` | Formal specification and Lean type-level predicate | Defined as abbreviations; no separate constructors |
 | Higher-order functions/quantification | Non-dependent Π/Σ plus `universal`/`existential`; `STTDerives` formation and typing rules | Independent source derivations and target rule mappings | Function-domain quantification is admitted; source typing preservation is proved by induction |
 | Prop/Bool relationship | Phase 03 Prop formation vs Phase 02 Bool data rules | Object-level inference rules | Explicit separation; no implicit coercion |
 | Classical status | Logical assumption register and ADR-PYP-004 | Decision proposal | Intuitionistic base; no classical axiom adopted |
@@ -184,7 +184,7 @@ This is the documented-limitation route explicitly allowed by the Phase Acceptan
 
 ## 9. Assumptions, exclusions, dependencies, and risks
 
-- The universe policy and impredicative Π-into-Prop rule depend on pending ADR-PYP-003 and open Phase 02 obligations.
+- The universe policy and impredicative Π-into-Prop rule use the Phase 02 selected hierarchy; ADR-PYP-003 remains a separate governance record requiring maintainer disposition.
 - The selected STT/HOL fragment is intentionally intuitionistic and intensional.
 - No choice, excluded middle, extensionality, proof irrelevance, UIP/K, or equality reflection is silently included.
 - No unrestricted Prop elimination into Type is included.
@@ -197,7 +197,7 @@ This is the documented-limitation route explicitly allowed by the Phase Acceptan
 
 **Phase 03: In Review; not Accepted and not Conditionally Accepted.**
 
-The phase-specific rules, specification, assumption policy, and initial inclusion artifact are submitted. Acceptance remains gated by eligible independent mathematical review of the exact source/target rule mapping and axiom report; the Project Maintainer's disposition of ADR-PYP-004; and explicit acceptance of the exact documented-limitation route for M006 (a conservativity theorem is not mandatory if that route is approved). No classical extension is adopted, so M020 does not require an extension-soundness proof for this base fragment. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; stale historical labels are synchronization work only.
+The phase-specific rules, specification, assumption policy, independent source calculus, and mechanized M005 preservation result are submitted. Acceptance remains gated by eligible independent mathematical review of the exact source/target rule mapping and axiom report; the Project Maintainer's disposition of ADR-PYP-004; and explicit acceptance of the exact documented-limitation route for M006 (a conservativity theorem is not mandatory if that route is approved). No classical extension is adopted, so M020 does not require an extension-soundness proof for this base fragment. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; stale historical labels are synchronization work only.
 
 ## 11. Change history
 
