@@ -44,7 +44,7 @@
 - [Decision Records](decisions/README.md)
 - [ADR-PYP-001: Rust Kernel Assurance](decisions/ADR-PYP-001-kernel-assurance.md)
 - [ADR-PYP-003: Proposed Universe Hierarchy](decisions/ADR-PYP-003-universe-hierarchy.md)
-- [ADR-PYP-004: Proposed Logical Foundation](decisions/ADR-PYP-004-logical-foundation.md)
+- [ADR-PYP-004: Approved Logical Foundation](decisions/ADR-PYP-004-logical-foundation.md)
 - [Audit Records](audits/README.md)
 
 ## Document status
