@@ -49,7 +49,7 @@ No Rust kernel, Python frontend, implementation trust-base, or product feature i
 | Functional/propositional extensionality | Not assumed; UIP/K, proof irrelevance, and equality reflection also not assumed |
 | STT embedding | Identity inclusion over shared AST with independent `STTDerives` source formation/typing relation |
 | Typing/derivation preservation | `sttEmbeddingPreservesDerivations` inducts over every independent source constructor; `sttEmbeddingPreservesTyping` is its typing specialization; M005 is Mechanized metatheory pending independent review |
-| Conservativity | Exact limitation documented; no conservativity proof or counter-result; M006 remains In progress |
+| Conservativity | Exact limitation documented and approved by the Project Maintainer on 2026-12-29; no conservativity proof or counter-result is claimed; M006 is Conditionally accepted through the documented-limitation route |
 
 ## 4. Mechanization and verification
 
