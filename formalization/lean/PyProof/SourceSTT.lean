@@ -601,9 +601,22 @@ STTDerives constructors; no target typing derivation is an input to the theorem.
 -/
 theorem sttEmbeddingPreservesDerivations {n : Nat} {judgment : Judgment n}
     (source : STTDerives judgment) : Derives judgment := by
-  induction source <;>
+  induction source
+  case functionFormation nSource environment context domain codomain domainLevel codomainLevel
+      hContext hDomain hCodomain ihContext ihDomain ihCodomain =>
+    exact Derives.piFormation
+      (domainSort := .type domainLevel)
+      (codomainSort := .type codomainLevel)
+      ihContext ihDomain ihCodomain
+  case disjunctionElimination nSource environment context left right motive
+      leftCase rightCase proof hContext hLeft hRight hMotive hLeftCase hRightCase hProof
+      ihContext ihLeft ihRight ihMotive ihLeftCase ihRightCase ihProof =>
+    exact Derives.phase03DisjunctionElimination
+      (left := left) (right := right) (motive := motive)
+      (leftCase := leftCase) (rightCase := rightCase) (proof := proof)
+      ihContext ihLeft ihRight ihMotive ihLeftCase ihRightCase ihProof
+  all_goals
     first
-    | (apply Derives.piFormation <;> assumption)
     | (apply Derives.sigmaFormation <;> assumption)
     | (apply Derives.phase03TruthIntroduction <;> assumption)
     | (apply Derives.phase03TruthElimination <;> assumption)
@@ -613,7 +626,6 @@ theorem sttEmbeddingPreservesDerivations {n : Nat} {judgment : Judgment n}
     | (apply Derives.phase03ConjunctionRight <;> assumption)
     | (apply Derives.phase03DisjunctionLeft <;> assumption)
     | (apply Derives.phase03DisjunctionRight <;> assumption)
-    | (apply Derives.phase03DisjunctionElimination <;> assumption)
     | (apply Derives.phase03ImplicationIntroduction <;> assumption)
     | (apply Derives.phase03ImplicationElimination <;> assumption)
     | (apply Derives.phase03EquivalenceIntroduction <;> assumption)
