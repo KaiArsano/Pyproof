@@ -625,7 +625,7 @@ theorem sttEmbeddingPreservesDerivations {n : Nat} {judgment : Judgment n}
     | (apply Derives.phase03ExistentialElimination <;> assumption)
     | (apply Derives.phase03PropositionalEqualityReflexivity <;> assumption)
     | (apply Derives.phase03PropositionalEqualityEliminator <;> assumption)
-    | (constructor <;> assumption)
+    | (constructor! <;> assumption)
 
 /-- Typing is preserved by the identity embedding of the shared syntax. -/
 theorem sttEmbeddingPreservesTyping {n : Nat}
