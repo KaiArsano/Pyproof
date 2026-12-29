@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE03-REPORT-001 |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2026-12-29 |
@@ -19,7 +19,7 @@
 
 This submission defines the selected intuitionistic/intensional STT/HOL fragment over the shared USDT AST, adds object-level logical formation/typing/computation rules, and adds a separate source inference system in `SourceSTT.lean`. `STTDerives` has independent source formation and typing constructors; no target typing derivation is included in a source derivation. The identity embedding is now accompanied by a Lean induction proof mapping every source derivation rule to a target `Derives` rule.
 
-M005 is mechanized at code snapshot `2abb2d7b6a55b6f21be454c4ea57340ca46e7c6a`: the Phase 03 Lean workflow passed (run [#52464016097](https://github.com/KaiArsano/Pyproof/actions/runs/52464016097)), as did Phase 01 and Phase 02 regressions. The source/target theorem is still awaiting eligible independent mathematical review. M006 has a precise documented limitation; the plan permits this route in lieu of a conservativity theorem, subject to explicit maintainer acceptance. No classical extension is adopted.
+M005 is mechanized at code snapshot `2abb2d7b6a55b6f21be454c4ea57340ca46e7c6a`: the Phase 03 Lean workflow passed (run [#52464016097](https://github.com/KaiArsano/Pyproof/actions/runs/52464016097)), as did Phase 01 and Phase 02 regressions. The source/target theorem is still awaiting eligible independent mathematical review. M006 has a precise documented limitation, explicitly approved by the Project Maintainer on 2026-12-29; the plan permits this route in lieu of a conservativity theorem. ADR-PYP-004 v0.2.0's intuitionistic/intensional policy was also approved on 2026-12-29. No classical extension is adopted.
 
 The Project Maintainer has confirmed Phases 00, 01, and 02 complete and reviewed. That decision satisfies the Phase 03 entry foundation. Older Phase 02 status/report fields that still say In Review or In progress are documentation synchronization issues, not outstanding Phase 03 entry blockers; this PR does not reopen those phases.
 
@@ -62,14 +62,14 @@ No independent verifier has reviewed this authored evidence in this report. The 
 ## 5. Proof register mapping
 
 - **USDT-M005 — Mechanized metatheory:** `SourceSTT.STTDerives` is an independent source formation/typing relation over the common AST. `sttEmbeddingPreservesDerivations` proves by induction over its source constructors that each source judgment yields the corresponding target `Derives` judgment; no target typing derivation is an input. The Lean 4.37.0 report lists host dependencies `propext`, `Classical.choice`, and `Quot.sound`. Independent mathematical review remains due.
-- **USDT-M006 — In progress / maintainer disposition pending:** no conservativity/reflection theorem or counter-result is claimed. The exact boundary is documented. The Phase Acceptance Criteria permit this explicit-limitation route instead of a theorem, subject to maintainer acceptance of its comparison scope.
-- **USDT-M020 — Proposed / not discharged:** the base fragment adopts no classical extension. A future named extension requires explicit axiom registration and separate soundness/consistency results.
+- **USDT-M006 — Conditionally accepted by documented limitation:** no conservativity/reflection theorem or counter-result is claimed. The exact boundary and no-overclaim restriction are documented in the Phase 03 specification. The Project Maintainer approved this route and its exact scope on 2026-12-29; a later conservativity claim requires a separate theorem and review.
+- **USDT-M020 — Base-policy decision approved; no extension active:** ADR-PYP-004 v0.2.0 adopts an intuitionistic/intensional base. No classical or extensional extension is adopted; a future extension requires explicit axiom registration and separate soundness/consistency results.
 
 Phases 00–02 are complete and reviewed by explicit maintainer decision. Any older Phase 02 report/proof-register statuses that conflict with that decision are historical metadata awaiting synchronization; they are not Phase 03 entry blockers. This PR does not re-open or reclassify Phase 02 theorem evidence.
 
 ## 6. Assumptions, exclusions, and downstream restrictions
 
-- ADR-PYP-003 (universe hierarchy) is still Pending on the baseline; use of its proposed Π-into-Prop rule is provisional.
+- ADR-PYP-003 (universe hierarchy) is a separate decision record; this Phase 03 approval does not silently revise it.
 - ADR-PYP-002 (gradual typing) is still Pending; this phase makes no gradual typing claim.
 - Prop elimination is restricted to Prop in the new Truth/Falsity/disjunction/existential rules.
 - No full Prop/Type consistency, STT conservativity, normalization, confluence, algorithmic conversion, or calculus soundness is claimed.
@@ -80,7 +80,7 @@ Phases 00–02 are complete and reviewed by explicit maintainer decision. Any ol
 
 **Decision: In Review — no acceptance requested or implied by this report.**
 
-Required next evidence: final-head Lean and documentation workflows; eligible independent mathematical review of the exact source/specification/axiom record; maintainer disposition of ADR-PYP-004; explicit acceptance of the documented-limitation route for M006; and the Project Maintainer's explicit Phase 03 decision. M005 is mechanized and awaits independent review. The Phase 00–02 entry foundation is satisfied by maintainer decision; historical status synchronization is not an acceptance blocker.
+The Project Maintainer has approved the Phase 03 base logical policy (ADR-PYP-004) and the exact M006 documented-limitation route on 2026-12-29. **Phase 03 remains In Review, not Accepted**, because an eligible independent mathematical reviewer has not yet examined the exact source/target mapping, specification, and axiom report. M005 is mechanized and awaits that review. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; historical status synchronization is not an acceptance blocker. The authoring agent cannot count its own work as independent verification.
 
 ## 8. Change history
 
@@ -88,3 +88,4 @@ Required next evidence: final-head Lean and documentation workflows; eligible in
 |---|---|---|
 | 0.1.0 | 2026-12-28 | Initial report of Phase 03 rules, embedding scope, theorem status, and acceptance limitations |
 | 0.2.0 | 2026-12-29 | Replaced conditional inclusion with independent source calculus and mechanized preservation; corrected Phase 00–02 entry-status wording and exact-head CI evidence |
+| 0.3.0 | 2026-12-29 | Recorded Project Maintainer approval of ADR-PYP-004 and M006's documented-limitation route; retained the mandatory independent-review gate |
