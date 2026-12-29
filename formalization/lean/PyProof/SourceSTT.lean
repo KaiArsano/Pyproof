@@ -601,7 +601,31 @@ STTDerives constructors; no target typing derivation is an input to the theorem.
 -/
 theorem sttEmbeddingPreservesDerivations {n : Nat} {judgment : Judgment n}
     (source : STTDerives judgment) : Derives judgment := by
-  induction source <;> constructor <;> assumption
+  induction source <;>
+    first
+    | (apply Derives.piFormation <;> assumption)
+    | (apply Derives.sigmaFormation <;> assumption)
+    | (apply Derives.phase03TruthIntroduction <;> assumption)
+    | (apply Derives.phase03TruthElimination <;> assumption)
+    | (apply Derives.phase03FalsityElimination <;> assumption)
+    | (apply Derives.phase03ConjunctionIntroduction <;> assumption)
+    | (apply Derives.phase03ConjunctionLeft <;> assumption)
+    | (apply Derives.phase03ConjunctionRight <;> assumption)
+    | (apply Derives.phase03DisjunctionLeft <;> assumption)
+    | (apply Derives.phase03DisjunctionRight <;> assumption)
+    | (apply Derives.phase03DisjunctionElimination <;> assumption)
+    | (apply Derives.phase03ImplicationIntroduction <;> assumption)
+    | (apply Derives.phase03ImplicationElimination <;> assumption)
+    | (apply Derives.phase03EquivalenceIntroduction <;> assumption)
+    | (apply Derives.phase03EquivalenceLeft <;> assumption)
+    | (apply Derives.phase03EquivalenceRight <;> assumption)
+    | (apply Derives.phase03UniversalIntroduction <;> assumption)
+    | (apply Derives.phase03UniversalElimination <;> assumption)
+    | (apply Derives.phase03ExistentialIntroduction <;> assumption)
+    | (apply Derives.phase03ExistentialElimination <;> assumption)
+    | (apply Derives.phase03PropositionalEqualityReflexivity <;> assumption)
+    | (apply Derives.phase03PropositionalEqualityEliminator <;> assumption)
+    | (constructor <;> assumption)
 
 /-- Typing is preserved by the identity embedding of the shared syntax. -/
 theorem sttEmbeddingPreservesTyping {n : Nat}
