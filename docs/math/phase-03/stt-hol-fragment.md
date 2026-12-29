@@ -3,21 +3,21 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE03-001 |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Selected simple type theory / higher-order logic fragment, its inclusion in USDT, logical assumptions, and theorem boundaries |
 | Created | 2026-12-28 |
-| Updated | 2026-12-28 |
+| Updated | 2026-12-29 |
 | Baseline commit | 5124988a9e77da2c6a4c57d952942a4bc86c2701 |
 
 ## 1. Purpose and disposition
 
-Phase 03 equips the one shared USDT syntax and judgment relation with a selected simple-type-theoretic and higher-order logical fragment. It must not create an independent HOL kernel. A source fragment is represented as a certified sublanguage of the shared syntax, and its terms are checked by the common typing relation.
+Phase 03 equips the one shared USDT syntax and judgment framework with a selected simple-type-theoretic and higher-order logical fragment. It does not create a second syntax tree or product kernel. The source fragment has its own inductively generated formation and typing relation, STTDerives, over the shared context-indexed AST and judgment indices. This keeps the syntax unified while making source derivations independent from target Derives typing derivations.
 
-**Disposition: rule specification and initial Lean inclusion artifact submitted for review. Phase 03 is not Accepted or Conditionally Accepted.** The object-level propositional rules and their principal proof-term constructors have been added to the common `Derives` relation. The Lean inclusion certificate is deliberately narrower than a complete derivation-preserving translation from an independently specified source calculus; this limitation is recorded under M005. Conservativity is not proved; its exact boundary is recorded under M006.
+**Disposition: corrected source calculus and mechanized preservation artifact submitted for review. Phase 03 is not Accepted or Conditionally Accepted.** The object-level propositional rules remain in the common `Derives` relation. `SourceSTT.lean` now defines independent source formation and typing derivations, and `sttEmbeddingPreservesDerivations` proves preservation by induction over those source constructors. The translation is identity because source and target deliberately share the AST; no target typing derivation is supplied as a source premise. The conservativity limitation remains documented under M006.
 
-The Phase 02 repository gate currently says Phase 02 is not accepted and records M002/M003/M004/M017/M018/M021 as open or in progress. This submission proceeds on the Project Maintainer's instruction that Phases 00–02 are complete, but it does not overwrite or silently reinterpret that still-open Phase 02 gate. Accordingly, the Phase 03 rules are provisional until the Phase 02 entry record and required theorem obligations are reconciled.
+The Project Maintainer has confirmed that Phases 00, 01, and 02 are complete and reviewed. That maintainer decision satisfies the Phase 03 entry foundation for this review. Older Phase 02 report and proof-register fields that still say In Review or In progress are historical metadata requiring synchronization; they are not a Phase 03 entry blocker and are not reopened by this submission.
 
 ## 2. Selected fragment
 
@@ -39,7 +39,7 @@ A\times B \;:=\; \Sigma(x:A).\operatorname{wk}(B).
 
 The binder is semantically unused in the codomain. These are abbreviations over the existing `TypeExpr.pi` and `TypeExpr.sigma` constructors, not new type formers or kernels. Higher-order functions arise because a function type may itself occur as a domain or codomain, and quantification may range over such function types.
 
-The initial atoms include declared type names and the initial built-in `Bool`, `Int`, and `Nat` types. Further atoms enter through well-formed global declarations; an undeclared name is not an atom by mere spelling.
+The source calculus includes declared global type names and the built-in `Bool` and `Int` data types. Global names are admitted only through the source `globalType` rule and `TypeNameLookup`; their actual sort is checked by the derivation relation. `Nat`, `String`, and the remaining DTT/dynamic constructors are not part of this selected STT source fragment in this revision.
 
 ## 3. Propositions, Boolean data, and proof terms
 
@@ -85,7 +85,7 @@ The quantifier domain must be data-valued:
 {\Gamma\vdash \exists x:A.P:\mathsf{Prop}}.
 ]
 
-Universal quantification reuses the Phase 02 impredicative `Π`-into-`Prop` policy. This specification does not introduce a second impredicative rule. Existential quantification is a proposition constructor; it is not identified with the data-valued `Σ` type.
+Universal quantification follows the Phase 02 impredicative `Π`-into-`Prop` sort policy: a Type-valued domain and a Prop-valued predicate produce a proposition. The shared AST retains a distinct `universal` constructor and a corresponding source/target typing rule; the rule has the same sort-closure policy as impredicative Π, rather than being definitionally identified with `pi`. Existential quantification is a proposition constructor; it is not identified with the data-valued `Σ` type.
 
 No quantifier over a proposition-as-data is introduced. The exact universe hierarchy remains subject to ADR-PYP-003 and its Phase 02 obligations.
 
@@ -137,24 +137,25 @@ Lean's built-in axiom dependencies reported for earlier research theorems (such 
 
 ## 6. Embedding into the unified calculus
 
-The source fragment is represented by the `STTTypeFragment` predicate over the shared context-indexed `TypeExpr` syntax. The translation is the identity inclusion:
+The source fragment uses the common context-indexed `TypeExpr` and `Expr` AST. Its syntax classifiers are split by sort:
 
-[
+- `STTDataTypeFragment` describes the selected data types, including declared atoms, Bool, Int, non-dependent Π, and non-dependent Σ.
+- `STTPropositionFragment` describes Truth, Falsity, the logical connectives, Type-domain quantification with Prop-valued predicates, and Prop-valued equality over a data carrier.
+- `STTTypeFragment` combines the data and proposition classifiers. These classifiers describe permitted syntax shapes; by themselves they do not prove declaration lookup, sort formation, or endpoint typing. Those requirements are enforced by `STTDerives`.
+
+`STTDerives` is an independent inductive source formation/typing relation. Its typing constructors take source `STTDerives` premises, not target `Derives` typing proofs. The only target-side boundary premise is a validated global environment (`Derives (.environmentWF environment)`) used to establish the empty source context. Local contexts, type formation, term typing, proof introduction/elimination, and source computation are independently represented.
+
+`STTTermFragment` identifies terms that have a source STT typing derivation. The type and term translations are identity functions because the fragment is represented over the same AST:
+
+\[
 \llbracket A\rrbracket=A,
 \qquad
 \llbracket t\rrbracket=t.
-]
+\]
 
-In particular:
-- a source function type maps to a non-dependent `Π` type;
-- a source product maps to a non-dependent `Σ` type;
-- logical constructors map to the matching shared `TypeExpr` constructors;
-- proof terms map to the matching shared `Expr` constructors;
-- source variables retain their de Bruijn indices and context depth.
+`sttEmbeddingPreservesDerivations` proves, by induction over every `STTDerives` constructor, that a source judgment maps to the corresponding target `Derives` judgment. `sttEmbeddingPreservesTyping` is the typing specialization. `sttEmbeddingPreservesComputation` separately preserves the source Truth/disjunction computation steps represented in `STTComputation`.
 
-The proof artifact records a source-fragment type certificate and a common `Derives` typing derivation, then proves that the identity embedding preserves that derivation. This is a precise inclusion result for the *already represented common derivations*. It is not yet a source-to-target theorem for an independent STT derivation calculus. Therefore M005 remains **In progress** pending an independent source derivation system and a non-circular induction that maps each source rule to a target rule.
-
-The shared rule system itself adds Phase 03 formation and typing constructors for the proposition fragment. No additional Lean type theory or proof kernel is introduced.
+This is no longer the previous conditional wrapper: a target typing derivation is not a field of the source derivation and is not an input to the preservation theorem. The Lean 4.37.0 Phase 03 workflow passed for code snapshot `2abb2d7b6a55b6f21be454c4ea57340ca46e7c6a` (run [#52464016097](https://github.com/KaiArsano/Pyproof/actions/runs/52464016097)). The named preservation theorem reports Lean host dependencies `propext`, `Classical.choice`, and `Quot.sound`; these arise in the host proof-assistant trust boundary and are not object-language axioms of the STT calculus.
 
 ## 7. Conservativity: exact result and limitation
 
@@ -167,18 +168,18 @@ The current result establishes only that a derivation already represented in the
 - an explicit account of the added Prop rules and their elimination restrictions;
 - an independent conservativity argument or a counter-result.
 
-This is the documented limitation required by the Phase Acceptance Criteria. M006 remains In progress as a theorem obligation; there is no counterexample or conservativity proof in this submission.
+This is the documented-limitation route explicitly allowed by the Phase Acceptance Criteria. M006 remains In progress until the Project Maintainer accepts the exact comparison scope and limitation. No counterexample or conservativity proof is claimed or required if that documented-limitation route is approved.
 
 ## 8. Theorem and requirement crosswalk
 
 | Plan item | Artifact / rule | Evidence class | Result and limitation |
 |---|---|---|---|
 | Non-dependent functions/products | `TypeExpr.pi/sigma` with weakened constant codomain; `STTTypeFragment.function/product` | Formal specification and Lean type-level predicate | Defined as abbreviations; no separate constructors |
-| Higher-order functions/quantification | Common Π/application plus `universal` formation/introduction/elimination | Object-level inference rules | Function-domain quantification is admitted; no independent source system proof |
+| Higher-order functions/quantification | Non-dependent Π/Σ plus `universal`/`existential`; `STTDerives` formation and typing rules | Independent source derivations and target rule mappings | Function-domain quantification is admitted; source typing preservation is proved by induction |
 | Prop/Bool relationship | Phase 03 Prop formation vs Phase 02 Bool data rules | Object-level inference rules | Explicit separation; no implicit coercion |
 | Classical status | Logical assumption register and ADR-PYP-004 | Decision proposal | Intuitionistic base; no classical axiom adopted |
 | Equality/extensionality | Prop equality with J; distinct Type identity; no funext/propext/UIP | Object-level rules and specification | Intensional equality only |
-| Embedding/preservation | `Phase03STT.sttEmbeddingPreservesTyping` | Mechanized same-AST inclusion theorem | Conditional inclusion; M005 not complete |
+| Embedding/preservation | `SourceSTT.STTDerives`, `sttEmbeddingPreservesDerivations`, `sttEmbeddingPreservesTyping` | Lean 4.37.0 mechanized metatheory; source induction over all constructors | Independent source derivation system and non-circular same-AST preservation proved; independent review pending |
 | Conservativity | Section 7 and open M006 | Explicit limitation | No proof or counter-result claimed |
 
 ## 9. Assumptions, exclusions, dependencies, and risks
@@ -189,17 +190,18 @@ This is the documented limitation required by the Phase Acceptance Criteria. M00
 - No unrestricted Prop elimination into Type is included.
 - Full conversion, normalization, confluence, and decidability belong to Phase 06.
 - Integrated logical consistency and soundness belong to Phase 07.
-- General weakening/substitution and universe/inductive admissibility remain separate open Phase 02 obligations.
+- The Project Maintainer's Phase 00–02 completion/review decision is authoritative for entry. Any remaining legacy status labels in older reports/registers are documentation synchronization items, not Phase 03 entry blockers.
 - A successful Lean build checks only the named declarations under Lean 4.37.0; it is not independent mathematical review or proof of calculus consistency.
 
 ## 10. Acceptance decision
 
 **Phase 03: In Review; not Accepted and not Conditionally Accepted.**
 
-The phase-specific rules, specification, assumption policy, and initial inclusion artifact are submitted. Acceptance remains gated by reconciliation of the Phase 02 entry foundation; a strengthened M005 source-derivation preservation proof; a conservativity proof or maintainer-accepted exact limitation under M006; any adopted classical-extension result under M020 (none is adopted in this base); eligible independent mathematical review; and the Project Maintainer's explicit decision.
+The phase-specific rules, specification, assumption policy, and initial inclusion artifact are submitted. Acceptance remains gated by eligible independent mathematical review of the exact source/target rule mapping and axiom report; the Project Maintainer's disposition of ADR-PYP-004; and explicit acceptance of the exact documented-limitation route for M006 (a conservativity theorem is not mandatory if that route is approved). No classical extension is adopted, so M020 does not require an extension-soundness proof for this base fragment. The maintainer-confirmed Phase 00–02 entry foundation is satisfied; stale historical labels are synchronization work only.
 
 ## 11. Change history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-28 | Initial Phase 03 STT/HOL fragment, propositional rules, identity inclusion, assumption policy, and explicit conservativity boundary |
+| 0.2.0 | 2026-12-29 | Added independent `STTDerives`, sort-disciplined source classifiers, rule-by-rule typing/derivation preservation, source computation preservation, and maintainer-confirmed Phase 00–02 entry synchronization |
