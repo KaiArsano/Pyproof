@@ -11,7 +11,7 @@
 | Baseline commit | 5124988a9e77da2c6a4c57d952942a4bc86c2701 |
 | Working branch | research/phase03-stt-hol-2026-12 |
 | Formalization | Phase02Rules.lean, SourceSTT.lean, Phase03STT.lean, PyProof.lean; Lean 4.37.0 |
-| Review PR | To be populated after PR creation |
+| Review PR | [#10 — Stage I Phase 03](https://github.com/KaiArsano/Pyproof/pull/10) |
 
 ## 1. Executive disposition
 
@@ -80,7 +80,7 @@ Phases 00–02 are complete and reviewed by explicit maintainer decision. Any ol
 
 **Decision: In Review — no acceptance requested or implied by this report.**
 
-Required next evidence: final-head Lean and documentation workflows; independent mathematical review of the exact source/specification/axiom record; M005 strengthening; maintainer decision on the M006 limitation; reconciliation of the Phase 02 entry gate; and explicit maintainer approval.
+Required next evidence: final-head Lean and documentation workflows; eligible independent mathematical review of the exact source/specification/axiom record; maintainer disposition of ADR-PYP-004; explicit acceptance of the documented-limitation route for M006; and the Project Maintainer's explicit Phase 03 decision. M005 is mechanized and awaits independent review. The Phase 00–02 entry foundation is satisfied by maintainer decision; historical status synchronization is not an acceptance blocker.
 
 ## 8. Change history
 
