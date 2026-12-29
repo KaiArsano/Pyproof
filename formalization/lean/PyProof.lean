@@ -98,3 +98,6 @@ import PyProof.Phase03STT
 #print axioms PyProof.Phase03STT.sttEmbeddingPreservesTyping
 #print axioms PyProof.Phase03STT.embedSTTTerm_is_identity
 #print axioms PyProof.Phase03STT.embedSTTType_is_identity
+
+#print axioms PyProof.Phase03STT.sttEmbeddingPreservesDerivations
+#print axioms PyProof.Phase03STT.sttEmbeddingPreservesComputation
