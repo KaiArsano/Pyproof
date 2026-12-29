@@ -22,7 +22,8 @@
 | `PyProof/Phase02Rules.lean` | Shared object-level Judgment/Derives relation; Phase 02 dependent core plus Phase 03 propositional formation, connectives, quantifiers, equality, and proof computation | Rule declarations compile when the Phase 03 workflow passes; general preservation, normalization, consistency, and soundness remain unproved |
 | `PyProof/Phase02Meta.lean` | Object-level universe inversion; typed restricted inductive declaration/checker language; proof-relevant index/field telescopes and checker-soundness theorems; initial Empty/Unit/Nat/List/Vec/Identity declarations and eliminator binder profiles; M017/M018 Nat variable-rule base cases; positivity and structural-decrease results | Bounded metatheory only: no complete integrated universe consistency, no arbitrary inductive declaration language, no generated-eliminator typing theorem, and no universal M017/M018 preservation induction |
 | `PyProof/SourceSTT.lean` | Sort-disciplined source data/proposition classifiers; independent `STTDerives` formation and typing relation over the shared AST; source term classifier; identity embedding; rule-by-rule derivation/typing preservation; source Truth/disjunction computation and its preservation; explicit logical assumption register | M005 is mechanized by induction over source constructors; exact Lean host dependencies are listed in `PyProof.lean`. The source system shares syntax but not target typing derivations |
-| `PyProof/Phase03STT.lean` | Public Phase 03 wrapper and identity simp lemmas for the source-to-target embedding | Identity on the common AST is not itself the preservation proof; `SourceSTT.sttEmbeddingPreservesDerivations` supplies that proof. M006 remains a documented limitation pending maintainer acceptance |\n| `PyProof.lean` | Axiom-dependency report for named Phase 01–03 artifacts | Reports dependencies; not an independent mathematical review |
+| `PyProof/Phase03STT.lean` | Public Phase 03 wrapper and identity simp lemmas for the source-to-target embedding | Identity on the common AST is not itself the preservation proof; `SourceSTT.sttEmbeddingPreservesDerivations` supplies that proof. M006 remains a documented limitation pending maintainer acceptance |
+| `PyProof.lean` | Axiom-dependency report for named Phase 01–03 artifacts | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
 
@@ -42,7 +43,7 @@ The identity eliminator's carrier is an inferred typing annotation, not a separa
 
 The functions for renaming and substitution are definitions. They are not proofs of identity, composition, weakening preservation, or substitution preservation. USDT-M017 and USDT-M018 remain open.
 
-No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, STT embedding, stateful dynamic safety, Python semantic correspondence, or Rust implementation correctness is claimed.
+No full calculus soundness, type safety, normalization, confluence, decidability, universe consistency, logical consistency, or Rust implementation correctness is claimed. The selected STT source embedding and M005 typing/derivation preservation are mechanized in `SourceSTT.lean`; this does not prove conservativity (M006), which remains a documented limitation pending maintainer acceptance, or replace independent mathematical review.
 
 ## Phase 02 formalization boundary
 
