@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE03-TODO-001 |
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I Phase 03 work tracker |
@@ -29,7 +29,7 @@ This checklist is subordinate to the [Mathematical Work Plan](mathematical-work-
 - [x] Prove preservation for the source Truth/disjunction computation cases included in the source fragment.
 - [x] Document that no conservativity theorem is claimed and identify its prerequisites.
 - [x] Add the Phase 03 proof-register mapping, report, indexes, and pinned Lean CI workflow.
-- [x] Formalize an independent source STT/HOL derivation relation and prove a non-circular derivation-preserving translation for every source rule (M005); Lean 4.37.0 source proof code is unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`; current documentation-only PR #10 head `da608e2bf788114d0345af8a4e92c907cea9698c` passes Phase 03 run #53281165563, Phase 01/02 regressions #53281165601/#53281165580, docs #53281165574, and audit #53281165599.
+- [x] Formalize an independent source STT/HOL derivation relation and prove a non-circular derivation-preserving translation for every source rule (M005); Lean 4.37.0 source proof code is unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`; current exact PR #10 head `85ae699789e999c86bdbdc4cb7cc3e6636f3a904` passes Phase 03 run #53281440942, Phase 01/02 regressions #53281440860/#53281440863, docs #53281440878, and audit #53281440871.
 - [x] Obtain maintainer acceptance of the exact documented limitation and scope for M006 (2026-12-29); no conservativity/reflection theorem or counter-result is claimed, and no future conservativity claim is permitted without a separate theorem and review.
 - [x] Confirm that no classical extension is adopted by this base fragment; M020 extension-soundness work is conditional on a future adoption.
 - [x] Apply the maintainer-confirmed Phase 00–02 completion/review decision as the Phase 03 entry foundation. Remaining historical report/register labels are documentation synchronization items, not Phase 03 blockers.

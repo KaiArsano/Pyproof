@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE03-REPORT-001 |
-| Version | 0.5.0 |
+| Version | 0.6.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2027-01-02 |
@@ -55,7 +55,7 @@ No Rust kernel, Python frontend, implementation trust-base, or product feature i
 
 Lean research toolchain remains pinned to 4.37.0 and uses Lean core/Std only. The PR workflow checks the pinned version, rejects `sorry`/`admit` placeholders, builds the library, and runs the axiom report.
 
-At exact current PR #10 head `da608e2bf788114d0345af8a4e92c907cea9698c` (a documentation-only update over the unchanged Phase 03 code-bearing snapshot `194b0ec19ccfe2e297271c4fbfe448a952521cac`), the Phase 03 Lean 4.37.0 build and no-`sorry`/`admit` guard passed (run [#53281165563](https://github.com/KaiArsano/Pyproof/actions/runs/53281165563)); Phase 01 regression [#53281165601](https://github.com/KaiArsano/Pyproof/actions/runs/53281165601), Phase 02 regression [#53281165580](https://github.com/KaiArsano/Pyproof/actions/runs/53281165580), documentation validation [#53281165574](https://github.com/KaiArsano/Pyproof/actions/runs/53281165574), and PR audit [#53281165599](https://github.com/KaiArsano/Pyproof/actions/runs/53281165599) also passed. These establish compilation/reproducibility and the named axiom report only. They do not establish full calculus soundness, type safety, normalization, logical consistency, conservativity, independent mathematical review, or phase acceptance.
+At exact current PR #10 head `85ae699789e999c86bdbdc4cb7cc3e6636f3a904`, the Phase 03 Lean 4.37.0 build and no-`sorry`/`admit` guard passed (run [#53281440942](https://github.com/KaiArsano/Pyproof/actions/runs/53281440942)); Phase 01 regression [#53281440860](https://github.com/KaiArsano/Pyproof/actions/runs/53281440860), Phase 02 regression [#53281440863](https://github.com/KaiArsano/Pyproof/actions/runs/53281440863), documentation validation [#53281440878](https://github.com/KaiArsano/Pyproof/actions/runs/53281440878), and PR audit [#53281440871](https://github.com/KaiArsano/Pyproof/actions/runs/53281440871) also passed. These establish compilation/reproducibility and the named axiom report only. They do not establish full calculus soundness, type safety, normalization, logical consistency, conservativity, independent mathematical review, or phase acceptance.
 
 No independent verifier has reviewed this authored evidence in this report. The authoring/reviewing agent cannot count its own work as independent review.
 
@@ -90,4 +90,5 @@ The Project Maintainer has approved the Phase 03 base logical policy (ADR-PYP-00
 | 0.2.0 | 2026-12-29 | Replaced conditional inclusion with independent source calculus and mechanized preservation; corrected Phase 00–02 entry-status wording and exact-head CI evidence |
 | 0.3.0 | 2026-12-29 | Recorded Project Maintainer approval of ADR-PYP-004 and M006's documented-limitation route; retained the mandatory independent-review gate |
 | 0.4.0 | 2027-01-02 | Updated exact-head code and CI evidence to PR #10 code-bearing head `194b0ec`; clarified current independent-review status |
-| 0.5.0 | 2027-01-02 | Recorded current documentation-only PR head `da608e2` and its full successful regression/validation run set |
+| 0.5.0 | 2027-01-02 | Recorded documentation-only PR head `da608e2` and its successful regression/validation run set |
+| 0.6.0 | 2027-01-02 | Corrected current PR #10 head to `85ae699` and refreshed exact-head run references |
