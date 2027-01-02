@@ -3,6 +3,7 @@ import PyProof.DependentCore
 import PyProof.Phase02Rules
 import PyProof.Phase02Meta
 import PyProof.Phase03STT
+import PyProof.Phase04Dynamic
 
 #print axioms PyProof.CoreSyntax.typeNameLookupSortWellFormed
 #print axioms PyProof.CoreSyntax.termNameLookupTypeWellFormed
@@ -101,3 +102,13 @@ import PyProof.Phase03STT
 
 #print axioms PyProof.Phase03STT.sttEmbeddingPreservesDerivations
 #print axioms PyProof.Phase03STT.sttEmbeddingPreservesComputation
+#print axioms PyProof.Phase04Dynamic.successfulCastPreservesTyping
+#print axioms PyProof.Phase04Dynamic.successfulCastRequiresExactType
+#print axioms PyProof.Phase04Dynamic.positiveTypeTestRequiresExactType
+#print axioms PyProof.Phase04Dynamic.positiveBuiltinTestRequiresMatchingTag
+#print axioms PyProof.Phase04Dynamic.evidenceValidityRequiresRuntimeRefinement
+#print axioms PyProof.Phase04Dynamic.refinedTypingRequiresRuntimeEvidence
+#print axioms PyProof.Phase04Dynamic.dynamicTypePatternMatchSound
+#print axioms PyProof.Phase04Dynamic.acceptedRefinementProducesTypedEvidence
+#print axioms PyProof.Phase04Dynamic.acceptedRefinementValidationDerivesRuntimeRefinement
+#print axioms PyProof.Phase04Dynamic.acceptedRefinementValidationProducesTypedEvidence

@@ -35,6 +35,15 @@ inductive Judgment : Nat → Type where
       (type : TypeExpr n) (sort : UniverseSort) : Judgment n
   | typing {n : Nat} (environment : GlobalEnv) (context : Context n)
       (term : Expr n) (type : TypeExpr n) : Judgment n
+  | runtimeRefinement {n : Nat} (environment : GlobalEnv)
+      (context : Context n) (subject : Expr n) (target : TypeExpr n)
+      (descriptor : Expr n) : Judgment n
+  | evidenceValidity {n : Nat} (environment : GlobalEnv)
+      (context : Context n) (evidence subject : Expr n)
+      (target : TypeExpr n) (descriptor : Expr n) : Judgment n
+  | refinedTyping {n : Nat} (environment : GlobalEnv)
+      (context : Context n) (subject : Expr n) (target : TypeExpr n)
+      (evidence : Expr n) : Judgment n
 
 /-- Instantiate a Sigma motive with the pair of two branch variables. -/
 def sigmaMotiveAtPair {n : Nat} (motive : TypeExpr (n + 1))
@@ -925,6 +934,103 @@ inductive Derives : {n : Nat} → Judgment n → Prop where
       Derives (.typing environment context
         (.identityElim motive base left right witness)
         (identityMotiveAt motive left right witness))
+  /- Phase 04 — first-class dynamic values, descriptors, and evidence. -/
+
+  | phase04DynamicTypeFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context .dynamicType (.type 0))
+  | phase04DescriptorTypeFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context .descriptorType (.type 0))
+  | phase04EvidenceTypeFormation {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {subject : Expr n} {target : TypeExpr n}
+      {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context subject .dynamicType) →
+      Derives (.typeFormation environment context target (.type level)) →
+      Derives (.typeFormation environment context
+        (.evidenceType subject target) (.type 0))
+  | phase04DynamicPackageTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {declaredType : TypeExpr n}
+      {value : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context declaredType (.type level)) →
+      Derives (.typing environment context value declaredType) →
+      Derives (.typing environment context
+        (.dynamicPack declaredType value) .dynamicType)
+  | phase04DescriptorInspectionTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {value : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context value .dynamicType) →
+      SyntacticValue value →
+      Derives (.typing environment context (.descriptorOf value) .descriptorType)
+  | phase04DynamicTypeTestTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {value : Expr n} {target : TypeExpr n}
+      {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context value .dynamicType) →
+      Derives (.typeFormation environment context target (.type level)) →
+      Derives (.typing environment context
+        (.dynamicTypeTest value target) .boolType)
+  | phase04ExactBuiltinTypeTestTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {value : Expr n} {target : BuiltinTypeTag} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context value .dynamicType) →
+      Derives (.typing environment context
+        (.exactBuiltinTypeTest value target) .boolType)
+  | phase04DynamicCastTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {value : Expr n} {target : TypeExpr n}
+      {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typing environment context value .dynamicType) →
+      Derives (.typeFormation environment context target (.type level)) →
+      Derives (.typing environment context (.dynamicCast value target) target)
+  | phase04RuntimeRefinement {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {declaredType : TypeExpr n}
+      {value : Expr n} {level : Nat} :
+      Derives (.contextWF environment context) →
+      Derives (.typeFormation environment context declaredType (.type level)) →
+      Derives (.typing environment context value declaredType) →
+      SyntacticValue value →
+      Derives (.typing environment context
+        (.dynamicPack declaredType value) .dynamicType) →
+      Derives (.typing environment context
+        (.descriptorOf (.dynamicPack declaredType value)) .descriptorType) →
+      Derives (.runtimeRefinement environment context
+        (.dynamicPack declaredType value) declaredType
+        (.descriptorOf (.dynamicPack declaredType value)))
+  | phase04EvidenceTokenTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {subject : Expr n} {target : TypeExpr n}
+      {descriptor : Expr n} :
+      Derives (.contextWF environment context) →
+      Derives (.runtimeRefinement environment context subject target descriptor) →
+      Derives (.typing environment context subject .dynamicType) →
+      Derives (.typing environment context descriptor .descriptorType) →
+      Derives (.typeFormation environment context
+        (.evidenceType subject target) (.type 0)) →
+      SyntacticValue subject →
+      SyntacticValue descriptor →
+      Derives (.typing environment context
+        (.evidenceToken subject target descriptor)
+        (.evidenceType subject target))
+  | phase04EvidenceValidity {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {evidence subject descriptor : Expr n}
+      {target : TypeExpr n} :
+      Derives (.contextWF environment context) →
+      Derives (.runtimeRefinement environment context subject target descriptor) →
+      Derives (.typing environment context evidence (.evidenceType subject target)) →
+      Derives (.evidenceValidity environment context
+        evidence subject target descriptor)
+  | phase04RefinedTyping {n : Nat} {environment : GlobalEnv}
+      {context : Context n} {evidence subject descriptor : Expr n}
+      {target : TypeExpr n} :
+      Derives (.evidenceValidity environment context
+        evidence subject target descriptor) →
+      Derives (.refinedTyping environment context
+        (.dynamicCast subject target) target evidence)
+
   | conditional {n : Nat} {environment : GlobalEnv} {context : Context n}
       {condition yesBranch noBranch : Expr n} {type : TypeExpr n} {sort : UniverseSort} :
       Derives (.contextWF environment context) →
