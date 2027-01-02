@@ -22,7 +22,7 @@
 | `PyProof/Phase02Rules.lean` | Shared object-level Judgment/Derives relation; Phase 02 dependent core plus Phase 03 propositional formation, connectives, quantifiers, equality, and proof computation | Rule declarations compile when the Phase 03 workflow passes; general preservation, normalization, consistency, and soundness remain unproved |
 | `PyProof/Phase02Meta.lean` | Object-level universe inversion; typed restricted inductive declaration/checker language; proof-relevant index/field telescopes and checker-soundness theorems; initial Empty/Unit/Nat/List/Vec/Identity declarations and eliminator binder profiles; M017/M018 Nat variable-rule base cases; positivity and structural-decrease results | Bounded metatheory only: no complete integrated universe consistency, no arbitrary inductive declaration language, no generated-eliminator typing theorem, and no universal M017/M018 preservation induction |
 | `PyProof/SourceSTT.lean` | Sort-disciplined source data/proposition classifiers; independent `STTDerives` formation and typing relation over the shared AST; source term classifier; identity embedding; rule-by-rule derivation/typing preservation; source Truth/disjunction computation and its preservation; explicit logical assumption register | M005 is mechanized by induction over source constructors; exact Lean host dependencies are listed in `PyProof.lean`. The source system shares syntax but not target typing derivations |
-| `PyProof/Phase03STT.lean` | Public Phase 03 wrapper and identity simp lemmas for the source-to-target embedding | Identity on the common AST is not itself the preservation proof; `SourceSTT.sttEmbeddingPreservesDerivations` supplies that proof. M006 remains a documented limitation pending maintainer acceptance |
+| `PyProof/Phase03STT.lean` | Public Phase 03 wrapper and identity simp lemmas for the source-to-target embedding | Identity on the common AST is not itself the preservation proof; `SourceSTT.sttEmbeddingPreservesDerivations` supplies that proof. M006 follows the documented-limitation route approved by the Project Maintainer on 2026-12-29 |
 | `PyProof.lean` | Axiom-dependency report for named Phase 01–03 artifacts | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
@@ -143,3 +143,8 @@ acceptance.
 The base logical policy is intuitionistic and intensional, adopted in approved ADR-PYP-004 v0.2.0 (2026-12-29). Excluded middle and choice are
 only candidates for future named extensions; function extensionality,
 propositional extensionality, proof irrelevance, and UIP/K are not adopted.
+
+
+## Phase 03 exact-head verification (2027-01-02)
+
+The current Phase 03 PR head is `194b0ec19ccfe2e297271c4fbfe448a952521cac`. Exact-head CI passed: Phase 03 Lean [#52486935963](https://github.com/KaiArsano/Pyproof/actions/runs/52486935963), Phase 02 regression [#52486936119](https://github.com/KaiArsano/Pyproof/actions/runs/52486936119), Phase 01 regression [#52486936174](https://github.com/KaiArsano/Pyproof/actions/runs/52486936174), docs [#52486935961](https://github.com/KaiArsano/Pyproof/actions/runs/52486935961), and PR audit [#52486936045](https://github.com/KaiArsano/Pyproof/actions/runs/52486936045). M005 remains mechanized and pending eligible independent mathematical review. M006's documented-limitation route was approved by the Project Maintainer on 2026-12-29. These checks do not establish full calculus soundness or phase acceptance.

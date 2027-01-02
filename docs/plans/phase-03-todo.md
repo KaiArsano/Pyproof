@@ -3,12 +3,12 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE03-TODO-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I Phase 03 work tracker |
 | Created | 2026-12-28 |
-| Updated | 2026-12-29 |
+| Updated | 2027-01-02 |
 
 This checklist is subordinate to the [Mathematical Work Plan](mathematical-work-plan.md) and [Phase Acceptance Criteria](phase-acceptance-criteria.md). Completing code or documentation tasks does not by itself accept the phase.
 
@@ -29,7 +29,7 @@ This checklist is subordinate to the [Mathematical Work Plan](mathematical-work-
 - [x] Prove preservation for the source Truth/disjunction computation cases included in the source fragment.
 - [x] Document that no conservativity theorem is claimed and identify its prerequisites.
 - [x] Add the Phase 03 proof-register mapping, report, indexes, and pinned Lean CI workflow.
-- [x] Formalize an independent source STT/HOL derivation relation and prove a non-circular derivation-preserving translation for every source rule (M005); Lean 4.37.0 exact source snapshot `2abb2d7b6a55b6f21be454c4ea57340ca46e7c6a`, run #52464016097.
+- [x] Formalize an independent source STT/HOL derivation relation and prove a non-circular derivation-preserving translation for every source rule (M005); Lean 4.37.0 exact PR #10 head `194b0ec19ccfe2e297271c4fbfe448a952521cac`, run #52486935963; Phase 01/02 regressions, docs validation, and PR audit also pass.
 - [x] Obtain maintainer acceptance of the exact documented limitation and scope for M006 (2026-12-29); no conservativity/reflection theorem or counter-result is claimed, and no future conservativity claim is permitted without a separate theorem and review.
 - [x] Confirm that no classical extension is adopted by this base fragment; M020 extension-soundness work is conditional on a future adoption.
 - [x] Apply the maintainer-confirmed Phase 00–02 completion/review decision as the Phase 03 entry foundation. Remaining historical report/register labels are documentation synchronization items, not Phase 03 blockers.

@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE03-REPORT-001 |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
-| Report date | 2026-12-29 |
+| Report date | 2027-01-02 |
 | Phase | Stage I / Phase 03 — STT and higher-order logic integration |
 | Baseline commit | 5124988a9e77da2c6a4c57d952942a4bc86c2701 |
 | Working branch | research/phase03-stt-hol-2026-12 |
@@ -55,7 +55,7 @@ No Rust kernel, Python frontend, implementation trust-base, or product feature i
 
 Lean research toolchain remains pinned to 4.37.0 and uses Lean core/Std only. The PR workflow checks the pinned version, rejects `sorry`/`admit` placeholders, builds the library, and runs the axiom report.
 
-At source code snapshot `2abb2d7b6a55b6f21be454c4ea57340ca46e7c6a`, the Phase 03 Lean 4.37.0 build and no-`sorry`/`admit` guard passed (run #52464016097); Phase 01 regression run #52464016095 and Phase 02 regression run #52464016083 also passed. These establish compilation/reproducibility and the named axiom report only. They do not establish full calculus soundness, type safety, normalization, logical consistency, conservativity, independent mathematical review, or phase acceptance.
+At exact current PR #10 head `194b0ec19ccfe2e297271c4fbfe448a952521cac`, the Phase 03 Lean 4.37.0 build and no-`sorry`/`admit` guard passed (run [#52486935963](https://github.com/KaiArsano/Pyproof/actions/runs/52486935963)); Phase 01 regression [#52486936174](https://github.com/KaiArsano/Pyproof/actions/runs/52486936174), Phase 02 regression [#52486936119](https://github.com/KaiArsano/Pyproof/actions/runs/52486936119), documentation validation [#52486935961](https://github.com/KaiArsano/Pyproof/actions/runs/52486935961), and PR audit [#52486936045](https://github.com/KaiArsano/Pyproof/actions/runs/52486936045) also passed. These establish compilation/reproducibility and the named axiom report only. They do not establish full calculus soundness, type safety, normalization, logical consistency, conservativity, independent mathematical review, or phase acceptance.
 
 No independent verifier has reviewed this authored evidence in this report. The authoring/reviewing agent cannot count its own work as independent review.
 
@@ -89,3 +89,4 @@ The Project Maintainer has approved the Phase 03 base logical policy (ADR-PYP-00
 | 0.1.0 | 2026-12-28 | Initial report of Phase 03 rules, embedding scope, theorem status, and acceptance limitations |
 | 0.2.0 | 2026-12-29 | Replaced conditional inclusion with independent source calculus and mechanized preservation; corrected Phase 00–02 entry-status wording and exact-head CI evidence |
 | 0.3.0 | 2026-12-29 | Recorded Project Maintainer approval of ADR-PYP-004 and M006's documented-limitation route; retained the mandatory independent-review gate |
+| 0.4.0 | 2027-01-02 | Updated exact-head code and CI evidence to PR #10 head `194b0ec`; clarified current independent-review status |
