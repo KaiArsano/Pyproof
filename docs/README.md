@@ -27,6 +27,9 @@
 - [Phase 03 — STT and higher-order logic](math/phase-03/stt-hol-fragment.md)
 - [Phase 03 completion and gate report](math/phase-03/phase-report.md)
 - [Phase 03 TODO](plans/phase-03-todo.md)
+- [Phase 04 — Native dynamic type theory](math/phase-04/native-dynamic-theory.md)
+- [Phase 04 completion and gate report](math/phase-04/phase-report.md)
+- [Phase 04 TODO](plans/phase-04-todo.md)
 - [Phase Acceptance Criteria](plans/phase-acceptance-criteria.md)
 - [Initial Milestones](plans/milestones.md)
 - [Proof Register](research/proof-register.md)
@@ -45,6 +48,7 @@
 - [ADR-PYP-001: Rust Kernel Assurance](decisions/ADR-PYP-001-kernel-assurance.md)
 - [ADR-PYP-003: Proposed Universe Hierarchy](decisions/ADR-PYP-003-universe-hierarchy.md)
 - [ADR-PYP-004: Approved Logical Foundation](decisions/ADR-PYP-004-logical-foundation.md)
+- [ADR-PYP-005: Dynamic Compatibility](decisions/ADR-PYP-005-dynamic-compatibility.md)
 - [Audit Records](audits/README.md)
 
 ## Document status

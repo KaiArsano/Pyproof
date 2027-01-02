@@ -1,4 +1,4 @@
-# PyProof Phase 01–03 research formalization
+# PyProof Phase 01–04 research formalization
 
 **Status:** Research-only; not the PyProof product kernel and not an approved complete USDT calculus.
 
@@ -23,7 +23,8 @@
 | `PyProof/Phase02Meta.lean` | Object-level universe inversion; typed restricted inductive declaration/checker language; proof-relevant index/field telescopes and checker-soundness theorems; initial Empty/Unit/Nat/List/Vec/Identity declarations and eliminator binder profiles; M017/M018 Nat variable-rule base cases; positivity and structural-decrease results | Bounded metatheory only: no complete integrated universe consistency, no arbitrary inductive declaration language, no generated-eliminator typing theorem, and no universal M017/M018 preservation induction |
 | `PyProof/SourceSTT.lean` | Sort-disciplined source data/proposition classifiers; independent `STTDerives` formation and typing relation over the shared AST; source term classifier; identity embedding; rule-by-rule derivation/typing preservation; source Truth/disjunction computation and its preservation; explicit logical assumption register | M005 is mechanized by induction over source constructors; exact Lean host dependencies are listed in `PyProof.lean`. The source system shares syntax but not target typing derivations |
 | `PyProof/Phase03STT.lean` | Public Phase 03 wrapper and identity simp lemmas for the source-to-target embedding | Identity on the common AST is not itself the preservation proof; `SourceSTT.sttEmbeddingPreservesDerivations` supplies that proof. M006 follows the documented-limitation route approved by the Project Maintainer on 2026-12-29 |
-| `PyProof.lean` | Axiom-dependency report for named Phase 01–03 artifacts | Reports dependencies; not an independent mathematical review |
+| `PyProof/Phase04Dynamic.lean` | Exact dynamic compatibility; descriptor provenance; immutable-value tests/casts; refinement/evidence validation; cast typing preservation; direct accepted-validation-to-runtime-refinement/evidence-typing bridge; exact and bounded vector-index descriptor patterns | Vector matching supports only one unknown whole length expression. General dynamic progress/preservation, arbitrary dependent-index unification, heap/state safety and gradual guarantees remain unproved or pending |
+| `PyProof.lean` | Axiom-dependency report for named Phase 01–04 artifacts | Reports dependencies; not an independent mathematical review |
 
 ## Formalization boundary
 
@@ -149,3 +150,6 @@ propositional extensionality, proof irrelevance, and UIP/K are not adopted.
 
 The current Phase 03 PR #10 code-bearing snapshot is `b52c91ade5064ed11f752ec8d02d3eb53a8c0a77`. Exact-head checks passed: Phase 03 Lean #53291012115, Phase 02 #53291012121, Phase 01 #53291012170, docs #53291012165, and PR audit #53291012152. The source proof code remains unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`. Any subsequent documentation-only correction does not change that source snapshot. M005 remains mechanized and pending eligible independent mathematical review. M006's documented-limitation route was approved by the Project Maintainer on 2026-12-29.
 
+## Phase 04 exact-head verification
+
+The integrated Phase 04 source uses `ExactDynamicCompatibility` explicitly in operational type-test/cast cases. `acceptedRefinementValidationDerivesRuntimeRefinement` constructs the object-level refinement judgment from accepted `RuntimeDescriptorFor` provenance plus context, type-formation and payload-typing premises; `acceptedRefinementValidationProducesTypedEvidence` builds the evidence typing result without assuming an independent runtime-refinement derivation. These results are scoped to immutable package values. The code-bearing Phase 04 revision `4003fe5765b838a1e3a6badf020956889e314933` passed Phase 04 Lean #53291083162, Phase 03/02/01 regressions #53291083145/#53291083153/#53291083176, docs #53291083152 and audit #53291083166. Host dependencies for both direct bridge theorems are `propext`, `Classical.choice`, `Quot.sound`. General M007 soundness, arbitrary dependent-index unification, and the maintainer's M008 policy disposition remain open.
