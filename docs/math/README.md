@@ -17,6 +17,10 @@
 - [Phase 02 completion and gate report](phase-02/phase-report.md): required-result assessment, formalization evidence, limitations, and acceptance status.
 - [Phase 02 TODO](../plans/phase-02-todo.md): authoritative Phase 02 work tracker.
 - [ADR-PYP-003 — Proposed universe hierarchy](../decisions/ADR-PYP-003-universe-hierarchy.md): pending maintainer decision.
+- [Phase 03 — STT and higher-order logic](phase-03/stt-hol-fragment.md): selected intuitionistic/intensional fragment, Prop/Bool boundary, rules, embedding, and conservativity limitation.
+- [Phase 03 completion and gate report](phase-03/phase-report.md): result-by-result assessment and acceptance status.
+- [Phase 03 TODO](../plans/phase-03-todo.md): theorem and acceptance follow-up tracker.
+- [ADR-PYP-004 — Base logical foundation](../decisions/ADR-PYP-004-logical-foundation.md): approved intuitionistic/intensional base; extensions remain separate.
 - [Lean 4 research formalization](../../formalization/lean/README.md): pinned toolchain, syntax, judgment interfaces, and theorem boundaries.
 
 ## Status discipline
