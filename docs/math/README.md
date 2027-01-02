@@ -21,6 +21,10 @@
 - [Phase 03 completion and gate report](phase-03/phase-report.md): result-by-result assessment and acceptance status.
 - [Phase 03 TODO](../plans/phase-03-todo.md): theorem and acceptance follow-up tracker.
 - [ADR-PYP-004 — Base logical foundation](../decisions/ADR-PYP-004-logical-foundation.md): approved intuitionistic/intensional base; extensions remain separate.
+- [Phase 04 — Native dynamic type theory](phase-04/native-dynamic-theory.md): dynamic packages, descriptors, tests, casts, evidence, and exact compatibility.
+- [Phase 04 completion and gate report](phase-04/phase-report.md): required-result assessment, theorem evidence, and acceptance status.
+- [Phase 04 TODO](../plans/phase-04-todo.md): Phase 04 theorem and acceptance tracker.
+- [ADR-PYP-005 — Dynamic compatibility](../decisions/ADR-PYP-005-dynamic-compatibility.md): proposed exact-match base relation; maintainer disposition pending.
 - [Lean 4 research formalization](../../formalization/lean/README.md): pinned toolchain, syntax, judgment interfaces, and theorem boundaries.
 
 ## Status discipline
