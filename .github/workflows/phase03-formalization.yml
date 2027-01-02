@@ -42,7 +42,7 @@ jobs:
 
       - name: Reject unfinished proof placeholders
         run: |
-          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' PyProof; then
+          if grep -R -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' PyProof PyProof.lean; then
             echo "Unfinished proof placeholder found."
             exit 1
           fi
