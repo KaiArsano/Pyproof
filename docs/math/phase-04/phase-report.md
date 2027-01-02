@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE04-REPORT-001 |
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2027-01-02 |
@@ -69,7 +69,7 @@ The Phase 04 module declares:
 - `refinedTypingRequiresRuntimeEvidence`;
 The `RefinementValidation` relation has separate accepted/rejected constructors, with exact descriptor provenance or its negation as premises.
 
-At code-bearing rebase head `4003fe5765b838a1e3a6badf020956889e314933`, the module also contains the following checked results:
+At the latest code-bearing PR #11 snapshot `fcf06ec6c25649110ad983b90396cc9139853615`, the module contains the following checked results:
 - `successfulCastPreservesTyping` takes context well-formedness, formation of the declared payload type, typing of the payload at that declared type, and successful exact-match evaluation. The first three premises construct the source package typing derivation.
 - `dynamicTypePatternMatchSound` proves reconstruction for an exact type or a vector element type plus one unknown whole length expression.
 - `acceptedRefinementProducesTypedEvidence` is the generic elimination theorem that still takes an object-level runtime-refinement derivation as a premise.
@@ -119,7 +119,7 @@ The built-in-test inversion theorem is also included in the exact-head report. T
 
 **Decision: In Review — no acceptance requested or implied by this report.**
 
-The current code-bearing PR #11 head `4003fe5765b838a1e3a6badf020956889e314933` passed all six exact-head workflows: Phase 04 Lean [#53291083162](https://github.com/KaiArsano/Pyproof/actions/runs/53291083162), Phase 03 regression [#53291083145](https://github.com/KaiArsano/Pyproof/actions/runs/53291083145), Phase 02 regression [#53291083153](https://github.com/KaiArsano/Pyproof/actions/runs/53291083153), Phase 01 regression [#53291083176](https://github.com/KaiArsano/Pyproof/actions/runs/53291083176), documentation validation [#53291083152](https://github.com/KaiArsano/Pyproof/actions/runs/53291083152), and PR audit [#53291083166](https://github.com/KaiArsano/Pyproof/actions/runs/53291083166). The Phase 04 run emits the axiom dependencies listed above, including both new validation-bridge theorems. These checks establish reproducible Lean compilation and regression validation; they do not establish general dynamic soundness or replace independent mathematical review. Any later documentation-only commit is identified separately from this code-bearing verification snapshot. The authoring agent cannot count its own work as independent mathematical review. The independent review's bridge finding is addressed for the immutable package fragment; independent verification is still required. The Project Maintainer must explicitly decide ADR-PYP-005 and the Phase 04 gate after eligible independent review and entry-gate reconciliation.
+The latest PR #11 head before this report-only evidence update, `fcf06ec6c25649110ad983b90396cc9139853615`, passed all six exact-head workflows: Phase 04 Lean [#53291519234](https://github.com/KaiArsano/Pyproof/actions/runs/53291519234), Phase 03 regression [#53291519150](https://github.com/KaiArsano/Pyproof/actions/runs/53291519150), Phase 02 regression [#53291519214](https://github.com/KaiArsano/Pyproof/actions/runs/53291519214), Phase 01 regression [#53291519204](https://github.com/KaiArsano/Pyproof/actions/runs/53291519204), documentation validation [#53291519178](https://github.com/KaiArsano/Pyproof/actions/runs/53291519178), and PR audit [#53291519163](https://github.com/KaiArsano/Pyproof/actions/runs/53291519163). The Phase 04 run emits the axiom dependencies listed above, including both new validation-bridge theorems. These checks establish reproducible Lean compilation and regression validation; they do not establish general dynamic soundness or replace independent mathematical review. This report correction itself is documentation-only and does not change any Phase 04 Lean source. The authoring agent cannot count its own work as independent mathematical review. The independent review's bridge finding is addressed for the immutable package fragment; independent verification is still required. The Project Maintainer must explicitly decide ADR-PYP-005 and the Phase 04 gate after eligible independent review and entry-gate reconciliation.
 
 ## 8. Change history
 
@@ -129,3 +129,4 @@ The current code-bearing PR #11 head `4003fe5765b838a1e3a6badf020956889e314933` 
 | 0.2.0 | 2027-01-02 | Added a typed successful-cast preservation theorem, documented exact-head CI and host axiom dependencies, and corrected the integration gate record |
 | 0.3.0 | 2027-01-02 | Added bounded vector-index pattern reconstruction and accepted-refinement evidence typing; recorded the expanded exact-head axiom audit and six passing workflows |
 | 0.4.0 | 2027-01-02 | Added the accepted-validation-to-runtime-refinement/evidence bridge, made operational cases use the named compatibility relation, and corrected exact-head evidence |
+| 0.5.0 | 2027-01-02 | Updated the report to the final stacked PR #11 snapshot and its six passing exact-head workflows |

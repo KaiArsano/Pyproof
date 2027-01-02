@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE04-TODO-001 |
-| Version | 0.5.0 |
+| Version | 0.6.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I Phase 04 work tracker |
@@ -35,7 +35,7 @@ This checklist is subordinate to the [Mathematical Work Plan](mathematical-work-
 - [x] Separate state-independent immutable rules from Phase 05 heap/alias/mutation obligations.
 - [x] Add Phase 04 specification, report, ADR, Lean module, CI, traceability, and indexes.
 - [x] Add the targeted successful-cast typing-preservation theorem, deriving the result type from a well-typed dynamic-package judgment.
-- [x] Verify successful-cast preservation, vector-pattern reconstruction, generic and direct accepted-refinement evidence results, and axiom output with Lean 4.37.0 on the rebased code head (run #53291083162).
+- [x] Verify successful-cast preservation, vector-pattern reconstruction, generic and direct accepted-refinement evidence results, and axiom output with Lean 4.37.0 on the final stacked PR #11 code head (run #53291519234).
 - [ ] Extend descriptor patterns to nested/multiple unknown indices and define a checked matching/unification procedure; current theorem only covers an exact type or one whole vector-length index.
 - [ ] Extend the bounded vector-index pattern into a general dependent-index matcher and integrate it with cast/evidence evaluation; arbitrary/nested/multiple unknown indices remain unsupported.
 - [ ] Complete a general preservation/progress/soundness proof for all state-independent dynamic operations (M007).

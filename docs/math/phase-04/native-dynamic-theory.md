@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | SPEC-PYP-USDT-PHASE04-001 |
-| Version | 0.5.0 |
+| Version | 0.6.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | First-class dynamic values, exact runtime descriptors, casts, evidence, and the state-independent immutable fragment |
@@ -224,3 +224,4 @@ The state-independent specification and formalization are submitted for technica
 | 0.3.0 | 2027-01-02 | Recorded exact-head CI success and the theorem's true premises and Lean host dependencies |
 | 0.4.0 | 2027-01-02 | Added a bounded dependent-vector descriptor pattern and typed accepted-refinement result; clarified that full index solving and general dynamic soundness remain open |
 | 0.5.0 | 2027-01-02 | Added the direct immutable validation-to-refinement/evidence bridge and made operational rules use `ExactDynamicCompatibility` |
+| 0.6.0 | 2027-01-02 | Updated the final PR #11 exact-head verification snapshot and workflow references |
