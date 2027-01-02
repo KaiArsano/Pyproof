@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE04-REPORT-001 |
-| Version | 0.6.0 |
+| Version | 0.7.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2027-01-02 |
@@ -119,6 +119,8 @@ The built-in-test inversion theorem is also included in the exact-head report. T
 
 **Decision: In Review — no acceptance requested or implied by this report.**
 
+**CI guard correction (2027-01-02):** The Phase 03 and Phase 04 workflows now scan all first-party `*.lean` files in the Lean project, including the root `PyProof.lean` entrypoint, while excluding the `.lake` dependency directory. This closes the prior guard-coverage gap. The correction changes CI coverage only; it does not alter any Lean definition, theorem statement, or proof body. The updated exact-head workflow results are recorded in the PR description.
+
 The latest PR #11 head before this report-only correction, `ce87ed9828ee3c86466724352e85108eddb3f7d4`, passed all six exact-head workflows: Phase 04 Lean [#53291691837](https://github.com/KaiArsano/Pyproof/actions/runs/53291691837), Phase 03 regression [#53291691818](https://github.com/KaiArsano/Pyproof/actions/runs/53291691818), Phase 02 regression [#53291691927](https://github.com/KaiArsano/Pyproof/actions/runs/53291691927), Phase 01 regression [#53291691803](https://github.com/KaiArsano/Pyproof/actions/runs/53291691803), documentation validation [#53291691909](https://github.com/KaiArsano/Pyproof/actions/runs/53291691909), and PR audit [#53291691805](https://github.com/KaiArsano/Pyproof/actions/runs/53291691805). This report update changes documentation only; it does not change any Lean source. The Phase 04 run emits the axiom dependencies listed above, including both new validation-bridge theorems. These checks establish reproducible Lean compilation and regression validation; they do not establish general dynamic soundness or replace independent mathematical review. This report correction itself is documentation-only and does not change any Phase 04 Lean source. The authoring agent cannot count its own work as independent mathematical review. The independent review's bridge finding is addressed for the immutable package fragment; independent verification is still required. The Project Maintainer must explicitly decide ADR-PYP-005 and the Phase 04 gate after eligible independent review and entry-gate reconciliation.
 
 ## 8. Change history
@@ -131,3 +133,4 @@ The latest PR #11 head before this report-only correction, `ce87ed9828ee3c864667
 | 0.4.0 | 2027-01-02 | Added the accepted-validation-to-runtime-refinement/evidence bridge, made operational cases use the named compatibility relation, and corrected exact-head evidence |
 | 0.5.0 | 2027-01-02 | Updated the report to the final stacked PR #11 snapshot and its six passing exact-head workflows |
 | 0.6.0 | 2027-01-02 | Synchronized the report with the latest PR #11 exact-head run set and identified this follow-up as documentation-only |
+| 0.7.0 | 2027-01-02 | Recorded the shared Lean placeholder-guard coverage correction; no mathematical source changed |
