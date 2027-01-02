@@ -147,5 +147,5 @@ propositional extensionality, proof irrelevance, and UIP/K are not adopted.
 
 ## Phase 03 exact-head verification (2027-01-02)
 
-The current Phase 03 PR head is `85ae699789e999c86bdbdc4cb7cc3e6636f3a904`. Exact-head CI passed: Phase 03 Lean #53281440942, Phase 02 regression #53281440863, Phase 01 regression #53281440860, docs #53281440878, and PR audit #53281440871. M005 remains mechanized and pending eligible independent mathematical review. M006's documented-limitation route was approved by the Project Maintainer on 2026-12-29. These checks do not establish full calculus soundness or phase acceptance.
+The latest CI-verified PR #10 snapshot before this report-only correction is `1bd9b1bf616f6467f756991e995c2dca257ec16c`; the source proof code is unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`. Exact-head checks passed: Phase 03 Lean #53290664170, Phase 02 #53290664181, Phase 01 #53290664198, docs #53290664169, and PR audit #53290664197. This report-only update does not modify the Phase 03 formalization. M005 remains mechanized and pending eligible independent mathematical review. M006's documented-limitation route was approved by the Project Maintainer on 2026-12-29.
 
