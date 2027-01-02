@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | REG-PYP-PHASE03-REPORT-001 |
-| Version | 0.7.0 |
+| Version | 0.8.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Report date | 2027-01-02 |
@@ -55,7 +55,7 @@ No Rust kernel, Python frontend, implementation trust-base, or product feature i
 
 Lean research toolchain remains pinned to 4.37.0 and uses Lean core/Std only. The PR workflow checks the pinned version, rejects `sorry`/`admit` placeholders, builds the library, and runs the axiom report.
 
-The latest fully CI-verified Phase 03 PR snapshot before this report-only correction is `1bd9b1bf616f6467f756991e995c2dca257ec16c`; the STT source proof code remains unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`. On snapshot `1bd9b1bf616f6467f756991e995c2dca257ec16c`, Phase 03 Lean [#53290664170](https://github.com/KaiArsano/Pyproof/actions/runs/53290664170), Phase 02 regression [#53290664181](https://github.com/KaiArsano/Pyproof/actions/runs/53290664181), Phase 01 regression [#53290664198](https://github.com/KaiArsano/Pyproof/actions/runs/53290664198), documentation validation [#53290664169](https://github.com/KaiArsano/Pyproof/actions/runs/53290664169), and PR audit [#53290664197](https://github.com/KaiArsano/Pyproof/actions/runs/53290664197) all passed. This correction changes only evidence documentation and does not modify the STT formalization. These checks establish compilation/reproducibility and the named axiom report only; they do not establish full calculus soundness, independent mathematical review, or phase acceptance.
+On the current PR #10 code-bearing snapshot `b52c91ade5064ed11f752ec8d02d3eb53a8c0a77`, Phase 03 Lean [#53291012115](https://github.com/KaiArsano/Pyproof/actions/runs/53291012115), Phase 02 regression [#53291012121](https://github.com/KaiArsano/Pyproof/actions/runs/53291012121), Phase 01 regression [#53291012170](https://github.com/KaiArsano/Pyproof/actions/runs/53291012170), documentation validation [#53291012165](https://github.com/KaiArsano/Pyproof/actions/runs/53291012165), and PR audit [#53291012152](https://github.com/KaiArsano/Pyproof/actions/runs/53291012152) all passed. The STT proof source remains unchanged from `194b0ec19ccfe2e297271c4fbfe448a952521cac`. This final metadata correction changes only Phase 03 evidence documentation; it does not alter the STT source calculus or its preservation proof.
 
 No independent verifier has reviewed this authored evidence in this report. The authoring/reviewing agent cannot count its own work as independent review.
 
@@ -92,4 +92,5 @@ The Project Maintainer has approved the Phase 03 base logical policy (ADR-PYP-00
 | 0.4.0 | 2027-01-02 | Updated exact-head code and CI evidence to PR #10 code-bearing head `194b0ec`; clarified current independent-review status |
 | 0.5.0 | 2027-01-02 | Recorded documentation-only PR head `da608e2` and its successful regression/validation run set |
 | 0.6.0 | 2027-01-02 | Corrected PR #10 head to `85ae699` and refreshed exact-head run references |
-| 0.7.0 | 2027-01-02 | Reconciled the evidence record with the latest Phase 03 code-unchanged PR snapshot `1bd9b1b` and its passing checks |
+| 0.7.0 | 2027-01-02 | Reconciled evidence with PR snapshot `1bd9b1b` and its passing checks |
+| 0.8.0 | 2027-01-02 | Updated Phase 03 evidence to PR snapshot `b52c91a` and its five passing exact-head checks |

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document ID | PLAN-PYP-PHASE03-TODO-001 |
-| Version | 0.6.0 |
+| Version | 0.7.0 |
 | Status | In Review |
 | Owner | Project Maintainer |
 | Scope | Stage I Phase 03 work tracker |
